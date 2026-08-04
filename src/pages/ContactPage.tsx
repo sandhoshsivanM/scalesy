@@ -6,7 +6,7 @@ export default function ContactPage() {
     <>
       <Seo
         title="Contact — Scalesy"
-        description="Book a discovery call with Scalesy — a 45-minute conversation about the business, not the brief."
+        description="Book a free strategy call with Scalesy — an AI-powered growth marketing firm in Chennai."
         path="/contact"
       />
       <div className="contact-page">

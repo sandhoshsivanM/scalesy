@@ -1,167 +1,172 @@
-// SCALESY — Selected Work (Tamil Nadu / South India engagements).
-// Fictional brands, regionally grounded. Imagery uses hand-picked, muted
-// Unsplash placeholders (stable URLs) — swap for real project photography later.
+// SCALESY — Selected Work. REAL client engagements, sourced verbatim from the
+// Scalesy Business Portfolio (public/portfolio/scalesy-business-portfolio.pdf).
+// Every figure below appears in that document. Do not add a metric that isn't
+// in the portfolio — docs/reference/ is a LAYOUT reference only, its numbers
+// belong to a different deck and are not Scalesy's.
+//
+// `image` is intentionally empty: the portfolio's only client imagery is
+// low-resolution Instagram screenshots, unfit for web. Cards render
+// metric-led/typographic until real photography is supplied.
 import type { WorkProject } from './types';
-
-export const u = (id: string, w = 1600): string =>
-  `https://images.unsplash.com/photo-${id}?q=80&w=${w}&auto=format&fit=crop`;
 
 export const work: WorkProject[] = [
   {
-    slug: 'marina-capital',
-    outcome: 'A brand composed enough to hold the boardroom.',
-    metric: '',
-    metricLabel: '',
-    name: 'Marina Capital',
-    industry: 'Finance & Investment',
+    slug: 'young-men-tailors',
+    outcome: 'A modest local following turned into a genuine walk-in and revenue driver.',
+    metric: '+10,000',
+    metricLabel: 'Instagram followers in 1 month',
+    name: 'Young Men Tailors',
+    industry: 'Fashion & Apparel',
     location: 'Chennai',
-    year: '2024',
-    services: ['Brand Strategy', 'Website Design'],
-    image: u('1487958449943-2429e8be8625'),
+    year: '2025',
+    services: ['Organic Growth', 'Performance Marketing', 'SEO'],
+    image: '',
     featured: true,
     excerpt:
-      'A Chennai investment firm that wanted to sound like the room it commands — quiet, exact, and impossible to rush.',
+      'Premium tailoring & customised clothing in Chennai. Organic content and paid ads working together — 10X walk-ins and 2X revenue.',
     intro:
-      'Marina managed serious capital but spoke like everyone else on the boulevard. We rebuilt the brand around a single idea: composure is the product.',
+      'Organic content strategy, Meta Ads campaign management, and Google My Business optimisation — run together rather than in isolation.',
     sections: [
       {
-        heading: 'The problem',
-        body: 'Marina’s materials read as competent and forgettable. In a category where trust is the whole transaction, sounding like every other firm on the ECR was a liability the partners could feel but not name.',
-      },
-      {
         heading: 'What we did',
-        body: 'We defined a positioning built on restraint, then expressed it through a spare visual language — one weight of type, one accent, and a great deal of space. The website became a place to think, not a place to sell.',
+        body: 'Organic content strategy built around reels and brand storytelling. Meta Ads campaign management. Google My Business optimisation to capture local intent.',
       },
       {
-        heading: 'The outcome',
-        body: 'The new identity gave the partners a language they could hold a boardroom with. Marina now leads with clarity where it once led with adjectives.',
+        heading: 'The numbers',
+        body: '+10,000 Instagram followers gained in one month through organic content. 10X increase in walk-in customers from organic growth alone. 2X revenue growth driven by Meta Ads campaigns.',
+      },
+      {
+        heading: 'The result',
+        body: 'Organic content and paid ads worked together to turn a modest local following into a genuine walk-in and revenue driver — not just vanity metrics.',
       },
     ],
   },
   {
-    slug: 'kovai-weaves',
-    outcome: 'A house whose story now travels intact — from loom to boutique.',
-    metric: '',
-    metricLabel: '',
-    name: 'Kovai Weaves',
-    industry: 'Textiles & Craft',
-    location: 'Coimbatore',
-    year: '2024',
-    services: ['Brand Strategy', 'Content Creation', 'Social Media'],
-    image: u('1524758631624-e2822e304c36'),
+    slug: 'the-dressing-trunk',
+    outcome: 'Conversions so strong the client asked us to pause the ads.',
+    metric: 'Paused',
+    metricLabel: 'Demand outpaced fulfilment',
+    name: 'The Dressing Trunk',
+    industry: 'Designer Fashion',
+    location: '7,394+ followers',
+    year: '2025',
+    services: ['Influencer Marketing', 'Performance Marketing', 'SEO'],
+    image: '',
     featured: true,
     excerpt:
-      'A Coimbatore handloom house with three generations of craft and a story that had drifted out of focus.',
+      'An exclusive designer clothing brand. The influencer-led ad strategy converted so well the client couldn’t keep up with incoming orders.',
     intro:
-      'Kovai Weaves had decades of loom-work and no coherent way to tell it. We gave the house a voice as considered as its weave.',
+      'Influencer campaign management, with the resulting content repurposed into paid ad creative — then targeted on campaign performance.',
     sections: [
       {
-        heading: 'The problem',
-        body: 'A new generation in the family business left the brand caught between its archive and its ambition. The showroom, the exports, and the feed each told a slightly different story.',
-      },
-      {
         heading: 'What we did',
-        body: 'We wrote the house narrative first, then let it govern everything downstream — editorial, social, and the rhythm of the seasonal collections. One point of view, expressed patiently.',
+        body: 'Influencer marketing campaign management. Repurposed influencer content into Meta ad creative. Meta Ads targeting based on campaign performance. SEO optimisation for their website.',
       },
       {
-        heading: 'The outcome',
-        body: 'Kovai’s buyers began to recognise the house before they saw the label. The story now travels intact, from the loom in Coimbatore to a boutique in Chennai.',
+        heading: 'The numbers',
+        body: 'One influencer campaign repurposed into paid ad creative. Client asked us to pause ads — demand outpaced fulfilment.',
+      },
+      {
+        heading: 'The result',
+        body: 'Sales conversions were so strong from the influencer-led ad strategy that the client asked us to pause campaigns — they couldn’t keep up with incoming orders.',
       },
     ],
   },
   {
-    slug: 'nilgiri-estates',
-    outcome: 'Guests arrive already knowing what the brand stands for.',
-    metric: '',
-    metricLabel: '',
-    name: 'Nilgiri Estates',
-    industry: 'Hospitality',
-    location: 'The Nilgiris',
-    year: '2023',
-    services: ['Brand Strategy', 'Website Design', 'Creative Campaigns'],
-    image: u('1470071459604-3b5ec3a7fe05'),
+    slug: 'soil-sweets-and-snacks',
+    outcome: 'Growth that funded expansion into a new venture in Chennai.',
+    metric: 'New City',
+    metricLabel: 'Expansion on the back of growth',
+    name: 'Soil Sweets & Snacks',
+    industry: 'Food & Beverage',
+    location: 'Pan-India Delivery',
+    year: '2025',
+    services: ['Content Strategy', 'Performance Marketing', 'SEO'],
+    image: '',
     featured: true,
     excerpt:
-      'A collection of hill-country retreats that needed to feel like one idea, not five listings.',
+      'Traditional sweets & millet savouries. Consistent content plus performance marketing gave the brand the base to expand confidently.',
     intro:
-      'Nilgiri Estates had beautiful places and no through-line. We built the connective thinking that turned a portfolio into a brand.',
+      'Stall and event content capture, product montage creation, Meta Ads, and local SEO — a full-funnel presence for a pan-India delivery brand.',
     sections: [
       {
-        heading: 'The problem',
-        body: 'Each property above Coonoor had its own look, its own booking flow, and its own idea of the guest. Growth had outpaced coherence.',
-      },
-      {
         heading: 'What we did',
-        body: 'We articulated a single hospitality philosophy drawn from the hills themselves and designed the system that carried it — naming, identity, and a website built around anticipation rather than urgency.',
+        body: 'Stall & event content capture. Product montage content creation. Meta Ads campaign management. Local SEO optimisation.',
       },
       {
-        heading: 'The outcome',
-        body: 'Guests now arrive already knowing what Nilgiri Estates stands for. The brand does the work the discount codes used to.',
+        heading: 'The numbers',
+        body: 'Strong, consistent sales growth from paid ads combined with local SEO. Expansion into a new venture in Chennai on the back of that growth.',
+      },
+      {
+        heading: 'The result',
+        body: 'Consistent content and performance marketing gave the brand the visibility and sales base to confidently expand into a new venture in Chennai.',
       },
     ],
   },
   {
-    slug: 'kanchi-silks',
-    outcome: 'Growth that compounds — without discounting the weave.',
-    metric: '',
-    metricLabel: '',
-    name: 'Kanchi Silks',
-    industry: 'Retail & Heritage',
-    location: 'Kanchipuram',
-    year: '2023',
-    services: ['Performance Marketing', 'Content Creation', 'SEO'],
-    image: u('1600585154340-be6161a56a0c'),
-    featured: false,
+    slug: 'malini-udhayakumar',
+    outcome: 'A brand-new profile turned into a consistent lead source for course sales.',
+    metric: '0 → 20K+',
+    metricLabel: 'Followers built from scratch',
+    name: 'Malini Udhayakumar',
+    industry: 'Personal Brand & Education',
+    location: 'Toronto, Canada',
+    year: '2025',
+    services: ['Organic Growth', 'Content Strategy', 'Performance Marketing'],
+    image: '',
+    featured: true,
     excerpt:
-      'A silk house with a loyal following and a growth ceiling it kept hitting online.',
+      'Artist, coach & online art educator. Built a social presence from zero across two platforms into a consistent enrolment channel.',
     intro:
-      'Kanchi Silks had the craft and the reputation. What it lacked was a way to sell online that respected both the margin and the heritage.',
+      'A full-funnel approach — audience building from a standing start, plus targeted ads for course and app signups.',
     sections: [
       {
-        heading: 'The problem',
-        body: 'Paid growth was buying orders at a loss, and the digital storefront made a six-yard heirloom look like a commodity. The house was scaling spend faster than it was scaling understanding.',
-      },
-      {
         heading: 'What we did',
-        body: 'We rebuilt acquisition around contribution margin, retired the channels that only looked good in the dashboard, and let content carry the demand that ads had been renting.',
+        body: 'Built social presence from zero across 2 platforms. Organic content strategy. Meta Ads campaigns. Lead generation for online and in-person art courses.',
       },
       {
-        heading: 'The outcome',
-        body: 'Growth slowed, then compounded — this time on foundations the family could stand on, without discounting the weave.',
-      },
-    ],
-  },
-  {
-    slug: 'chola-health',
-    outcome: 'Expertise made legible, credibility kept intact.',
-    metric: '',
-    metricLabel: '',
-    name: 'Chola Health',
-    industry: 'Healthcare',
-    location: 'Chennai',
-    year: '2022',
-    services: ['Brand Strategy', 'Website Design'],
-    image: u('1486406146926-c627a92ad1ab'),
-    featured: false,
-    excerpt:
-      'A clinical network translating rigour into something patients could actually feel.',
-    intro:
-      'Chola Health was trusted by specialists and opaque to everyone else. We made the expertise legible without diluting it.',
-    sections: [
-      {
-        heading: 'The problem',
-        body: 'The brand spoke fluent clinician and left patients guessing. Across a network stretching from Adyar to Anna Nagar, precision had become a wall.',
+        heading: 'The numbers',
+        body: '0 → 20K+ followers built from scratch across two platforms. Consistent qualified leads for course enrolments and app signups.',
       },
       {
-        heading: 'What we did',
-        body: 'We rebuilt the language and the interface around one principle: clarity is a form of care. Nothing was simplified that shouldn’t be — everything was made plain that could be.',
-      },
-      {
-        heading: 'The outcome',
-        body: 'Patients now move through Chola Health with confidence, and the clinicians kept every ounce of their credibility.',
+        heading: 'The result',
+        body: 'A full-funnel approach — audience building plus targeted ads — turned a brand-new profile into a consistent lead source for course sales.',
       },
     ],
   },
 ];
 
 export const featuredWork: WorkProject[] = work.filter((p) => p.featured);
+
+/**
+ * Content & production work delivered alongside agency partners. Deliberately
+ * kept separate from `work` above: Scalesy's role here was content creation and
+ * production on brand shoots and campaign assets — NOT full account ownership.
+ * The portfolio states that qualification explicitly; preserve it.
+ */
+export interface CollaborativeBrand {
+  name: string;
+  detail: string;
+  followers: string;
+}
+
+export const collaborative: CollaborativeBrand[] = [
+  {
+    name: '70MM Male Clothing',
+    detail: 'Premium menswear · 43+ showrooms across Chennai',
+    followers: '28.9K followers',
+  },
+  {
+    name: 'SS Bucket Biryani',
+    detail: 'Multi-outlet restaurant brand · Chennai & Dubai',
+    followers: '62.2K followers',
+  },
+  {
+    name: 'Statesman Bespoke',
+    detail: 'Custom-built suits & luxury tailoring · Chennai',
+    followers: '2.8K followers',
+  },
+];
+
+export const collaborativeNote =
+  'Content creation and production, collaborating with agency teams on brand shoots and campaign assets for these established, high-visibility brands.';

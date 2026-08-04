@@ -49,10 +49,10 @@ export function StickyCTA() {
       {...(!show ? { inert: '' } : {})}
     >
       <div className="wrap sticky-cta__inner">
-        <p className="sticky-cta__text">Ready to build something measurable?</p>
+        <p className="sticky-cta__text">Ready to scale your brand?</p>
         <div className="sticky-cta__actions">
           <Link to="/contact" className="btn sticky-cta__btn">
-            Book a Discovery Call{' '}
+            Book a Free Strategy Call{' '}
             <span className="btn__arrow" aria-hidden="true">
               →
             </span>

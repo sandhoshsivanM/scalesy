@@ -12,6 +12,12 @@ interface InsightsListProps {
 
 export function InsightsList({ index = '08', limit, showHead = true }: InsightsListProps) {
   const items = limit ? insights.slice(0, limit) : insights;
+
+  // On the homepage the band simply disappears when there's nothing to show.
+  // On /insights (showHead=false) the page still needs to say something, so
+  // fall through to the honest empty state below.
+  if (items.length === 0 && showHead) return null;
+
   return (
     <section className="section insights" id="insights" aria-labelledby="insights-label">
       <div className="wrap">
@@ -32,6 +38,13 @@ export function InsightsList({ index = '08', limit, showHead = true }: InsightsL
               </Link>
             </Reveal>
           </div>
+        )}
+
+        {items.length === 0 && (
+          <p className="band__empty">
+            The journal is being written. In the meantime, the case studies show the thinking in
+            practice.
+          </p>
         )}
 
         <div className="insights__grid">

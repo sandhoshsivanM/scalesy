@@ -1,101 +1,69 @@
-import { useEffect, useRef } from 'react';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
-import { MeasureScale } from '@/components/graphics/MeasureScale';
-import { getMotionState } from '@/lib/motion/MotionConfig';
 
+/**
+ * "How We Build Growth" — the portfolio's five stages, verbatim.
+ *
+ * Was six invented stages (Discover/Strategize/Create/Launch/Measure/Scale)
+ * rendered as a vertical GSAP-scrubbed spine. Now five real ones in a
+ * 5-across card row, matching both the portfolio and the layout reference.
+ */
 const steps = [
-  { n: '01', title: 'Discover', body: 'We learn the business before the brand — the economics, the audience, the constraints no one wrote down.' },
-  { n: '02', title: 'Strategize', body: 'We decide what to do and, harder, what to refuse. The strategy is a short document you could defend under questioning.' },
-  { n: '03', title: 'Create', body: 'The making begins only once the thinking is settled. Every craft decision inherits a reason from the strategy.' },
-  { n: '04', title: 'Launch', body: 'We ship with intent — sequenced, instrumented, and ready to be read rather than merely admired.' },
-  { n: '05', title: 'Measure', body: 'We watch the small set of numbers that actually govern decisions, and ignore the ones that only flatter.' },
-  { n: '06', title: 'Scale', body: 'What works is compounded deliberately. Growth built on understanding is the only kind that holds.' },
+  {
+    n: '01',
+    title: 'Audit',
+    body: 'We study your brand, market, and current marketing — what’s working and what isn’t.',
+  },
+  {
+    n: '02',
+    title: 'Strategy',
+    body: 'We map a funnel: awareness, engagement, conversion, retention — with clear goals at each stage.',
+  },
+  {
+    n: '03',
+    title: 'Content & Ads',
+    body: 'We build creative and campaigns designed for the specific stage of the funnel they serve.',
+  },
+  {
+    n: '04',
+    title: 'Launch',
+    body: 'Campaigns go live across the right channels — organic and paid, working together.',
+  },
+  {
+    n: '05',
+    title: 'Optimize & Scale',
+    body: 'We track real numbers, refine what’s working, and scale spend and content behind it.',
+  },
 ];
 
-// The Growth Framework — sticky intro (CSS) + a gold spine that draws down the
-// step column as you scroll (GSAP scrub). Reduced-motion / mobile fall back to
-// staggered reveals with a static spine.
-export function GrowthFramework({ index = '06' }: { index?: string }) {
-  const listRef = useRef<HTMLOListElement>(null);
-  const spineRef = useRef<SVGLineElement>(null);
-
-  useEffect(() => {
-    const list = listRef.current;
-    const spine = spineRef.current;
-    if (!list || !spine || getMotionState().reducedMotion) return;
-
-    let ctx: { revert: () => void } | null = null;
-    let cancelled = false;
-
-    (async () => {
-      const { registerGsap } = await import('@/lib/motion/registerGsap');
-      if (cancelled) return;
-      const { gsap } = registerGsap();
-      ctx = gsap.context(() => {
-        gsap.fromTo(
-          spine,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: 'none',
-            transformOrigin: 'top',
-            scrollTrigger: {
-              trigger: list,
-              start: 'top 70%',
-              end: 'bottom 80%',
-              scrub: 0.5,
-            },
-          },
-        );
-      }, list);
-    })();
-
-    return () => {
-      cancelled = true;
-      ctx?.revert();
-    };
-  }, []);
-
+export function GrowthFramework({ index = '05' }: { index?: string }) {
   return (
     <section className="section framework" id="framework" aria-labelledby="framework-label">
-      <div className="wrap framework__inner">
-        <aside className="framework__intro">
-          <div className="framework__intro-inner">
-            <Reveal>
-              <Eyebrow index={index} id="framework-label">
-                Growth Framework
-              </Eyebrow>
-            </Reveal>
-            <Reveal as="h2" className="framework__title" delay={60}>
-              A method that earns its confidence, in that order.
-            </Reveal>
-            <Reveal as="p" className="framework__note text-secondary" delay={120}>
-              Six stages. None skipped, none reordered.
-            </Reveal>
-            <div className="framework__scale">
-              <MeasureScale from={1} to={6} />
-            </div>
-          </div>
-        </aside>
-
-        <div className="framework__body">
-          <svg className="framework__spine" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true">
-            <line className="framework__spine-bg" x1="1" y1="0" x2="1" y2="100" />
-            <line ref={spineRef} className="framework__spine-fill" x1="1" y1="0" x2="1" y2="100" />
-          </svg>
-          <ol className="framework__list" ref={listRef}>
-            {steps.map((s, i) => (
-              <Reveal as="li" className="fstep" delay={i * 50} key={s.n}>
-                <span className="fstep__n">{s.n}</span>
-                <div className="fstep__content">
-                  <h3 className="fstep__title">{s.title}</h3>
-                  <p className="fstep__body text-secondary">{s.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
+      <div className="wrap">
+        <div className="band__head">
+          <Reveal>
+            <Eyebrow index={index} id="framework-label">
+              How We Work
+            </Eyebrow>
+          </Reveal>
+          <Reveal as="h2" className="band__title" delay={80}>
+            How We Build Growth
+          </Reveal>
+          <Reveal as="p" className="band__lead" delay={140}>
+            Five stages. None skipped, none reordered.
+          </Reveal>
         </div>
+
+        <ol className="card-grid card-grid--5 framework__steps">
+          {steps.map((s, i) => (
+            <Reveal as="li" className="card fstep" delay={160 + i * 70} key={s.n}>
+              <span className="card__n">{s.n}</span>
+              <div className="card__rule" />
+              <h3 className="card__title">{s.title}</h3>
+              <p className="card__body">{s.body}</p>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   );

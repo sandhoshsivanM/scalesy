@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { asset } from '@/lib/paths';
+import { contact } from '@/data/contact';
 
 // Floating concierge widget — routes to real channels (no fake bot).
 export function ChatWidget() {
@@ -49,22 +50,28 @@ export function ChatWidget() {
 
         <div className="chat__body">
           <p className="chat__bubble">
-            Hello — tell us what you’re building and we’ll point you to the right next step. A
-            discovery call is the fastest way in.
+            Hello — tell us what you’re building and we’ll point you to the right next step. A free
+            strategy call is the fastest way in.
           </p>
         </div>
 
         <div className="chat__actions">
           <Link to="/contact" className="btn chat__cta">
-            Book a discovery call{' '}
+            Book a free strategy call{' '}
             <span className="btn__arrow" aria-hidden="true">
               →
             </span>
           </Link>
-          <a href="mailto:hello@scalesy.com" className="chat__link">
-            Email hello@scalesy.com
+          <a href={`mailto:${contact.email}`} className="chat__link">
+            Email {contact.email}
           </a>
-          <a href="https://wa.me/914440001200" className="chat__link" target="_blank" rel="noopener">
+          {/* wa.me wants the number without a leading "+". */}
+          <a
+            href={`https://wa.me/${contact.phoneHref.replace('+', '')}`}
+            className="chat__link"
+            target="_blank"
+            rel="noopener"
+          >
             Message us on WhatsApp
           </a>
         </div>

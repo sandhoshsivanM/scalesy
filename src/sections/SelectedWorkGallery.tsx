@@ -1,151 +1,124 @@
-import { memo, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { featuredWork } from '@/data/work';
+import { featuredWork, collaborative, collaborativeNote } from '@/data/work';
 import type { WorkProject } from '@/data/types';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
-import { useReveal } from '@/hooks/useReveal';
 import { useCursor } from '@/providers/CursorProvider';
-import { getMotionState } from '@/lib/motion/MotionConfig';
 
 interface GalleryProps {
   index?: string;
 }
 
-// Selected Work — a horizontal filmstrip on desktop, a vertical stack on
-// mobile / reduced-motion. Instead of ScrollTrigger `pin` (which wraps the
-// section in a `.pin-spacer` and reparents it outside React's knowledge —
-// causing "Node.removeChild is not a child" on route change), the section is
-// given real height and its inner viewport is CSS `position: sticky`, so GSAP
-// only scrubs the track's translateX. No DOM reparenting → React-safe.
-export const SelectedWorkGallery = memo(function SelectedWorkGallery({ index = '05' }: GalleryProps) {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+/**
+ * Case studies as a card grid.
+ *
+ * This replaced a GSAP horizontal filmstrip. Two reasons: the client asked for
+ * the grid treatment, and the filmstrip was image-led — but the portfolio's
+ * only client imagery is low-res Instagram screenshots, so there are no images
+ * to lead with. Metric-led cards carry the real results instead, and dropping
+ * the ScrollTrigger scrub removes the horizontal-scroll accessibility problem
+ * along with it.
+ */
+export function SelectedWorkGallery({ index = '07' }: GalleryProps) {
   const { setCursor } = useCursor();
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    const track = trackRef.current;
-    if (!section || !track || getMotionState().reducedMotion) return;
-
-    let mm: ReturnType<typeof import('gsap').gsap.matchMedia> | null = null;
-    let cancelled = false;
-
-    (async () => {
-      const { registerGsap } = await import('@/lib/motion/registerGsap');
-      if (cancelled) return;
-      const { gsap, ScrollTrigger } = registerGsap();
-      mm = gsap.matchMedia();
-      mm.add('(min-width: 861px)', () => {
-        const distance = () => Math.max(0, track.scrollWidth - window.innerWidth * 0.92);
-        // The section provides the vertical scroll room the pin used to create.
-        // Set before every refresh measurement so `end` is computed correctly.
-        const setHeight = () => {
-          section.style.height = `${window.innerHeight + distance()}px`;
-        };
-        setHeight();
-        ScrollTrigger.addEventListener('refreshInit', setHeight);
-
-        const tween = gsap.to(track, {
-          x: () => -distance(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: () => `+=${distance()}`,
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        return () => {
-          ScrollTrigger.removeEventListener('refreshInit', setHeight);
-          tween.scrollTrigger?.kill();
-          tween.kill();
-          section.style.height = '';
-        };
-      });
-    })();
-
-    return () => {
-      cancelled = true;
-      mm?.revert();
-      if (section) section.style.height = '';
-    };
-  }, []);
-
   return (
-    <section className="work-gallery" id="work" aria-labelledby="work-label" ref={sectionRef}>
-      <div className="work-gallery__viewport">
-        <div className="wrap work-gallery__head">
+    <section className="section" id="work" aria-labelledby="work-label">
+      <div className="wrap">
+        <div className="band__head">
           <Reveal>
             <Eyebrow index={index} id="work-label">
-              Selected Work
+              Case Studies
             </Eyebrow>
           </Reveal>
-          <Reveal as="p" className="work-gallery__note text-secondary measure-narrow" delay={80}>
-            A small number of engagements, chosen because the thinking behind them still holds up.
+          <Reveal as="h2" className="band__title" delay={80}>
+            Real Brands. Real Growth.
+          </Reveal>
+          <Reveal as="p" className="band__lead" delay={140}>
+            A look at the work behind the results — across fashion, food, and education.
           </Reveal>
         </div>
 
-        <div className="work-gallery__track" ref={trackRef}>
+        <div className="card-grid card-grid--2">
           {featuredWork.map((p, i) => (
-            <WorkPanel key={p.slug} p={p} n={i + 1} onCursor={setCursor} />
+            <Reveal delay={160 + i * 70} key={p.slug}>
+              <CaseCard p={p} onCursor={setCursor} />
+            </Reveal>
           ))}
-          <ViewAllPanel />
         </div>
+
+        <Reveal className="work-gallery__more" delay={420}>
+          <Link to="/work" className="cta">
+            <span>View all case studies</span>
+            <span className="cta__arrow" aria-hidden="true">
+              →
+            </span>
+            <span className="cta__bar" />
+          </Link>
+        </Reveal>
+
+        <div className="band__head collab__head">
+          <Reveal as="h3" className="band__title" delay={80}>
+            Collaborative Work With Established Brands
+          </Reveal>
+          <Reveal as="p" className="band__lead" delay={120}>
+            Content &amp; production work delivered alongside agency partners.
+          </Reveal>
+        </div>
+
+        <div className="card-grid card-grid--3">
+          {collaborative.map((b, i) => (
+            <Reveal className="card card--pad-lg" delay={160 + i * 70} key={b.name}>
+              <p className="collab__name">{b.name}</p>
+              <p className="card__body">{b.detail}</p>
+              <p className="collab__followers">{b.followers}</p>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal as="p" className="collab__note" delay={340}>
+          {collaborativeNote}
+        </Reveal>
       </div>
     </section>
   );
-});
+}
 
-function WorkPanel({
+function CaseCard({
   p,
-  n,
   onCursor,
 }: {
   p: WorkProject;
-  n: number;
   onCursor: (m: 'view' | 'default', label?: string) => void;
 }) {
-  const imgRef = useReveal<HTMLDivElement>();
   return (
-    <article className="work-panel">
-      <Link
-        to={`/work/${p.slug}`}
-        className="work-panel__link"
-        aria-label={`View ${p.name}`}
-        onMouseEnter={() => onCursor('view', 'View')}
-        onMouseLeave={() => onCursor('default')}
-      >
-        <div className="work-panel__media img-reveal" ref={imgRef}>
-          <img src={p.image} alt={`${p.name} — ${p.industry}`} width="1600" height="1067" loading="lazy" />
-          <span className="work-panel__n">{String(n).padStart(2, '0')}</span>
-        </div>
-        <div className="work-panel__meta">
-          <span className="work-panel__tag">{p.industry}</span>
-          <h3 className="work-panel__result">{p.outcome}</h3>
-          <span className="work-panel__name text-secondary">{p.name}</span>
-          <span className="work-panel__services text-secondary">{p.services.join(' · ')}</span>
-        </div>
-      </Link>
-    </article>
-  );
-}
+    <Link
+      to={`/work/${p.slug}`}
+      className="card card--pad-lg case-card"
+      aria-label={`View case study: ${p.name}`}
+      onMouseEnter={() => onCursor('view', 'View')}
+      onMouseLeave={() => onCursor('default')}
+    >
+      <div className="case-card__top">
+        <span className="chip chip--gold">{p.industry}</span>
+        <span className="card__body">{p.location}</span>
+      </div>
 
-function ViewAllPanel() {
-  return (
-    <article className="work-panel work-panel--all">
-      <Link to="/work" className="work-panel__all-link">
-        <span className="work-panel__all-label">The full index</span>
-        <span className="work-panel__all-cta cta">
-          <span>View all work</span>
-          <span className="cta__arrow" aria-hidden="true">
-            →
-          </span>
-          <span className="cta__bar" />
+      <h3 className="case-card__name">{p.name}</h3>
+
+      <div>
+        <p className="case-card__metric">{p.metric}</p>
+        <p className="case-card__metric-label">{p.metricLabel}</p>
+      </div>
+
+      <p className="card__body">{p.excerpt}</p>
+
+      <div className="case-card__foot">
+        <span className="card__body">{p.services.join(' · ')}</span>
+        <span className="case-card__arrow" aria-hidden="true">
+          →
         </span>
-      </Link>
-    </article>
+      </div>
+    </Link>
   );
 }

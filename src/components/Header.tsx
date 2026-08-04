@@ -5,10 +5,13 @@ import { ThemeToggle } from './ThemeToggle';
 import { MobileNav } from './MobileNav';
 import { useScrolled } from '@/hooks/useScrolled';
 
+// /#manifesto is gone — Manifesto is no longer on the homepage. "About" now
+// targets the Founder band. Insights is omitted while it has no articles; the
+// route still exists and is linked from the footer.
 const nav = [
-  { label: 'Work', href: '/work' },
-  { label: 'Insights', href: '/insights' },
-  { label: 'Studio', href: '/#manifesto' },
+  { label: 'Case Studies', href: '/work' },
+  { label: 'Services', href: '/#services' },
+  { label: 'About', href: '/#founder' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -20,11 +23,9 @@ export function Header() {
   const isActive = (href: string) =>
     href === '/work'
       ? pathname.startsWith('/work')
-      : href === '/insights'
-        ? pathname.startsWith('/insights')
-        : href === '/contact'
-          ? pathname.startsWith('/contact')
-          : false;
+      : href === '/contact'
+        ? pathname.startsWith('/contact')
+        : false;
 
   return (
     <>
@@ -48,7 +49,7 @@ export function Header() {
           <ThemeToggle />
 
           <Link to="/contact" className="btn site-header__cta">
-            Book a Discovery Call
+            Book a Free Strategy Call
             <span className="btn__arrow" aria-hidden="true">
               →
             </span>

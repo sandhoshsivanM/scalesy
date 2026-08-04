@@ -3,10 +3,11 @@ import { Reveal } from '@/components/ui/Reveal';
 import { SplitTextReveal } from '@/components/ui/SplitTextReveal';
 import { TickedRule } from '@/components/ui/TickedRule';
 import { BookingForm } from '@/components/BookingForm';
+import { contact } from '@/data/contact';
 
-// Closing conversion section — the cinematic hero moved the form here. Large
-// statement + coordinates + the on-brand booking form.
-export function Contact({ index = '10' }: { index?: string }) {
+// Closing conversion section — large statement + real coordinates + the
+// on-brand booking form. All contact details come from src/data/contact.ts.
+export function Contact({ index = '11' }: { index?: string }) {
   return (
     <section className="section contact" id="contact" aria-labelledby="contact-label">
       <div className="wrap">
@@ -21,28 +22,31 @@ export function Contact({ index = '10' }: { index?: string }) {
             <SplitTextReveal
               as="h2"
               className="contact__headline"
-              lines={['Ready to build', 'something remarkable?']}
+              lines={['Let’s Scale Your', 'Brand Together']}
             />
-            <Reveal as="dl" className="contact__coords" delay={160}>
+            <Reveal as="p" className="band__lead" delay={140}>
+              {contact.scarcity}
+            </Reveal>
+            <Reveal as="dl" className="contact__coords" delay={180}>
               <div>
                 <dt>Studio</dt>
-                <dd>Chennai, India</dd>
+                <dd>{contact.location}</dd>
               </div>
               <div>
-                <dt>Coordinates</dt>
-                <dd>13.0827° N&nbsp;&nbsp;80.2707° E</dd>
-              </div>
-              <div>
-                <dt>Response</dt>
-                <dd>Within two working days</dd>
+                <dt>Instagram</dt>
+                <dd>
+                  <a href={contact.instagram} className="link-underline" target="_blank" rel="noopener">
+                    {contact.instagramHandle}
+                  </a>
+                </dd>
               </div>
             </Reveal>
             <Reveal className="contact__direct" delay={220}>
-              <a href="mailto:hello@scalesy.com" className="link-underline">
-                hello@scalesy.com
+              <a href={`mailto:${contact.email}`} className="link-underline">
+                {contact.email}
               </a>
-              <a href="tel:+914440001200" className="link-underline">
-                +91 44 4000 1200
+              <a href={`tel:${contact.phoneHref}`} className="link-underline">
+                {contact.phone}
               </a>
             </Reveal>
           </div>

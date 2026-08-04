@@ -4,8 +4,11 @@ import { Reveal } from '@/components/ui/Reveal';
 import { TickedRule } from '@/components/ui/TickedRule';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { HeroArtwork } from '@/components/graphics/HeroArtwork';
+import { contact } from '@/data/contact';
+import { asset } from '@/lib/paths';
 
-const pills = ['Strategy before craft', 'A few engagements a year', 'Measurable by design'];
+// Capability pills, from the portfolio's stated funnel.
+const pills = ['Strategy-first', 'Full funnel: Awareness → Leads → Sales', 'Transparent reporting'];
 
 export function Hero() {
   return (
@@ -19,12 +22,12 @@ export function Hero() {
           <SplitTextReveal
             as="h1"
             className="hero__headline"
-            lines={['Measure.', 'Scale.', 'Grow.']}
+            lines={['Growth Marketing,', 'Built to Scale.']}
           />
 
           <Reveal as="p" className="hero__sub measure" delay={200}>
-            A branding studio for companies that would rather be understood than merely seen. We do
-            the thinking first — and let measurable growth follow from it.
+            We build data-driven marketing systems that generate qualified leads, grow real
+            audiences, and turn attention into revenue — so you can scale with confidence.
           </Reveal>
 
           <Reveal as="ul" className="hero__pills" delay={280}>
@@ -37,20 +40,26 @@ export function Hero() {
 
           <Reveal className="hero__actions" delay={340}>
             <MagneticButton to="/contact" className="btn" cursorLabel="Book">
-              Book a Discovery Call{' '}
+              Book a Free Strategy Call{' '}
               <span className="btn__arrow" aria-hidden="true">
                 →
               </span>
             </MagneticButton>
-            <MagneticButton to="/work" className="btn btn--ghost" cursorLabel="View">
-              View our work
-            </MagneticButton>
+            {/* Native anchor, not MagneticButton — this is a file download, not
+                a route. asset() keeps it correct under the /scalesy base path. */}
+            <a
+              href={asset('/portfolio/scalesy-business-portfolio.pdf')}
+              className="btn btn--ghost"
+              target="_blank"
+              rel="noopener"
+            >
+              Download Portfolio
+            </a>
           </Reveal>
 
           <Reveal className="hero__meta" delay={400}>
-            <span>Studio — Chennai, Tamil Nadu</span>
-            <span>Working across South India</span>
-            <span className="hero__meta-est">Est. MMXIX</span>
+            <span>{contact.descriptor}</span>
+            <span>{contact.location}</span>
           </Reveal>
         </div>
 
@@ -61,7 +70,7 @@ export function Hero() {
 
       <div className="wrap hero__foot">
         <TickedRule className="hero__rule" />
-        <a href="#manifesto" className="hero__scroll" aria-label="Scroll to explore">
+        <a href="#why" className="hero__scroll" aria-label="Scroll to explore">
           <span>Scroll</span>
           <span className="hero__scroll-line" aria-hidden="true" />
         </a>

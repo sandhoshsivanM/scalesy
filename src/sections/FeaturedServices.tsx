@@ -4,48 +4,45 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
 import { useCursor } from '@/providers/CursorProvider';
 
-// Editorial service list — no cards, no icons. Row hover lifts the title and
-// draws a gold rule; the summary reveals alongside.
+/**
+ * Services as a 3x2 card grid — the layout the client asked for. Each card is
+ * a link to /contact, so `a.card` picks up the hover lift and gold border.
+ */
 export function FeaturedServices({ index = '04' }: { index?: string }) {
   const { setCursor } = useCursor();
   return (
     <section className="section services" id="services" aria-labelledby="services-label">
       <div className="wrap">
-        <div className="services__head">
+        <div className="band__head">
           <Reveal>
             <Eyebrow index={index} id="services-label">
-              Services
+              What We Do
             </Eyebrow>
           </Reveal>
-          <Reveal as="p" className="services__note text-secondary measure-narrow" delay={80}>
-            Seven disciplines, held to one editorial standard. Engaged together, they compound.
+          <Reveal as="h2" className="band__title" delay={80}>
+            Services Built For Real Growth
+          </Reveal>
+          <Reveal as="p" className="band__lead" delay={140}>
+            Six disciplines, run as one funnel — awareness through to sales.
           </Reveal>
         </div>
 
-        <ol className="services__list">
+        <div className="card-grid card-grid--3">
           {services.map((s, i) => (
-            <Reveal
-              as="li"
-              className="service-row"
-              delay={i * 40}
-              key={s.title}
-            >
+            <Reveal delay={160 + i * 60} key={s.title}>
               <Link
                 to="/contact"
-                className="service-row__link"
+                className="card card--pad-lg service-card"
                 onMouseEnter={() => setCursor('view', 'Enquire')}
                 onMouseLeave={() => setCursor('default')}
               >
-                <span className="service-row__n">{`0${i + 1}`}</span>
-                <span className="service-row__title">{s.title}</span>
-                <span className="service-row__summary text-secondary">{s.summary}</span>
-                <span className="service-row__arrow" aria-hidden="true">
-                  →
-                </span>
+                <span className="card__n">{`0${i + 1}`}</span>
+                <h3 className="card__title">{s.title}</h3>
+                <p className="card__body">{s.summary}</p>
               </Link>
             </Reveal>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   );

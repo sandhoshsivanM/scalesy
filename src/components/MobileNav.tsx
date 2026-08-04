@@ -5,6 +5,7 @@ import { asset } from '@/lib/paths';
 import { ThemeToggle } from './ThemeToggle';
 import { useSmoothScroll } from '@/providers/SmoothScrollProvider';
 import { EASE } from '@/lib/motion/easings';
+import { contact } from '@/data/contact';
 
 interface NavItem {
   label: string;
@@ -72,13 +73,13 @@ export function MobileNav({ open, onClose, nav }: MobileNavProps) {
             </nav>
             <div className="mobile-nav__foot">
               <Link to="/contact" className="mobile-nav__cta" onClick={onClose}>
-                Book a Discovery Call →
+                Book a Free Strategy Call →
               </Link>
-              <a href="mailto:hello@scalesy.com" className="mobile-nav__mail">
-                hello@scalesy.com
+              <a href={`mailto:${contact.email}`} className="mobile-nav__mail">
+                {contact.email}
               </a>
               <ThemeToggle variant="text" />
-              <p className="mobile-nav__loc">Chennai, Tamil Nadu</p>
+              <p className="mobile-nav__loc">{contact.location}</p>
             </div>
           </div>
         </motion.div>

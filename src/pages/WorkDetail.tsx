@@ -54,16 +54,31 @@ export default function WorkDetail() {
               <dd>{project.services.join(', ')}</dd>
             </div>
             <div>
-              <dt>Year</dt>
-              <dd>{project.year}</dd>
+              <dt>Location</dt>
+              <dd>{project.location}</dd>
             </div>
           </Reveal>
         </header>
 
+        {/* No project photography exists yet, so the headline metric takes the
+            cover slot. When real imagery arrives, populate `image` in
+            src/data/work.ts and restore a <figure> here. */}
         <div className="wrap">
-          <figure className="project-cover img-reveal" ref={coverRef}>
-            <img src={project.image} alt={`${project.name} — ${project.industry}`} width="1600" height="900" />
-          </figure>
+          {project.image ? (
+            <figure className="project-cover img-reveal" ref={coverRef}>
+              <img
+                src={project.image}
+                alt={`${project.name} — ${project.industry}`}
+                width="1600"
+                height="900"
+              />
+            </figure>
+          ) : (
+            <Reveal className="card card--gold card--pad-lg project-metric" delay={260}>
+              <p className="case-card__metric">{project.metric}</p>
+              <p className="case-card__metric-label">{project.metricLabel}</p>
+            </Reveal>
+          )}
         </div>
 
         <div className="wrap">

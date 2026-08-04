@@ -3,11 +3,13 @@ import { Logo } from './ui/Logo';
 import { Tagline } from './ui/Tagline';
 import { TickedRule } from './ui/TickedRule';
 import { useSmoothScroll } from '@/providers/SmoothScrollProvider';
+import { contact } from '@/data/contact';
 
 const nav = [
-  { label: 'Work', href: '/work' },
+  { label: 'Case Studies', href: '/work' },
+  { label: 'Services', href: '/#services' },
+  { label: 'About', href: '/#founder' },
   { label: 'Insights', href: '/insights' },
-  { label: 'Studio', href: '/#manifesto' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -27,9 +29,9 @@ export function Footer() {
               <Tagline align="start" />
             </div>
             <p className="site-footer__studio text-secondary">
-              A branding &amp; marketing studio
+              {contact.descriptor}
               <br />
-              in Chennai, Tamil Nadu.
+              {contact.location}
             </p>
           </div>
 
@@ -42,27 +44,25 @@ export function Footer() {
             ))}
           </nav>
 
+          {/* The street address that was here ("Teynampet, Chennai 600018")
+              was invented — the portfolio states only the city. */}
           <div className="site-footer__col">
             <p className="site-footer__heading">Studio</p>
-            <a href="mailto:hello@scalesy.com" className="link-underline">
-              hello@scalesy.com
+            <a href={`mailto:${contact.email}`} className="link-underline">
+              {contact.email}
             </a>
-            <a href="tel:+914440001200" className="link-underline">
-              +91 44 4000 1200
+            <a href={`tel:${contact.phoneHref}`} className="link-underline">
+              {contact.phone}
             </a>
-            <span className="text-secondary">Teynampet, Chennai 600018</span>
+            <span className="text-secondary">{contact.location}</span>
           </div>
 
+          {/* Instagram only — no LinkedIn or X account is listed in the
+              portfolio, and the previous links pointed at the bare domains. */}
           <div className="site-footer__col">
             <p className="site-footer__heading">Social</p>
-            <a href="https://www.linkedin.com/" className="link-underline" target="_blank" rel="noopener">
-              LinkedIn
-            </a>
-            <a href="https://www.instagram.com/" className="link-underline" target="_blank" rel="noopener">
-              Instagram
-            </a>
-            <a href="https://x.com/" className="link-underline" target="_blank" rel="noopener">
-              X
+            <a href={contact.instagram} className="link-underline" target="_blank" rel="noopener">
+              Instagram {contact.instagramHandle}
             </a>
           </div>
         </div>

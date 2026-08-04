@@ -82,6 +82,10 @@
   --gutter: clamp(1.4rem, 5vw, 6rem);   /* page outer margin */
   --space-section: clamp(3.75rem, 6vw, 6.25rem);
 
+  /* Card corner. Deliberately small — the identity is a precision/measurement
+     language, so cards read as panels on a grid, not as soft SaaS tiles. */
+  --radius: 4px;
+
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 

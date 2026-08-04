@@ -1,26 +1,16 @@
-// SCALESY — Testimonials. One at a time. Large quotation. No stars, no avatars.
+// SCALESY — Testimonials.
+//
+// DELIBERATELY EMPTY. The Scalesy Business Portfolio contains no client
+// testimonials, and the previous entries here were fictional placeholder
+// copy attributed to invented people and companies. Publishing invented
+// praise as real client feedback is not an option.
+//
+// TODO: supply real quotes. Young Men Tailors and Soil Sweets & Snacks are the
+// most natural asks — both have results worth quoting. Each needs: quote,
+// person's name, their role, and the company.
+//
+// The <Testimonials> section renders nothing while this array is empty, so the
+// page stays correct until real quotes arrive.
 import type { Testimonial } from './types';
 
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      'They spent the first month refusing to make anything, and it was the most valuable month we have had with an agency. By the time work appeared, every decision was already justified.',
-    name: 'Aravind Krishnan',
-    role: 'Managing Partner',
-    company: 'Marina Capital',
-  },
-  {
-    quote:
-      'Scalesy gave us a way of talking about the house that finally matched the way we weave. Nothing felt invented — it felt found.',
-    name: 'Lakshmi Subramanian',
-    role: 'Director',
-    company: 'Kovai Weaves',
-  },
-  {
-    quote:
-      'We came in asking for a campaign. We left with a reason for the campaign to exist. That reframing changed the entire business, not just the marketing.',
-    name: 'Rajesh Menon',
-    role: 'Chief Executive',
-    company: 'Nilgiri Estates',
-  },
-];
+export const testimonials: Testimonial[] = [];

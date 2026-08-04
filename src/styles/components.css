@@ -881,3 +881,318 @@
 .notfound__title { font-size: var(--step-3); letter-spacing: -0.03em; }
 .notfound__lead { font-size: var(--step-1); line-height: 1.5; }
 .notfound__cta { margin-top: 1rem; }
+
+/* ============================================================
+   GRID PRIMITIVES
+   The card-and-grid vocabulary the homepage rebuild is built on
+   (see docs/reference/homepage-grid-reference.png for the layout
+   the client asked for). Everything below is expressed in existing
+   tokens only — no new colours — so cards flip with
+   [data-theme="light"] and re-scope inside .on-ink for free.
+   ============================================================ */
+
+.card {
+  background: var(--bg-raise);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.4rem, 2.4vw, 2.1rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transition: border-color 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.card--gold { border-color: var(--line-gold); }
+.card--flush { background: transparent; }
+.card--pad-lg { padding: clamp(1.8rem, 3vw, 2.8rem); }
+
+/* Only lift cards that are actually interactive. */
+a.card:hover, .card--hover:hover { border-color: var(--line-gold); transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) {
+  a.card:hover, .card--hover:hover { transform: none; }
+}
+
+.card__n {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+.card__title {
+  font-size: var(--step-1);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.card__body { font-size: var(--step-0); line-height: 1.55; color: var(--text-secondary); }
+.card__rule { height: 1px; background: var(--line); margin-block: 0.3rem; }
+
+/* Numbered badge — the portfolio's gold square numeral. */
+.card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--btn-text, #0E0E0E);
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  line-height: 1;
+}
+
+/* The workhorse: 3x2, 2x2, 5-across all come from this. */
+.card-grid {
+  display: grid;
+  gap: clamp(0.9rem, 1.8vw, 1.4rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+}
+/* Explicit column counts, not auto-fit. auto-fit keys off a min track width,
+   so at 1440px+ a "2-up" grid silently became 3-up and the 3-up became 4-up —
+   the layout has to hold the shape the reference specifies (3x2 services,
+   2x2 reasons, 2-up case studies), not merely fill the row. */
+.card-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+@media (max-width: 1100px) {
+  .card-grid--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .card-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-grid--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .card-grid--2,
+  .card-grid--3,
+  .card-grid--5 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Bordered row of divided figures. */
+.stat-bar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  /* 3x2, matching the portfolio's own "Results Snapshot" page. Six across at
+     1440px leaves ~200px per figure, which crushes the two-line labels. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-raise);
+  overflow: hidden;
+}
+.stat-bar__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: clamp(1.3rem, 2.4vw, 1.9rem);
+  border-inline-start: 1px solid var(--line);
+  border-block-start: 1px solid var(--line);
+}
+/* Suppress the outer edges: first column has no left rule, first row no top. */
+.stat-bar__item:nth-child(3n + 1) { border-inline-start: 0; }
+.stat-bar__item:nth-child(-n + 3) { border-block-start: 0; }
+@media (max-width: 900px) {
+  .stat-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-bar__item:nth-child(3n + 1) { border-inline-start: 1px solid var(--line); }
+  .stat-bar__item:nth-child(-n + 3) { border-block-start: 1px solid var(--line); }
+  .stat-bar__item:nth-child(odd) { border-inline-start: 0; }
+  .stat-bar__item:nth-child(-n + 2) { border-block-start: 0; }
+}
+.stat-bar__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.9rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+.stat-bar__label { font-size: var(--step-0); color: var(--text); margin-top: 0.2rem; }
+.stat-bar__sub { font-size: var(--step--1); color: var(--text-secondary); }
+/* Single column: every rule becomes a horizontal divider. */
+@media (max-width: 640px) {
+  .stat-bar { grid-template-columns: minmax(0, 1fr); }
+  .stat-bar__item,
+  .stat-bar__item:nth-child(3n + 1),
+  .stat-bar__item:nth-child(odd) { border-inline-start: 0; }
+  .stat-bar__item,
+  .stat-bar__item:nth-child(-n + 3) { border-block-start: 1px solid var(--line); }
+  .stat-bar__item:first-child { border-block-start: 0; }
+}
+
+/* Section heading block, shared by every new grid band. */
+.band__head { margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem); }
+.band__title {
+  font-size: var(--step-2);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-top: 0.8rem;
+  max-width: 22ch;
+}
+.band__title-em { color: var(--accent); display: block; }
+.band__lead {
+  margin-top: 1rem;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 62ch;
+}
+
+/* Small pill — capability tags, service chips, metric chips. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--step--1);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.chip--gold { border-color: var(--line-gold); color: var(--accent); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* Tick / cross list — the portfolio's comparison panels. */
+.marklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+.marklist__item { display: flex; gap: 0.8rem; align-items: flex-start; font-size: var(--step-0); line-height: 1.45; }
+.marklist__mark { flex: none; width: 1.1rem; line-height: 1.45; }
+.marklist--no .marklist__mark { color: var(--text-secondary); }
+.marklist--yes .marklist__mark { color: var(--accent); }
+.marklist--no .marklist__item { color: var(--text-secondary); }
+
+/* Empty state for sections awaiting real content. */
+.band__empty {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  font-size: var(--step-0);
+  color: var(--text-secondary);
+}
+
+/* ---- Founder ------------------------------------------------ */
+.founder__inner {
+  display: grid;
+  /* The card is capped rather than given a share of the row — at 1440px a 5fr
+     column made the placeholder portrait ~600px tall and it swallowed the band. */
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: clamp(1.4rem, 3vw, 3.5rem);
+  align-items: start;
+}
+.founder__card { gap: 0.4rem; }
+.founder__portrait {
+  aspect-ratio: 4 / 5;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.1rem;
+}
+.founder__portrait img { width: 100%; height: 100%; object-fit: cover; }
+.founder__monogram {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 5rem);
+  color: var(--accent);
+  opacity: 0.45;
+  line-height: 1;
+}
+.founder__name { font-family: var(--font-display); font-size: var(--step-2); letter-spacing: -0.02em; line-height: 1.1; }
+.founder__role { font-size: var(--step-0); }
+.founder__stat { font-family: var(--font-display); font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); line-height: 1; letter-spacing: -0.03em; color: var(--accent); }
+.founder__stat-label { font-size: var(--step--1); line-height: 1.45; }
+
+.timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(1.2rem, 2.4vw, 1.8rem); }
+.timeline__item { display: flex; gap: 1rem; align-items: flex-start; }
+.timeline__title { font-size: var(--step-1); line-height: 1.2; letter-spacing: -0.015em; }
+.timeline__text { font-size: var(--step-0); line-height: 1.55; margin-top: 0.4rem; }
+.founder__caps { margin-top: clamp(1.6rem, 3vw, 2.4rem); }
+@media (max-width: 860px) {
+  .founder__inner { grid-template-columns: 1fr; }
+  .founder__card { max-width: 22rem; }
+}
+
+/* ---- Why now ------------------------------------------------ */
+.whynow__head { display: flex; gap: 0.9rem; align-items: center; }
+
+/* ---- FAQ ---------------------------------------------------- */
+.faq { display: flex; flex-direction: column; }
+.faq__item { border-top: 1px solid var(--line); }
+.faq__item:last-child { border-bottom: 1px solid var(--line); }
+.faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: clamp(1rem, 2vw, 1.4rem);
+  font-size: var(--step-1);
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.3s var(--ease);
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q:hover { color: var(--accent); }
+.faq__q:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* Plus that becomes a minus — drawn, so it needs no icon font. */
+.faq__icon { position: relative; flex: none; width: 0.9rem; height: 0.9rem; }
+.faq__icon::before, .faq__icon::after {
+  content: ""; position: absolute; inset-inline: 0; top: 50%;
+  height: 1px; background: var(--accent);
+  transition: transform 0.35s var(--ease);
+}
+.faq__icon::after { transform: rotate(90deg); }
+.faq__item[open] .faq__icon::after { transform: rotate(0deg); }
+.faq__a { padding-bottom: clamp(1rem, 2vw, 1.5rem); font-size: var(--step-0); line-height: 1.6; max-width: 62ch; }
+
+/* ---- Collaborative brands ----------------------------------- */
+.collab__note { margin-top: clamp(1.2rem, 2.4vw, 1.8rem); font-size: var(--step--1); line-height: 1.55; color: var(--text-secondary); max-width: 72ch; font-style: italic; }
+.collab__name { font-family: var(--font-display); font-size: var(--step-1); letter-spacing: -0.015em; }
+.collab__followers { color: var(--accent); font-size: var(--step-0); margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+
+/* ---- Case-study cards --------------------------------------- */
+.case-card__top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.case-card__name { font-family: var(--font-display); font-size: var(--step-2); letter-spacing: -0.025em; line-height: 1.1; }
+.case-card__metric { font-family: var(--font-display); font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.9rem); line-height: 1; letter-spacing: -0.03em; color: var(--accent); }
+.case-card__metric-label { font-size: var(--step--1); color: var(--text-secondary); }
+.case-card__foot { margin-top: auto; padding-top: 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.case-card__arrow { color: var(--accent); font-size: var(--step-1); transition: transform 0.35s var(--ease); }
+a.card:hover .case-card__arrow { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { a.card:hover .case-card__arrow { transform: none; } }
+
+/* ---- Framework steps (5-across) ----------------------------- */
+.framework__steps { list-style: none; margin: 0; padding: 0; }
+.fstep { gap: 0.5rem; }
+
+/* ---- Service cards ------------------------------------------ */
+.service-card .card__n { opacity: 0.55; transition: opacity 0.4s var(--ease); }
+.service-card:hover .card__n { opacity: 1; }
+
+/* ---- Work gallery: view-all link ---------------------------- */
+.work-gallery__more { margin-top: clamp(1.8rem, 3.5vw, 2.6rem); }
+.collab__head { margin-top: clamp(3rem, 6vw, 5rem); }
+
+/* ---- Work index rows (metric-led) --------------------------- */
+.work-row { border-top: 1px solid var(--line); padding-block: clamp(2rem, 4vw, 3.2rem); }
+.work-row:last-of-type { border-bottom: 1px solid var(--line); }
+.work-row__inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 15rem);
+  gap: clamp(1.2rem, 3vw, 2.6rem);
+  align-items: start;
+}
+.work-row__n {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  padding-top: 0.4rem;
+}
+.work-row__metric { justify-content: center; gap: 0.3rem; }
+.project-metric { margin-top: clamp(2rem, 5vw, 3.4rem); align-items: flex-start; gap: 0.35rem; }
+@media (max-width: 860px) {
+  .work-row__inner { grid-template-columns: auto minmax(0, 1fr); }
+  .work-row__metric { grid-column: 1 / -1; }
+}
