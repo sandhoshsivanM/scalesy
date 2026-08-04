@@ -10,7 +10,17 @@
   font-size: 1.15rem;
   color: var(--text);
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;   /* mark + word, optically centred */
+  gap: 0.55rem;
+}
+/* Height-driven so the mark scales with the wordmark; width auto preserves the
+   111x160 ratio. The em unit ties it to the lockup's own font-size, so the
+   footer's larger wordmark gets a proportionally larger mark for free. */
+.logo__mark {
+  height: 1.7em;
+  width: auto;
+  display: block;
+  flex: none;
 }
 .logo__dot {
   color: var(--accent);
