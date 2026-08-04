@@ -683,35 +683,13 @@
 .brand-moment__statement { font-family: var(--font-display); font-size: var(--step-3); letter-spacing: -0.03em; line-height: 1; color: var(--text-on-ink); font-weight: 450; }
 .brand-moment__tagline { width: min(30rem, 90%); }
 
-/* ---- Growth Framework -------------------------------------- */
-.framework__inner { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); }
-.framework__intro { grid-column: 1 / 5; }
-.framework__intro-inner { position: sticky; top: 110px; }
-.framework__title { margin-top: clamp(1.6rem, 3vw, 2.4rem); font-size: var(--step-2); letter-spacing: -0.02em; color: var(--text); max-width: 16ch; }
-.framework__note { margin-top: 1.2rem; font-size: var(--step-0); }
-.framework__scale { margin-top: clamp(2.5rem, 5vw, 4rem); height: 22rem; }
-.framework__body { grid-column: 6 / -1; position: relative; }
-.framework__spine { position: absolute; left: 0; top: 0; width: 2px; height: 100%; overflow: visible; }
-.framework__spine-bg { stroke: var(--line-faint); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.framework__spine-fill { stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; transform-box: view-box; }
-.framework__list { list-style: none; margin: 0; padding: 0 0 0 clamp(1.5rem, 3vw, 3rem); }
-.fstep { display: grid; grid-template-columns: minmax(3rem, 5rem) 1fr; gap: clamp(1.2rem, 3vw, 3rem); padding-block: clamp(1.8rem, 3.5vw, 2.6rem); border-top: 1px solid var(--line-faint); position: relative; }
-.fstep:first-child { padding-top: 0; border-top: 0; }
-.fstep:last-child { border-bottom: 1px solid var(--line-faint); }
-.fstep::before { content: ""; position: absolute; top: -1px; left: 0; width: 2.4rem; height: 1px; background: var(--accent); }
-.fstep:first-child::before { display: none; }
-.fstep__n { font-family: var(--font-display); font-size: var(--step-1); color: var(--accent); }
-.fstep__title { font-size: var(--step-2); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
-.fstep__body { font-size: var(--step-0); line-height: 1.6; max-width: 44ch; }
-@media (max-width: 860px) {
-  .framework__intro { grid-column: 1 / -1; }
-  .framework__intro-inner { position: static; }
-  .framework__scale { display: none; }
-  .framework__body { grid-column: 1 / -1; margin-top: clamp(2.5rem, 6vw, 3.5rem); }
-  .framework__spine { display: none; }
-  .framework__list { padding-left: 0; }
-  .fstep { grid-template-columns: 3rem 1fr; }
-}
+/* ---- Growth Framework --------------------------------------
+   The sticky-intro + GSAP-scrubbed vertical spine layout was replaced by a
+   5-across card row; its rules lived here. They are deleted rather than left
+   dormant because `.fstep` is still the step class, and the old
+   `.fstep:first-child { padding-top: 0 }` silently un-padded the first card,
+   floating its icon 34px above the other four. See the .fstep rule further
+   down, next to the other grid styles. */
 
 /* ---- Engagement -------------------------------------------- */
 .engagement__head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
@@ -1196,3 +1174,44 @@ a.card:hover .case-card__arrow { transform: translateX(4px); }
   .work-row__inner { grid-template-columns: auto minmax(0, 1fr); }
   .work-row__metric { grid-column: 1 / -1; }
 }
+
+/* ---- Icons -------------------------------------------------- */
+.icon { width: 1.5rem; height: 1.5rem; display: block; }
+.card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--accent);
+  background: var(--bg);
+  margin-bottom: 0.5rem;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+.card__icon--badge { margin-bottom: 0; }
+a.card:hover .card__icon, .card--hover:hover .card__icon { border-color: var(--line-gold); }
+/* With an icon carrying the card, the step numeral steps back to a label. */
+.card__n--sm {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  letter-spacing: 0.18em;
+  color: var(--text-secondary);
+}
+
+/* ---- Elevation ----------------------------------------------
+   The identity is border-led, not shadow-led, so cards stay flat at rest.
+   Depth is reserved for the hover state on interactive cards — it signals
+   "this is clickable" rather than decorating every panel. */
+a.card, .card--hover { will-change: transform; }
+a.card:hover, .card--hover:hover { box-shadow: var(--shadow-lift); }
+@media (prefers-reduced-motion: reduce) {
+  a.card:hover, .card--hover:hover { box-shadow: none; }
+}
+
+/* ---- Plot beside the comparison ----------------------------- */
+.why__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: clamp(1.4rem, 3vw, 3rem); align-items: center; }
+.why__plot { max-width: 20rem; width: 100%; }
+@media (max-width: 1000px) { .why__inner { grid-template-columns: 1fr; } .why__plot { display: none; } }

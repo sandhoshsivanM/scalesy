@@ -1,6 +1,7 @@
 import { studio, comparison } from '@/data/studio';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
+import { GrowthPlot } from '@/components/graphics/GrowthPlot';
 
 /**
  * "Every Street Has Two Agencies" — the portfolio's positioning contrast,
@@ -27,7 +28,8 @@ export function WhyScalesy({ index = '03' }: { index?: string }) {
           ))}
         </div>
 
-        <div className="card-grid card-grid--2">
+        <div className="why__inner">
+          <div className="card-grid card-grid--2">
           <Reveal className="card card--pad-lg" delay={200}>
             <p className="eyebrow">{comparison.theirs.title}</p>
             <ul className="marklist marklist--no">
@@ -56,6 +58,16 @@ export function WhyScalesy({ index = '03' }: { index?: string }) {
                 </li>
               ))}
             </ul>
+          </Reveal>
+          </div>
+
+          {/* The studio's own measurement graphic — an abstract ascending plot
+              with no data labels. The layout reference puts a revenue dashboard
+              here (2,543 leads, ₹32.6L revenue, 4.6X ROAS), but those figures
+              are from a different deck and inventing client performance data
+              was not an option. Hidden below 1000px. */}
+          <Reveal className="why__plot" delay={340}>
+            <GrowthPlot />
           </Reveal>
         </div>
       </div>

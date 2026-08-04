@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { services } from '@/data/services';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
+import { Icon } from '@/components/ui/Icon';
 import { useCursor } from '@/providers/CursorProvider';
 
 /**
@@ -36,7 +37,10 @@ export function FeaturedServices({ index = '04' }: { index?: string }) {
                 onMouseEnter={() => setCursor('view', 'Enquire')}
                 onMouseLeave={() => setCursor('default')}
               >
-                <span className="card__n">{`0${i + 1}`}</span>
+                <span className="card__icon">
+                  <Icon name={s.icon} />
+                </span>
+                <span className="card__n card__n--sm">{`0${i + 1}`}</span>
                 <h3 className="card__title">{s.title}</h3>
                 <p className="card__body">{s.summary}</p>
               </Link>

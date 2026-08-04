@@ -1,6 +1,7 @@
 import { whyNow } from '@/data/whyNow';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
+import { Icon } from '@/components/ui/Icon';
 
 /** "Why Work With Us Now" — four numbered reason cards, 2x2. */
 export function WhyNow({ index = '08' }: { index?: string }) {
@@ -22,8 +23,8 @@ export function WhyNow({ index = '08' }: { index?: string }) {
           {whyNow.map((r, i) => (
             <Reveal className="card card--pad-lg whynow__card" delay={140 + i * 70} key={r.n}>
               <div className="whynow__head">
-                <span className="card__badge" aria-hidden="true">
-                  {r.n}
+                <span className="card__icon card__icon--badge">
+                  <Icon name={r.icon} />
                 </span>
                 <h3 className="card__title">{r.title}</h3>
               </div>

@@ -1,4 +1,5 @@
 // SCALESY — shared content types.
+import type { IconName } from '@/components/ui/Icon';
 
 export interface WorkSection {
   heading: string;
@@ -45,6 +46,7 @@ export interface Discipline {
 export interface Service {
   title: string;
   summary: string;
+  icon: IconName;
 }
 
 export interface Testimonial {
