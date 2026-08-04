@@ -926,7 +926,17 @@ a.card:hover, .card--hover:hover { border-color: var(--line-gold); transform: tr
   display: grid;
   gap: clamp(0.9rem, 1.8vw, 1.4rem);
   grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  align-items: stretch;
 }
+/* Cards must fill their row, not self-size to their copy — otherwise a card
+   with two lines of body text ends short next to one with four, and the row
+   looks ragged.
+   Grid items already stretch, but a card is often wrapped in a <Reveal> div:
+   the wrapper stretches while the card inside it keeps content height. Make
+   the wrapper a column flex container and let the card grow into it. Handles
+   both shapes — card-as-grid-item and card-inside-wrapper. */
+.card-grid > * { display: flex; flex-direction: column; }
+.card-grid > * > .card { flex: 1 1 auto; }
 /* Explicit column counts, not auto-fit. auto-fit keys off a min track width,
    so at 1440px+ a "2-up" grid silently became 3-up and the 3-up became 4-up —
    the layout has to hold the shape the reference specifies (3x2 services,
