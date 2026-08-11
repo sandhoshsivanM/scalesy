@@ -1,0 +1,95 @@
+name: Sync content from Google Sheet
+
+# Pulls the clients / metrics / case_studies tabs into src/data/generated/*.json,
+# commits any change, then builds and deploys — all in one run.
+#
+# WHY IT DEPLOYS ITSELF rather than letting the commit trigger deploy.yml:
+# a push made with GITHUB_TOKEN deliberately does NOT trigger other workflows
+# (GitHub blocks it to prevent loops). So if this job only committed, the site
+# would never rebuild. Doing the deploy here keeps it to one click.
+
+on:
+  # The "Publish" button in the sheet fires this (see docs/CONTENT.md).
+  repository_dispatch:
+    types: [sync-content]
+  # ...and it can always be run by hand from the Actions tab.
+  workflow_dispatch:
+  # Safety net: if a webhook is ever missed, the sheet still lands within a day.
+  schedule:
+    - cron: '17 3 * * *'
+
+permissions:
+  contents: write      # to commit the regenerated JSON
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sync-build-deploy:
+    runs-on: ubuntu-latest
+    env:
+      PUBLIC_BASE: /scalesy
+      SCALESY_SHEET_ID: ${{ vars.SCALESY_SHEET_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Guard — sheet id configured
+        run: |
+          if [ -z "$SCALESY_SHEET_ID" ]; then
+            echo "::error::Repository variable SCALESY_SHEET_ID is not set."
+            echo "Settings → Secrets and variables → Actions → Variables → New repository variable."
+            exit 1
+          fi
+
+      # If the sheet is malformed the script exits non-zero WITHOUT writing, so
+      # the committed JSON is untouched and the live site keeps its last good
+      # content. The run goes red and GitHub emails the failure.
+      - name: Pull content from the sheet
+        run: node scripts/sync-content.mjs
+
+      - name: Commit any change
+        id: commit
+        run: |
+          git config user.name  "scalesy-content-bot"
+          git config user.email "actions@github.com"
+          if git diff --quiet -- src/data/generated; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No content change — rebuilding anyway so a manual run still republishes."
+          else
+            git add src/data/generated
+            git commit -m "content: sync from Google Sheet [skip ci]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build (vite-react-ssg, prerendered)
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: sync-build-deploy
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

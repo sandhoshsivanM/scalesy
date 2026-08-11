@@ -1,0 +1,61 @@
+[
+  {
+    "id": "audience",
+    "count": 40,
+    "suffix": "K+",
+    "label": "Personal audience built organically",
+    "short": "Audience",
+    "sub": "Founder’s own Instagram, from scratch",
+    "icon": "founder",
+    "hero": true
+  },
+  {
+    "id": "brands",
+    "count": 5,
+    "suffix": "+",
+    "label": "Brands scaled",
+    "short": "Brands",
+    "sub": "Across fashion, food & education",
+    "icon": "team",
+    "hero": true
+  },
+  {
+    "id": "walkins",
+    "count": 10,
+    "suffix": "X",
+    "label": "Best-case walk-in growth",
+    "short": "Walk-ins",
+    "sub": "From organic content alone",
+    "icon": "scale",
+    "hero": true
+  },
+  {
+    "id": "followers",
+    "value": "0→20K+",
+    "label": "Followers grown for a client",
+    "short": "Followers",
+    "sub": "From a standing start",
+    "icon": "organic",
+    "hero": false
+  },
+  {
+    "id": "revenue",
+    "count": 2,
+    "suffix": "X",
+    "label": "Revenue growth",
+    "short": "Revenue",
+    "sub": "Driven by a single ad campaign",
+    "icon": "paid",
+    "hero": true
+  },
+  {
+    "id": "reach",
+    "count": 90,
+    "suffix": "K+",
+    "label": "Combined audience",
+    "short": "Reach",
+    "sub": "Across collaborative brand work",
+    "icon": "social",
+    "hero": false
+  }
+]
