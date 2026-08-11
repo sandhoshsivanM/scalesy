@@ -6,64 +6,150 @@
 
 /* ============================================================
    SCALESY — Global stylesheet
-   Dark premium editorial interface. Swiss grid, hairline gold
-   dividers, precision-measurement motif. No gradients, no glow,
-   no glass, no shadows-as-decoration.
+
+   COLOUR SYSTEM
+   Gold is the brand, but it is a full tonal ramp (--gold-50 …
+   --gold-900), not one flat accent. Everything else derives from
+   it: warm-tinted neutrals rather than pure greys, four stacked
+   surface levels for real elevation, a two-stop gradient reserved
+   for primary actions, and a warm bronze counter-tone (--accent-2)
+   used ONLY to separate a second data series from the first.
+   That ramp is what gives depth — a single mid-gold on flat panels
+   is what makes an interface read as generic.
+
+   SURFACES
+   --bg is the page. --surface-1/2/3 stack above it, each a step
+   lighter (dark theme) or a step warmer (light theme). A card
+   never sits on a surface of its own value; check the level when
+   nesting, or the card disappears into its container.
+
+   ELEVATION
+   --elev-1/2/3 are two-layer shadows (tight contact + broad
+   ambient). Elevation always moves WITH surface level.
+
+   Every token is redefined in three places — :root (dark),
+   [data-theme="light"], and .on-ink — so a dark band renders
+   correctly inside a light page. Miss one and the band inherits
+   the page theme.
+
    Custom CSS below sits outside Tailwind's layers, so the brand
    reset and primitives always win over preflight.
    ============================================================ */
 
-/* ---- Tokens ------------------------------------------------
-   Two themes, gold accent in both. DARK (black + gold) is the default;
-   `html[data-theme="light"]` is WHITE + gold. The toggle in the header
-   swaps `data-theme` and persists it. */
+/* ---- Gold ramp (theme-independent) -------------------------- */
 :root {
-  /* DARK — black + gold */
-  --bg:            #0E0E0E;
-  --bg-raise:      #171717;   /* cards / subtle panels */
-  --ink:           #151515;   /* contrast band bg */
-  --accent:        #CFA94A;   /* gold — text, links, index, ticks */
-  --accent-press:  #E0BC63;
-  --gold:          #CFA94A;
-  --btn-bg:        #CFA94A;   /* filled button */
-  --btn-bg-press:  #E0BC63;
-  --btn-text:      #0E0E0E;
-  --text:          #F5F4F0;
-  --text-secondary:#9C9A92;
-  --text-on-ink:   #F5F4F0;   /* text on contrast bands */
-  --text-on-ink-2: #9C9A92;
+  --gold-50:  #FBF6E9;
+  --gold-100: #F5E9C6;
+  --gold-200: #EBD79C;
+  --gold-300: #DFC275;
+  --gold-400: #D6B45C;
+  --gold-500: #CFA94A;   /* brand gold */
+  --gold-600: #B8912F;
+  --gold-700: #96741F;
+  --gold-800: #6E5314;
+  --gold-900: #4A360C;
+  /* Bronze counter-tone. The ONLY non-gold hue, and only ever used to
+     separate a second chart series from the first. Never for UI chrome. */
+  --bronze-300: #C08A5E;
+  --bronze-500: #9B6A42;
+}
 
-  --line:          rgba(255, 255, 255, 0.13);
-  --line-strong:   rgba(255, 255, 255, 0.26);
-  --line-faint:    rgba(255, 255, 255, 0.07);
-  --line-gold:     rgba(207, 169, 74, 0.5);
+/* ---- DARK (default) ---------------------------------------- */
+:root {
+  /* Warm-tinted blacks, not neutral greys — a pure #111 next to gold
+     reads cold and cheap. Each step is ~+4% lightness. */
+  --bg:            #0B0A09;
+  --surface-1:     #121110;
+  --surface-2:     #1A1816;
+  --surface-3:     #23201C;
+  --bg-raise:      var(--surface-2);   /* legacy alias */
+  --ink:           #131211;            /* contrast band */
+
+  --accent:        var(--gold-500);
+  --accent-soft:   var(--gold-300);
+  --accent-press:  var(--gold-400);
+  --accent-2:      var(--bronze-300);
+  --gold:          var(--gold-500);
+
+  --btn-bg:        var(--gold-500);
+  --btn-bg-press:  var(--gold-400);
+  --btn-text:      #14110A;
+
+  --text:          #F7F5F0;
+  --text-secondary:#A5A099;
+  --text-muted:    #75706A;
+  --text-on-ink:   #F7F5F0;
+  --text-on-ink-2: #A5A099;
+
+  --line:          rgba(255, 250, 235, 0.11);
+  --line-strong:   rgba(255, 250, 235, 0.22);
+  --line-faint:    rgba(255, 250, 235, 0.06);
+  --line-gold:     rgba(207, 169, 74, 0.42);
+
+  --grad-accent:   linear-gradient(135deg, var(--gold-300) 0%, var(--gold-500) 55%, var(--gold-600) 100%);
+  --grad-veil:     linear-gradient(180deg, rgba(207, 169, 74, 0.22) 0%, rgba(207, 169, 74, 0) 100%);
+  --grad-surface:  linear-gradient(180deg, rgba(255, 250, 235, 0.045) 0%, rgba(255, 250, 235, 0) 60%);
+  --glow-accent:   radial-gradient(60% 60% at 50% 0%, rgba(207, 169, 74, 0.16) 0%, rgba(207, 169, 74, 0) 70%);
+  --tint-accent:   rgba(207, 169, 74, 0.12);
+  --tint-accent-2: rgba(207, 169, 74, 0.05);
+
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --elev-2: 0 2px 4px rgba(0, 0, 0, 0.36), 0 8px 18px -8px rgba(0, 0, 0, 0.55);
+  --elev-3: 0 4px 10px rgba(0, 0, 0, 0.40), 0 22px 48px -18px rgba(0, 0, 0, 0.72);
+  --shadow-card:   var(--elev-2);
+  --shadow-lift:   var(--elev-3), 0 0 0 1px rgba(207, 169, 74, 0.20);
 
   color-scheme: dark;
 }
 
+/* ---- LIGHT -------------------------------------------------- */
 :root[data-theme="light"] {
-  /* WHITE — white + gold */
-  --bg:            #FFFFFF;
-  --bg-raise:      #F5F4F0;
-  --ink:           #121212;
-  --accent:        #8A6A1C;   /* deeper gold, legible on white */
-  --accent-press:  #6E5314;
-  --gold:          #B8912F;
-  --btn-bg:        #C9A24B;
-  --btn-bg-press:  #B8912F;
-  --btn-text:      #14120C;
-  --text:          #16150F;
-  --text-secondary:#5E5B52;
-  --text-on-ink:   #F5F4F0;
-  --text-on-ink-2: #A6A29A;
+  /* Warm off-whites. A pure #FFF page under a gold brand reads clinical;
+     these carry a trace of the gold's warmth through every surface.
+     The steps are spaced wider than a first pass had them — at ~2% apart the
+     panels were technically layered but read as one flat cream field. */
+  --bg:            #FFFCF6;
+  --surface-1:     #FAF6EC;
+  --surface-2:     #F4EEDF;
+  --surface-3:     #EBE2CD;
+  --bg-raise:      var(--surface-1);
+  --ink:           #14120F;
 
-  --line:          rgba(20, 18, 12, 0.14);
-  --line-strong:   rgba(20, 18, 12, 0.26);
-  --line-faint:    rgba(20, 18, 12, 0.07);
-  --line-gold:     rgba(138, 106, 28, 0.5);
+  /* Mid-gold fails contrast on a light surface, so text-bearing gold
+     steps down the ramp while fills stay bright. */
+  --accent:        var(--gold-700);
+  --accent-soft:   var(--gold-600);
+  --accent-press:  var(--gold-800);
+  --accent-2:      var(--bronze-500);
+  --gold:          var(--gold-600);
 
-  /* On white, a conventional neutral shadow reads correctly. */
-  --shadow-lift:   0 10px 28px -14px rgba(20, 18, 12, 0.32);
+  --btn-bg:        var(--gold-500);
+  --btn-bg-press:  var(--gold-600);
+  --btn-text:      #14110A;
+
+  --text:          #17140E;
+  --text-secondary:#5C564C;
+  --text-muted:    #8A8377;
+  --text-on-ink:   #F7F5F0;
+  --text-on-ink-2: #A5A099;
+
+  --line:          rgba(30, 24, 12, 0.15);
+  --line-strong:   rgba(30, 24, 12, 0.28);
+  --line-faint:    rgba(30, 24, 12, 0.08);
+  --line-gold:     rgba(150, 116, 31, 0.45);
+
+  --grad-accent:   linear-gradient(135deg, var(--gold-400) 0%, var(--gold-500) 45%, var(--gold-600) 100%);
+  --grad-veil:     linear-gradient(180deg, rgba(150, 116, 31, 0.18) 0%, rgba(150, 116, 31, 0) 100%);
+  --grad-surface:  linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 60%);
+  --glow-accent:   radial-gradient(60% 60% at 50% 0%, rgba(207, 169, 74, 0.14) 0%, rgba(207, 169, 74, 0) 70%);
+  --tint-accent:   rgba(150, 116, 31, 0.09);
+  --tint-accent-2: rgba(150, 116, 31, 0.04);
+
+  --elev-1: 0 1px 2px rgba(30, 24, 12, 0.05);
+  --elev-2: 0 1px 2px rgba(30, 24, 12, 0.05), 0 6px 16px -6px rgba(30, 24, 12, 0.12);
+  --elev-3: 0 2px 6px rgba(30, 24, 12, 0.06), 0 18px 40px -14px rgba(30, 24, 12, 0.20);
+  --shadow-card:   var(--elev-2);
+  --shadow-lift:   var(--elev-3), 0 0 0 1px rgba(150, 116, 31, 0.16);
 
   color-scheme: light;
 }
@@ -73,26 +159,36 @@
   --font-display: 'Neue Montreal', 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Editorial type scale (fluid) */
+  /* Type scale. --step-2 (section titles) was the weak link: at 2.8rem max it
+     sat too close to --step-1 body-lead, so headings never asserted. It now
+     opens a clear gap, and a --step--2 is added for the micro-labels that were
+     being faked with hardcoded rem values across the components sheet. */
+  --step--2: clamp(0.66rem, 0.63rem + 0.14vw, 0.74rem);
   --step--1: clamp(0.78rem, 0.74rem + 0.18vw, 0.88rem);
   --step-0:  clamp(0.95rem, 0.90rem + 0.24vw, 1.05rem);
-  --step-1:  clamp(1.20rem, 1.05rem + 0.70vw, 1.60rem);
-  --step-2:  clamp(1.70rem, 1.35rem + 1.60vw, 2.80rem);
+  --step-1:  clamp(1.15rem, 1.02rem + 0.62vw, 1.45rem);
+  --step-2:  clamp(1.85rem, 1.35rem + 2.10vw, 3.30rem);
   --step-3:  clamp(2.40rem, 1.70rem + 3.20vw, 4.60rem);
   --step-4:  clamp(3.10rem, 1.90rem + 5.60vw, 7.20rem);
 
-  /* Spacing / rhythm */
+  /* Spacing / rhythm — an 8px base so component padding, gaps and section
+     rhythm all land on the same grid instead of drifting per component. */
+  --sp-1: 0.5rem;
+  --sp-2: 0.75rem;
+  --sp-3: 1rem;
+  --sp-4: 1.5rem;
+  --sp-5: 2rem;
+  --sp-6: 3rem;
+  --sp-7: 4rem;
   --gutter: clamp(1.4rem, 5vw, 6rem);   /* page outer margin */
-  --space-section: clamp(3.75rem, 6vw, 6.25rem);
+  --space-section: clamp(4.5rem, 7vw, 8rem);
 
-  /* Card corner. Deliberately small — the identity is a precision/measurement
-     language, so cards read as panels on a grid, not as soft SaaS tiles. */
-  --radius: 4px;
-
-  /* Depth is a hover affordance, not decoration — see .card in components.css.
-     Tuned per theme: a black shadow is invisible on a near-black surface, so
-     the dark theme lifts with a faint gold cast instead. */
-  --shadow-lift: 0 10px 30px -12px rgba(207, 169, 74, 0.28);
+  /* Card corners. Soft, so panels read as the modern agency tiles the layout
+     calls for. Buttons, pills and chips stay fully round (999px) and circular
+     badges stay 50% — those are set at the component, not from here. */
+  --radius-sm: 8px;    /* icon tiles, metric tiles, inputs */
+  --radius: 14px;      /* cards, panels, the default */
+  --radius-lg: 20px;   /* hero dashboard and other large surfaces */
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -127,13 +223,20 @@ body {
   overflow-x: hidden;
 }
 
+/* Display weight 500 at heading sizes: 450 on Neue Montreal reads under-set
+   against Inter body copy, which is a large part of why headings weren't
+   carrying. Optical sizing tightens tracking as the size grows. */
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 450;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
   margin: 0;
+  text-wrap: balance;
 }
+h1 { letter-spacing: -0.035em; }
+h2 { letter-spacing: -0.028em; }
+p { text-wrap: pretty; }
 
 p { margin: 0; }
 
@@ -152,11 +255,39 @@ img { display: block; max-width: 100%; height: auto; }
   color: var(--text-on-ink);
   --text: var(--text-on-ink);
   --text-secondary: var(--text-on-ink-2);
+  /* Surfaces must flip too, or a nested panel (.card, .hd, .hd__key, an SVG
+     node fill) keeps the PAGE theme's background — in light theme that paints
+     a cream card onto a black band, with secondary text unreadable on it.
+     Literal dark values, same as --accent is forced below. */
+  --bg: #0E0E0E;
+  --bg-raise: #171717;
   --line: rgba(255, 255, 255, 0.14);
   --line-strong: rgba(255, 255, 255, 0.28);
-  --line-faint: rgba(255, 255, 255, 0.08);
-  --accent: #CFA94A;
-  --line-gold: rgba(207, 169, 74, 0.5);
+  --line-faint: rgba(255, 250, 235, 0.06);
+  --line-gold: rgba(207, 169, 74, 0.42);
+  /* Third definition of the whole system. Without these a light-theme page
+     paints light surfaces, light gradients and neutral shadows onto a band
+     that is supposed to be dark. */
+  --bg: #0B0A09;
+  --surface-1: #121110;
+  --surface-2: #1A1816;
+  --surface-3: #23201C;
+  --bg-raise: #1A1816;
+  --accent: var(--gold-500);
+  --accent-soft: var(--gold-300);
+  --accent-2: var(--bronze-300);
+  --text-muted: #75706A;
+  --grad-accent: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-500) 55%, var(--gold-600) 100%);
+  --grad-veil: linear-gradient(180deg, rgba(207, 169, 74, 0.22) 0%, rgba(207, 169, 74, 0) 100%);
+  --grad-surface: linear-gradient(180deg, rgba(255, 250, 235, 0.045) 0%, rgba(255, 250, 235, 0) 60%);
+  --glow-accent: radial-gradient(60% 60% at 50% 0%, rgba(207, 169, 74, 0.16) 0%, rgba(207, 169, 74, 0) 70%);
+  --tint-accent: rgba(207, 169, 74, 0.12);
+  --tint-accent-2: rgba(207, 169, 74, 0.05);
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --elev-2: 0 2px 4px rgba(0, 0, 0, 0.36), 0 8px 18px -8px rgba(0, 0, 0, 0.55);
+  --elev-3: 0 4px 10px rgba(0, 0, 0, 0.40), 0 22px 48px -18px rgba(0, 0, 0, 0.72);
+  --shadow-card: var(--elev-2);
+  --shadow-lift: var(--elev-3), 0 0 0 1px rgba(207, 169, 74, 0.20);
 }
 .on-ink .text-secondary { color: var(--text-on-ink-2); }
 .on-ink .eyebrow { color: var(--text-on-ink-2); }
@@ -184,25 +315,33 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 /* ---- Eyebrow / index labels -------------------------------- */
+/* Section label. A small gold dot rather than a leading rule: the rule read
+   as a stray hairline once every band had one, and the dot ties to the same
+   mark used on list bullets and chart nodes. */
 .eyebrow {
   font-family: var(--font-body);
-  font-size: var(--step--1);
-  letter-spacing: 0.22em;
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--accent);
   display: inline-flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.55rem;
+  margin: 0;
 }
 .eyebrow::before {
   content: "";
-  width: 1.6rem;
-  height: 1px;
-  background: var(--gold);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
   display: inline-block;
+  flex: none;
 }
-.eyebrow--index { color: var(--accent); }
 .eyebrow--index > span:first-child { color: var(--accent); }
+.eyebrow--muted { color: var(--text-secondary); }
+.eyebrow--center { display: flex; justify-content: center; width: 100%; }
 
 /* ---- Hairline dividers (precision motif) ------------------- */
 .rule {
@@ -267,25 +406,40 @@ img { display: block; max-width: 100%; height: auto; }
 .cta__arrow { transition: transform 0.4s var(--ease); }
 .cta:hover .cta__arrow { transform: translateX(4px); }
 
-/* filled gold primary button — the commercial "Book a call" action */
+/* Filled gold primary button — the commercial "Book a call" action.
+   The gradient plus an inset top highlight is what makes it read as a
+   physical control rather than a flat coloured rectangle. Reserved for
+   primary actions so it always signals THE next step. */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  justify-content: center;
+  gap: 0.55rem;
   font-family: var(--font-body);
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--step--1);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.005em;
   color: var(--btn-text);
-  background: var(--btn-bg);
-  border: 1px solid var(--btn-bg);
+  background-color: var(--btn-bg);
+  background-image: var(--grad-accent);
+  border: 0;
   border-radius: 999px;
-  padding: 0.95rem 1.6rem;
+  padding: 0.9rem 1.55rem;
   cursor: pointer;
-  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
+  isolation: isolate;
+  box-shadow: var(--elev-2), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), filter 0.25s var(--ease);
 }
-.btn:hover { background: var(--btn-bg-press); border-color: var(--btn-bg-press); }
-.btn:active { transform: translateY(1px); }
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: var(--elev-3), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+.btn:active { transform: translateY(0); filter: brightness(0.98); }
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .btn:active { transform: none; }
+}
 .btn .btn__arrow { transition: transform 0.35s var(--ease); }
 .btn:hover .btn__arrow { transform: translateX(3px); }
 
@@ -293,11 +447,20 @@ img { display: block; max-width: 100%; height: auto; }
 .btn--ghost {
   color: var(--text);
   background: transparent;
-  border-color: var(--line-strong);
+  background-image: none;
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+  font-weight: 500;
 }
-.btn--ghost:hover { background: var(--bg-raise); border-color: var(--text); }
-.on-ink .btn--ghost { color: var(--text-on-ink); border-color: rgba(255,255,255,0.28); }
-.on-ink .btn--ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+.btn--ghost:hover {
+  background: var(--surface-2);
+  border-color: var(--line-gold);
+  color: var(--accent);
+  filter: none;
+  box-shadow: var(--elev-1);
+}
+.on-ink .btn--ghost { color: var(--text-on-ink); border-color: rgba(255, 250, 235, 0.24); }
+.on-ink .btn--ghost:hover { background: rgba(255, 250, 235, 0.07); border-color: var(--line-gold); color: var(--accent); }
 
 /* inline link with animated underline */
 .link-underline {

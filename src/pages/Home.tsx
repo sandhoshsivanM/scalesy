@@ -5,20 +5,29 @@ import { founder } from '@/data/founder';
 import { Hero } from '@/sections/Hero';
 import { ClientLogos } from '@/sections/ClientLogos';
 import { Proof } from '@/sections/Proof';
-import { WhyScalesy } from '@/sections/WhyScalesy';
 import { FeaturedServices } from '@/sections/FeaturedServices';
-import { GrowthFramework } from '@/sections/GrowthFramework';
-import { Founder } from '@/sections/Founder';
+import { GrowthSplit } from '@/sections/GrowthSplit';
 import { SelectedWorkGallery } from '@/sections/SelectedWorkGallery';
-import { WhyNow } from '@/sections/WhyNow';
 import { Testimonials } from '@/sections/Testimonials';
-import { Faq } from '@/sections/Faq';
-import { Contact } from '@/sections/Contact';
+import { FaqCta } from '@/sections/FaqCta';
 
-// Sections deliberately NOT on the homepage: Manifesto, System, BrandMoment,
-// Engagement, InsightsList. Their copy was fictional placeholder and the
-// layout reference has no analogue. The component files are kept in
-// src/sections/ so nothing is lost if they're wanted back.
+// The homepage is the layout reference's section list, in its order, and
+// nothing else:
+//
+//   Hero + dashboard → Trusted-by brands → Metrics → Services →
+//   Why Scalesy | 5-Step Growth System → Case studies → Testimonials →
+//   FAQ | Ready-to-scale CTA → Footer
+//
+// Removed because the reference has no slot for them. None of the content is
+// lost — each still lives on its own route:
+//   • Founder  → its copy is on /work and in the portfolio PDF
+//   • Why Now  → its four reasons are now checklist items in the Why Scalesy
+//                panel (src/data/partner.ts)
+//   • Collaborative brands → /work
+//   • Contact form → /contact, which the header and footer CTAs point at
+//
+// The section components themselves are kept in src/sections/ so nothing has
+// to be rewritten if any of them is wanted back.
 
 const orgJsonLd = {
   '@context': 'https://schema.org',
@@ -57,15 +66,11 @@ export default function Home() {
       <Hero />
       <ClientLogos />
       <Proof />
-      <WhyScalesy index="03" />
-      <FeaturedServices index="04" />
-      <GrowthFramework index="05" />
-      <Founder index="06" />
-      <SelectedWorkGallery index="07" />
-      <WhyNow index="08" />
-      <Faq index="09" />
-      <Testimonials index="10" />
-      <Contact index="11" />
+      <FeaturedServices />
+      <GrowthSplit />
+      <SelectedWorkGallery />
+      <Testimonials />
+      <FaqCta />
     </>
   );
 }

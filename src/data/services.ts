@@ -1,7 +1,15 @@
 // SCALESY — Services. Six entries, rendered as a 3x2 card grid.
-// Drawn from the capability set stated in the Scalesy Business Portfolio
-// (founder capability tags + the work actually delivered in the case studies):
-// Meta Ads · SEO · SMM · Content Strategy · Organic Growth · Paid Growth.
+//
+// Titles and framing follow the layout reference's service grid: Performance
+// Marketing, SEO, AI Automation, Content Systems, Landing Pages, and Analytics
+// & Reporting. That replaced the earlier set drawn from the portfolio PDF
+// (which framed the last three as Social Media / Organic Growth / Paid Growth);
+// the disciplines overlap, but the reference's naming is the one being shipped.
+//
+// One deviation, per the standing rule that figures must be real: the
+// reference's AI Automation card claims "Save 20+ hours every week." No such
+// measurement exists in the portfolio, so the benefit is stated without the
+// invented number. Put it back if it is ever measured.
 import type { Service } from './types';
 
 export const services: Service[] = [
@@ -9,36 +17,36 @@ export const services: Service[] = [
     title: 'Performance Marketing',
     icon: 'target',
     summary:
-      'Meta Ads built around the funnel stage they serve — not boosted posts. Campaigns are launched, measured, and scaled against real revenue.',
+      'Paid campaigns built around the funnel stage they serve — not boosted posts. Launched, measured, and scaled against real revenue.',
   },
   {
-    title: 'SEO',
+    title: 'SEO That Compounds',
     icon: 'search',
     summary:
-      'Local and on-site optimisation, including Google My Business, so the demand you create can actually find you.',
+      'Rank higher and turn organic traffic into sustainable revenue. On-site and local optimisation, including Google My Business.',
   },
   {
-    title: 'Social Media Marketing',
-    icon: 'social',
+    title: 'AI Automation',
+    icon: 'automation',
     summary:
-      'A consistent, managed presence across platforms — reels, brand storytelling, and the posting discipline that compounds.',
+      'Automate follow-ups, lead nurturing and CRM workflows, so no enquiry goes cold and your team stops doing it by hand.',
   },
   {
-    title: 'Content Strategy',
+    title: 'Content Systems',
     icon: 'content',
     summary:
-      'Content mapped to the funnel: what to say at awareness, what to say at conversion, and why each piece exists.',
+      'High-converting content mapped to the funnel: what to say at awareness, what to say at conversion, and why each piece exists.',
   },
   {
-    title: 'Organic Growth',
-    icon: 'organic',
+    title: 'Landing Pages',
+    icon: 'page',
     summary:
-      'Audience built from a standing start. Content designed to earn reach rather than rent it — the base every paid campaign performs better on.',
+      'Conversion-focused landing pages that turn clicks into customers — built around the message and the audience they serve.',
   },
   {
-    title: 'Paid Growth',
-    icon: 'paid',
+    title: 'Analytics & Reporting',
+    icon: 'analytics',
     summary:
-      'Budget deployed behind what is already working. Continuous testing, then scale — spend follows evidence, not instinct.',
+      'Data-driven insights with regular reporting, so you always know what is working, what is not, and where the next rupee should go.',
   },
 ];

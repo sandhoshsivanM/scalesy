@@ -4,13 +4,13 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Icon } from '@/components/ui/Icon';
 
 /** "Why Work With Us Now" — four numbered reason cards, 2x2. */
-export function WhyNow({ index = '08' }: { index?: string }) {
+export function WhyNow() {
   return (
     <section className="section" id="why-now" aria-labelledby="why-now-label">
       <div className="wrap">
         <div className="band__head">
           <Reveal>
-            <Eyebrow index={index} id="why-now-label">
+            <Eyebrow id="why-now-label" tone="accent">
               Why Now
             </Eyebrow>
           </Reveal>

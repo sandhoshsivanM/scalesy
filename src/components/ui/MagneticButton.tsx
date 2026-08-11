@@ -1,7 +1,6 @@
 import { useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useMagnetic } from '@/hooks/useMagnetic';
-import { useCursor } from '@/providers/CursorProvider';
 
 interface MagneticProps {
   children: ReactNode;
@@ -12,7 +11,6 @@ interface MagneticProps {
   href?: string;
   strength?: number;
   ariaLabel?: string;
-  cursorLabel?: string;
 }
 
 /**
@@ -27,20 +25,13 @@ export function MagneticButton({
   href,
   strength = 0.35,
   ariaLabel,
-  cursorLabel,
 }: MagneticProps) {
   const ref = useRef<HTMLAnchorElement>(null);
   useMagnetic(ref, { strength });
-  const { setCursor } = useCursor();
-
-  const hoverProps = {
-    onMouseEnter: () => setCursor(cursorLabel ? 'label' : 'view', cursorLabel),
-    onMouseLeave: () => setCursor('default'),
-  };
 
   if (to) {
     return (
-      <Link ref={ref} to={to} className={className} aria-label={ariaLabel} {...hoverProps}>
+      <Link ref={ref} to={to} className={className} aria-label={ariaLabel}>
         {children}
       </Link>
     );
@@ -52,7 +43,6 @@ export function MagneticButton({
       className={className}
       aria-label={ariaLabel}
       {...(href?.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
-      {...hoverProps}
     >
       {children}
     </a>

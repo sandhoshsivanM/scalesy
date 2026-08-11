@@ -21,7 +21,13 @@ export function useCountUp({ target, pad = 0, prefix = '', suffix = '', duration
     return prefix + n + suffix;
   };
 
-  const [display, setDisplay] = useState(() => format(0));
+  // Initialise to the FINAL value, not zero. This is prerendered output: with
+  // JS disabled the stat bar must read "40K+", not "0K+" — a zero here is
+  // wrong content, not merely an un-animated state, and it would contradict
+  // the progressive-enhancement contract in global.css. The count-up resets to
+  // zero inside run(), on the animation's own first frame, so there is no
+  // flash: the reset and the first rAF tick happen together.
+  const [display, setDisplay] = useState(() => format(target));
 
   useEffect(() => {
     const el = ref.current;
@@ -32,6 +38,7 @@ export function useCountUp({ target, pad = 0, prefix = '', suffix = '', duration
         setDisplay(format(target));
         return;
       }
+      setDisplay(format(0));
       let start: number | null = null;
       const step = (t: number) => {
         if (start === null) start = t;

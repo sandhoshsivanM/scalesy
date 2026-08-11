@@ -7,6 +7,12 @@
 // `image` is intentionally empty: the portfolio's only client imagery is
 // low-resolution Instagram screenshots, unfit for web. Cards render
 // metric-led/typographic until real photography is supplied.
+//
+// `metrics` are the card's tiles. Each one is re-expressed from that project's
+// OWN `sections` prose below — no new figure is introduced, and the counts
+// legitimately vary from one to three (the portfolio simply reports more about
+// some engagements than others). `spark` names an illustrative chart SHAPE for
+// the card, never a data series — see CaseSpark.
 import type { WorkProject } from './types';
 
 export const work: WorkProject[] = [
@@ -22,6 +28,12 @@ export const work: WorkProject[] = [
     services: ['Organic Growth', 'Performance Marketing', 'SEO'],
     image: '',
     featured: true,
+    metrics: [
+      { value: '+10,000', label: 'Instagram followers, 1 month' },
+      { value: '10X', label: 'Walk-in customers' },
+      { value: '2X', label: 'Revenue growth' },
+    ],
+    spark: 'rise',
     excerpt:
       'Premium tailoring & customised clothing in Chennai. Organic content and paid ads working together — 10X walk-ins and 2X revenue.',
     intro:
@@ -53,6 +65,11 @@ export const work: WorkProject[] = [
     services: ['Influencer Marketing', 'Performance Marketing', 'SEO'],
     image: '',
     featured: true,
+    metrics: [
+      { value: 'Paused', label: 'Demand outpaced fulfilment' },
+      { value: '1', label: 'Influencer campaign repurposed' },
+    ],
+    spark: 'step',
     excerpt:
       'An exclusive designer clothing brand. The influencer-led ad strategy converted so well the client couldn’t keep up with incoming orders.',
     intro:
@@ -84,6 +101,8 @@ export const work: WorkProject[] = [
     services: ['Content Strategy', 'Performance Marketing', 'SEO'],
     image: '',
     featured: true,
+    metrics: [{ value: 'New City', label: 'Expansion funded by growth' }],
+    spark: 'plateau',
     excerpt:
       'Traditional sweets & millet savouries. Consistent content plus performance marketing gave the brand the base to expand confidently.',
     intro:
@@ -115,6 +134,11 @@ export const work: WorkProject[] = [
     services: ['Organic Growth', 'Content Strategy', 'Performance Marketing'],
     image: '',
     featured: true,
+    metrics: [
+      { value: '0 → 20K+', label: 'Followers from scratch' },
+      { value: '2', label: 'Platforms built' },
+    ],
+    spark: 'rise',
     excerpt:
       'Artist, coach & online art educator. Built a social presence from zero across two platforms into a consistent enrolment channel.',
     intro:

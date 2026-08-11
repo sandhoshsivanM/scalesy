@@ -4,28 +4,25 @@ import { Logo } from './ui/Logo';
 import { ThemeToggle } from './ThemeToggle';
 import { MobileNav } from './MobileNav';
 import { useScrolled } from '@/hooks/useScrolled';
+import { primaryNav } from '@/data/nav';
 
-// /#manifesto is gone — Manifesto is no longer on the homepage. "About" now
-// targets the Founder band. Insights is omitted while it has no articles; the
-// route still exists and is linked from the footer.
-const nav = [
-  { label: 'Case Studies', href: '/work' },
-  { label: 'Services', href: '/#services' },
-  { label: 'About', href: '/#founder' },
-  { label: 'Contact', href: '/contact' },
-];
-
+/**
+ * Logo left, nav centred, actions right — the layout reference's arrangement.
+ *
+ * Nav items come from src/data/nav.ts, which documents why "Resources" and the
+ * dropdown carets the reference shows are deliberately absent.
+ */
 export function Header() {
   const scrolled = useScrolled(8);
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
 
-  const isActive = (href: string) =>
-    href === '/work'
-      ? pathname.startsWith('/work')
-      : href === '/contact'
-        ? pathname.startsWith('/contact')
-        : false;
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    if (href === '/work') return pathname.startsWith('/work');
+    if (href === '/contact') return pathname.startsWith('/contact');
+    return false;
+  };
 
   return (
     <>
@@ -34,7 +31,7 @@ export function Header() {
           <Logo variant="header" />
 
           <nav className="site-nav" aria-label="Primary">
-            {nav.map((item) => (
+            {primaryNav.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
@@ -46,14 +43,18 @@ export function Header() {
             ))}
           </nav>
 
-          <ThemeToggle />
-
-          <Link to="/contact" className="btn site-header__cta">
-            Book a Free Strategy Call
-            <span className="btn__arrow" aria-hidden="true">
-              →
-            </span>
-          </Link>
+          {/* Grouped so the mobile breakpoint can hide both as a unit. The
+              three-track grid centres the nav regardless of this cluster's
+              width, so the toggle sitting here does not unbalance it. */}
+          <div className="site-header__actions">
+            <ThemeToggle />
+            <Link to="/contact" className="btn site-header__cta">
+              Book a <span className="site-header__cta-long">Free Strategy </span>Call
+              <span className="btn__arrow" aria-hidden="true">
+                →
+              </span>
+            </Link>
+          </div>
 
           <button
             className="menu-toggle"
@@ -68,7 +69,7 @@ export function Header() {
         </div>
       </header>
 
-      <MobileNav open={menuOpen} onClose={() => setMenuOpen(false)} nav={nav} />
+      <MobileNav open={menuOpen} onClose={() => setMenuOpen(false)} nav={primaryNav} />
     </>
   );
 }

@@ -1,39 +1,37 @@
 import { clients, clientsNote } from '@/data/clients';
+import { Reveal } from '@/components/ui/Reveal';
 
-// Continuous monochrome marquee, pause on hover, faded edges. The row is
-// duplicated so the translateX loop is seamless. Motion is CSS-only and pauses
-// under reduced-motion.
-//
-// Typographic rather than logo-based: no client logo files exist, and drawing
-// approximations of real brands' marks would misrepresent them.
+/**
+ * Client bar — a static centred row.
+ *
+ * The continuously side-scrolling marquee is gone. A row that never stops
+ * moving is hard to read, pulls the eye away from the sections around it, and
+ * needed an aria-hidden duplicate track plus a visually-hidden shadow list to
+ * stay accessible. This row IS the readable list, so all of that goes with it.
+ *
+ * Typographic rather than logo-based: no client logo files exist, and drawing
+ * approximations of real brands' marks would misrepresent them.
+ *
+ * The reference's heading reads "Trusted by 50+ Brands Across India". There is
+ * no support for 50 anywhere — clients.ts holds seven names and the portfolio
+ * claims "5+ brands scaled" — so the heading states what is actually true.
+ */
 export function ClientLogos() {
-  const row = [...clients, ...clients];
   return (
     <section className="clients" aria-labelledby="clients-label">
       <div className="wrap">
-        <p className="clients__label eyebrow" id="clients-label">
+        <Reveal as="h2" className="clients__title" id="clients-label">
           {clientsNote}
-        </p>
-      </div>
+        </Reveal>
 
-      {/* The marquee duplicates every name, so it is hidden from assistive tech;
-          the real list is exposed visually-hidden below. */}
-      <div className="clients__marquee" aria-hidden="true">
-        <div className="clients__track">
-          {row.map((name, i) => (
-            <span className="clients__item" key={`${name}-${i}`}>
+        <Reveal as="ul" className="clients__row" delay={80}>
+          {clients.map((name) => (
+            <li className="clients__name" key={name}>
               {name}
-              <span className="clients__sep">✦</span>
-            </span>
+            </li>
           ))}
-        </div>
+        </Reveal>
       </div>
-
-      <ul className="visually-hidden">
-        {clients.map((name) => (
-          <li key={name}>{name}</li>
-        ))}
-      </ul>
     </section>
   );
 }

@@ -1,72 +1,80 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { testimonials } from '@/data/testimonials';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
-import { EASE } from '@/lib/motion/easings';
+import { AvatarStack } from '@/components/ui/AvatarStack';
 
-// One large quote at a time, crossfaded. Minimal prev/next + index.
-//
-// Renders nothing when there are no testimonials — the array is currently
-// empty on purpose (see src/data/testimonials.ts). Without this guard the
-// section indexes testimonials[0] and throws during prerender.
-export function Testimonials({ index: label = '10' }: { index?: string }) {
-  const [index, setIndex] = useState(0);
+const PER_PAGE = 3;
+
+/**
+ * Three quote cards with dot pagination — the layout reference's treatment.
+ *
+ * Renders nothing while `testimonials` is empty, which it is on purpose (see
+ * src/data/testimonials.ts: no real client quotes have been supplied, and the
+ * reference's three named quotes are not Scalesy's). Drop real entries into
+ * that file and this section appears with no code change.
+ *
+ * useState sits above the empty guard so the hook order is stable and the
+ * prerendered markup is deterministic.
+ */
+export function Testimonials() {
+  const [page, setPage] = useState(0);
 
   if (testimonials.length === 0) return null;
 
-  const t = testimonials[index];
-  const go = (dir: number) =>
-    setIndex((i) => (i + dir + testimonials.length) % testimonials.length);
+  const pages = Math.ceil(testimonials.length / PER_PAGE);
+  const shown = testimonials.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
 
   return (
-    <section className="section testimonials on-ink" aria-label="What clients say">
+    <section className="section testimonials on-ink" aria-labelledby="testimonials-label">
       <div className="wrap testimonials__inner">
-        <Reveal className="testimonials__head">
-          <Eyebrow index={label}>Testimonials</Eyebrow>
-        </Reveal>
-
-        <div className="testimonials__stage">
-          <AnimatePresence mode="wait">
-            <motion.blockquote
-              key={index}
-              className="testimonials__quote"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.6, ease: EASE }}
-            >
-              <p className="testimonials__text">“{t.quote}”</p>
-              <footer className="testimonials__cite">
-                <span className="testimonials__name">{t.name}</span>
-                <span className="testimonials__role text-secondary">
-                  {t.role}, {t.company}
-                </span>
-              </footer>
-            </motion.blockquote>
-          </AnimatePresence>
+        <div className="band__head band__head--center">
+          <Reveal>
+            <Eyebrow id="testimonials-label" align="center" tone="accent">
+              What Clients Say
+            </Eyebrow>
+          </Reveal>
+          <Reveal as="h2" className="band__title" delay={80}>
+            Words From Our Happy Clients
+          </Reveal>
         </div>
 
-        {testimonials.length > 1 && (
-          <div className="testimonials__controls">
-            <button
-              className="testimonials__nav"
-              onClick={() => go(-1)}
-              aria-label="Previous testimonial"
-            >
-              ←
-            </button>
-            <span className="testimonials__count">
-              {String(index + 1).padStart(2, '0')} /{' '}
-              {String(testimonials.length).padStart(2, '0')}
-            </span>
-            <button
-              className="testimonials__nav"
-              onClick={() => go(1)}
-              aria-label="Next testimonial"
-            >
-              →
-            </button>
+        <div className="card-grid card-grid--3">
+          {/* Keyed on the quote, not the name: two clients can share a first
+              name, and the placeholder entries currently all do. */}
+          {shown.map((t, i) => (
+            <Reveal delay={140 + i * 70} key={t.quote}>
+              <blockquote className="card card--pad-lg testi-card">
+                <span className="testi-card__mark" aria-hidden="true">
+                  &ldquo;
+                </span>
+                <p className="testi-card__body">{t.quote}</p>
+                <footer className="testi-card__cite">
+                  <AvatarStack names={[t.name]} max={1} />
+                  <span>
+                    <span className="testi-card__name">{t.name}</span>
+                    <br />
+                    <span className="testi-card__role">
+                      {t.role}, {t.company}
+                    </span>
+                  </span>
+                </footer>
+              </blockquote>
+            </Reveal>
+          ))}
+        </div>
+
+        {pages > 1 && (
+          <div className="dots">
+            {Array.from({ length: pages }, (_, i) => (
+              <button
+                key={i}
+                className="dots__dot"
+                aria-current={i === page ? 'true' : undefined}
+                aria-label={`Show testimonials ${i + 1} of ${pages}`}
+                onClick={() => setPage(i)}
+              />
+            ))}
           </div>
         )}
       </div>

@@ -69,84 +69,10 @@
   }
 }
 
-/* ---- GrowthPlot graphic ------------------------------------ */
-.plot {
-  width: 100%;
-}
-.plot__svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  overflow: visible;
-}
-.plot__grid line {
-  stroke: var(--line-faint);
-  stroke-width: 1;
-}
-.plot__axis {
-  stroke: var(--line);
-  stroke-width: 1;
-}
-.plot__ticks line {
-  stroke: var(--accent);
-  stroke-width: 1;
-  opacity: 0.7;
-}
-.plot__num {
-  fill: var(--text-secondary);
-  font-family: var(--font-body);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-anchor: middle;
-}
-.plot__line {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.8s var(--ease) 0.15s;
-}
-.plot.is-visible .plot__line {
-  stroke-dashoffset: 0;
-}
-.plot__nodes rect {
-  fill: var(--bg);
-  stroke: var(--accent);
-  stroke-width: 1.5;
-  opacity: 0;
-  transition: opacity 0.5s var(--ease);
-}
-.plot.is-visible .plot__nodes rect {
-  opacity: 1;
-  transition-delay: 1.4s;
-}
-.plot__caption {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 1rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--line);
-  font-size: var(--step--1);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-.plot__caption span:first-child {
-  color: var(--accent);
-}
-@media (prefers-reduced-motion: reduce) {
-  .plot__line {
-    stroke-dashoffset: 0;
-    transition: none;
-  }
-  .plot__nodes rect {
-    opacity: 1;
-    transition: none;
-  }
-}
+/* The portrait GrowthPlot (400x460) is gone with its only consumer: inside the
+   split's 40% panel it ran ~460px tall and unbalanced the columns. The
+   landscape CaseSpark carries the chart motif there now, and HeroDashboard
+   carries it in the hero. */
 
 /* ---- MeasureScale graphic ---------------------------------- */
 .scale {
@@ -180,168 +106,247 @@
   letter-spacing: 0.06em;
 }
 
-/* ---- HeroArtwork ------------------------------------------- */
-.hero-art {
-  position: relative;
-  width: 100%;
-}
-.hero-art__svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  overflow: visible;
-}
-.hero-art__grid line {
-  stroke: var(--line-faint);
-  stroke-width: 1;
-}
-.hero-art__axis {
-  stroke: var(--line);
-  stroke-width: 1;
-}
-.hero-art__scale line {
-  stroke: var(--accent);
-  stroke-width: 1;
-  opacity: 0.7;
-}
-.hero-art__num {
-  fill: var(--text-secondary);
-  font-family: var(--font-body);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-anchor: end;
-}
-.hero-art__num--x {
-  text-anchor: middle;
-}
-.hero-art__line {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.8;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 2.1s var(--ease) 0.2s;
-}
-.hero-art.is-visible .hero-art__line {
-  stroke-dashoffset: 0;
-}
-.hero-art__nodes rect {
-  fill: var(--bg);
-  stroke: var(--accent);
-  stroke-width: 1.6;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0.4);
-  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
-  transition-delay: calc(1.4s + var(--i) * 0.12s);
-}
-.hero-art.is-visible .hero-art__nodes rect {
-  opacity: 1;
-  transform: scale(1);
-}
-.hero-art__scan {
-  stroke: var(--line-gold);
-  stroke-width: 1;
-  opacity: 0;
-}
-.hero-art.is-visible .hero-art__scan {
-  animation: hero-scan 6s var(--ease) 2.4s infinite;
-}
-@keyframes hero-scan {
-  0% {
-    transform: translateX(60px);
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.5;
-  }
-  80% {
-    opacity: 0.5;
-  }
-  100% {
-    transform: translateX(648px);
-    opacity: 0;
-  }
-}
-.hero-art__label {
-  position: absolute;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  padding: 0.5rem 0.7rem;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+/* ---- Hero dashboard ----------------------------------------
+   The hero's focal object: a panel of Scalesy's real track-record
+   figures over an illustrative growth chart. Every value comes from
+   proof.ts; the chart itself is explicitly captioned as a diagram
+   because no underlying time series exists to plot. */
+/* The panel is deliberately a level above its surroundings: surface-3 over a
+   surface-2 page region, top-lit, with the strongest elevation on the page.
+   That separation is what makes it read as a product window rather than a
+   box drawn on the background. */
+.hd {
+  background-color: var(--surface-3);
+  background-image: var(--grad-surface);
   border: 1px solid var(--line);
-  backdrop-filter: blur(3px);
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: clamp(1.1rem, 1.8vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.9rem, 1.5vw, 1.2rem);
 }
-.hero-art.is-visible .hero-art__label {
-  opacity: 1;
-  transform: none;
-}
-.hero-art__label--a {
-  top: 14%;
-  right: 2%;
-  transition-delay: 1.7s;
-}
-.hero-art__label--b {
-  top: 46%;
-  left: -2%;
-  transition-delay: 2s;
-}
-.hero-art__label--c {
-  bottom: 2%;
-  right: 8%;
-  flex-direction: row;
-  transition-delay: 2.2s;
-}
-.hero-art__label-k {
-  font-family: var(--font-body);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-.hero-art__label-v {
+.hd__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.hd__title {
   font-family: var(--font-display);
   font-size: var(--step-1);
-  letter-spacing: -0.01em;
-  color: var(--accent);
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  color: var(--text);
 }
-.hero-art__label--c {
+.hd__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  white-space: nowrap;
+}
+/* Live-ish status dot — the small signal that sells a dashboard as real. */
+.hd__chip::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+/* Tile dividers are the 1px grid gap showing the container through — no
+   per-tile borders, so no edge-suppression maths at any column count. */
+.hd__kpis {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.hd__kpi {
+  background-color: var(--surface-1);
+  padding: clamp(0.75rem, 1.3vw, 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  transition: background-color 0.3s var(--ease);
+}
+.hd__kpi:hover { background-color: var(--surface-2); }
+/* Tracking kept tight: at 0.12em these labels wrapped to two lines inside a
+   ~130px tile, which pushed the values out of alignment across the row. */
+.hd__kpi-label {
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hd__kpi-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 0.9rem + 1.6vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  color: var(--text);
+  margin-top: 0.15rem;
+}
+.hd__kpi-sub { font-size: 0.7rem; line-height: 1.4; color: var(--text-muted); margin-top: 0.1rem; }
+
+.hd__chart { position: relative; }
+.hd__svg { width: 100%; height: auto; display: block; }
+.hd__grid line { stroke: var(--line-faint); stroke-width: 1; }
+.hd__axis { stroke: var(--line); stroke-width: 1; }
+.hd__tick { stroke: var(--accent); stroke-width: 1; opacity: 0.55; }
+.hd__tick-num {
+  fill: var(--text-secondary);
   font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+}
+.hd__area { fill: url(#hd-area-grad); }
+.hd__line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+/* Two series separated by BOTH hue and dash: gold for the lead series, the
+   bronze counter-tone for the second. The dash is kept so the chart still
+   reads in greyscale, under CVD and in forced-colors. */
+.hd__line--organic { stroke: var(--gold-400); }
+.hd__line--paid { stroke: var(--accent-2); stroke-dasharray: 5 4; stroke-width: 1.9; }
+.hd__node { fill: var(--surface-1); stroke: var(--gold-400); stroke-width: 2; }
+.hd__node--paid { stroke: var(--accent-2); }
+
+/* Both series wipe together from one clip rect. stroke-dashoffset is not
+   available here — the Paid series already spends stroke-dasharray. */
+.hd__wipe { transform-box: fill-box; transform-origin: left center; }
+.motion-ready .hd__wipe {
+  transform: scaleX(0);
+  transition: transform 1.9s var(--ease) 0.25s;
+}
+.motion-ready .hd.is-visible .hd__wipe { transform: scaleX(1); }
+
+.hd__key {
+  position: absolute;
+  top: 6%;
+  right: 3%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.motion-ready .hd__key { opacity: 0; transform: translateY(6px); transition: opacity 0.6s var(--ease) 1.5s, transform 0.6s var(--ease) 1.5s; }
+.motion-ready .hd.is-visible .hd__key { opacity: 1; transform: none; }
+.hd__key-head {
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.hd__key-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; color: var(--text); }
+.hd__key-swatch { width: 18px; height: 2px; flex: none; border-radius: 2px; background: var(--gold-400); }
+/* A 2px-tall dashed border renders one lonely dash at 18px wide; a repeating
+   gradient gives a real dash pattern that matches the chart stroke. */
+.hd__key-swatch--paid {
+  background: none;
+  background-image: repeating-linear-gradient(to right, var(--accent-2) 0 5px, transparent 5px 9px);
+}
+
+.hd__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line-faint);
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.hd__caption span:first-child { color: var(--accent); }
+
+.hd__channels { display: flex; flex-direction: column; gap: 0.7rem; }
+.hd__channels-label {
   font-size: 0.62rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-secondary);
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-art__line {
-    stroke-dashoffset: 0;
-    transition: none;
-  }
-  .hero-art__nodes rect {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .hero-art__label {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .hero-art__scan {
-    display: none;
+.hd__channel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.hd__channel { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-align: center; min-width: 0; }
+.hd__channel .icon { width: 1.15rem; height: 1.15rem; color: var(--accent); }
+.hd__channel-name { font-size: 0.62rem; line-height: 1.3; color: var(--text-secondary); }
+
+/* The hero stacks at 960px, so the panel gets WIDER there — the ladder is
+   deliberately non-monotonic and 4-up returns below that breakpoint. */
+@media (max-width: 1280px) { .hd__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1180px) { .hd__channel-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 960px) {
+  .hd__kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hd__channel-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .hd__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hd__channel-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Un-float the key rather than dropping it — it is the chart's legend. */
+  .hd__key {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    border: 0;
+    border-top: 1px solid var(--line-faint);
+    border-radius: 0;
+    padding: 0.7rem 0 0;
+    background: none;
   }
 }
-@media (max-width: 960px) {
-  .hero-art__label--b {
-    left: 2%;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .hd__wipe { transform: none; transition: none; }
+  .motion-ready .hd__key { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---- CaseSpark (case-study card chart) ---------------------- */
+.spark { width: 100%; }
+.spark__svg { width: 100%; height: auto; display: block; }
+.spark__grid line { stroke: var(--line-faint); stroke-width: 1; }
+.spark__axis { stroke: var(--line); stroke-width: 1; }
+.spark__area { fill: var(--accent); opacity: 0.14; }
+.spark__line { fill: none; stroke: var(--gold-400); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.spark__node { fill: var(--surface-1); stroke: var(--accent); stroke-width: 1.6; }
+.motion-ready .spark__line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.5s var(--ease) 0.1s;
+}
+.motion-ready .spark.is-visible .spark__line { stroke-dashoffset: 0; }
+.motion-ready .spark__area { opacity: 0; transition: opacity 0.7s var(--ease) 0.8s; }
+.motion-ready .spark.is-visible .spark__area { opacity: 0.12; }
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .spark__line { stroke-dasharray: none; stroke-dashoffset: 0; transition: none; }
+  .motion-ready .spark__area { opacity: 0.12; transition: none; }
 }
 
 /* ---- Skip link --------------------------------------------- */
@@ -359,36 +364,52 @@
 .skip-link:focus { top: 1rem; }
 
 /* ---- Header ------------------------------------------------ */
+:root { --header-h: 84px; --header-h-min: 66px; }
+/* The sticky header now changes height, so in-page anchors need clearance. */
+#why, #services, #framework, #work, #faq, #contact {
+  scroll-margin-top: calc(var(--header-h-min) + 1.5rem);
+}
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--bg) 55%, transparent);
-  backdrop-filter: blur(14px) saturate(1.1);
-  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.4);
+  -webkit-backdrop-filter: saturate(1.4);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.5s var(--ease), background 0.5s var(--ease);
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
 .site-header[data-scrolled] {
   border-bottom-color: var(--line);
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  background: var(--bg);
+  box-shadow: var(--elev-1);
 }
 /* Coarse-pointer fallback: solid, no costly blur (protects mobile Lighthouse) */
 @media (pointer: coarse) {
   .site-header { background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .site-header[data-scrolled] { background: var(--bg); }
 }
+/* Logo | centred nav | right actions.
+   The outer tracks are equal 1fr regardless of logo/CTA content width, so the
+   auto middle track sits at the TRUE centre of the wrap at every viewport.
+   Flex space-between only centres when logo width happens to equal CTA width.
+   minmax(0, …) rather than bare 1fr keeps a long CTA from forcing overflow. */
 .site-header__inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  height: 84px;
+  column-gap: clamp(1rem, 2.5vw, 2.5rem);
+  height: var(--header-h);
+  transition: height 0.45s var(--ease);
 }
-.site-nav { display: flex; gap: clamp(1.5rem, 3vw, 3rem); margin-inline-start: auto; }
+.site-header[data-scrolled] .site-header__inner { height: var(--header-h-min); }
+.site-header__inner > .logo { grid-column: 1; justify-self: start; }
+.site-nav { grid-column: 2; justify-self: center; display: flex; gap: clamp(1.1rem, 2.2vw, 2.2rem); }
+.site-header__actions { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: clamp(0.6rem, 1.2vw, 1rem); }
 .site-nav__link {
   font-size: var(--step--1);
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  letter-spacing: 0.005em;
   color: var(--text-secondary);
   position: relative;
   padding-block: 0.4rem;
@@ -407,6 +428,8 @@
 .site-nav__link:hover, .site-nav__link[aria-current='page'] { color: var(--text); }
 .site-nav__link:hover::after, .site-nav__link[aria-current='page']::after { transform: scaleX(1); }
 .site-header__cta { white-space: nowrap; }
+/* Shorten the CTA before the three-track grid runs out of room. */
+@media (max-width: 1240px) { .site-header__cta-long { display: none; } }
 
 .theme-toggle {
   width: 38px; height: 38px;
@@ -460,8 +483,13 @@
   color: var(--text-secondary); cursor: pointer; border-bottom: 1px solid var(--line);
 }
 
-@media (max-width: 860px) {
-  .site-nav, .site-header__cta, .site-header__inner > .theme-toggle { display: none; }
+/* 1024, not 860: five centred links + a pill CTA + the toggle needs ~1080px
+   of the wrap. Note the actions cluster is hidden as a unit — the old
+   `.site-header__inner > .theme-toggle` selector no longer matches now that
+   the toggle lives inside .site-header__actions. */
+@media (max-width: 1023px) {
+  .site-header__inner { display: flex; justify-content: space-between; }
+  .site-nav, .site-header__actions { display: none; }
   .menu-toggle { display: flex; }
 }
 
@@ -481,55 +509,117 @@
 @media (max-width: 560px) { .sticky-cta__text { font-size: var(--step--1); } .sticky-cta__btn { padding: 0.7rem 1.1rem; } }
 
 /* ---- Hero -------------------------------------------------- */
-.hero { padding-top: clamp(2.5rem, 6vh, 4.5rem); padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+.hero {
+  position: relative;
+  padding-top: clamp(3rem, 7vh, 5.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  overflow: hidden;
+}
+/* Warm light falling from the top-right, behind the dashboard. This is the
+   depth cue the reference gets from its coloured glow — the same device,
+   in gold, at an intensity that stays subtle on both themes. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 90%;
+  background: radial-gradient(50% 55% at 72% 18%, rgba(207, 169, 74, 0.15) 0%, rgba(207, 169, 74, 0) 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero > * { position: relative; z-index: 1; }
 .hero__inner {
   display: grid; grid-template-columns: repeat(12, 1fr);
   column-gap: clamp(1.5rem, 4vw, 4rem); align-items: center;
 }
+.hero--ink { background: var(--ink); }
+/* Six columns, not five: at 5/12 the headline's middle line ("Growth Systems
+   That") had ~520px against the ~630px it needs, so three authored lines
+   rendered as five. */
 .hero__lead { grid-column: 1 / 7; display: flex; flex-direction: column; align-items: flex-start; }
-.hero__eyebrow { margin-bottom: clamp(1.4rem, 3vw, 2.2rem); max-width: 30rem; align-self: stretch; }
+/* Capped at 4rem: the three authored lines must stay three lines. At 5.4rem
+   "Growth Systems That" needed ~800px and broke across two, turning the
+   headline into five ragged lines. */
 .hero__headline {
-  font-size: clamp(2.8rem, 1.4rem + 6.6vw, 6rem);
-  line-height: 0.94; letter-spacing: -0.035em; font-weight: 450;
+  font-size: clamp(2.4rem, 1.3rem + 3.4vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.038em;
+  font-weight: 500;
 }
-.hero__sub { margin-top: clamp(1.4rem, 2.6vw, 2rem); font-size: var(--step-1); line-height: 1.42; color: var(--text); max-width: 40ch; }
-.hero__pills { list-style: none; margin: clamp(1.6rem, 3vw, 2.2rem) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.pill {
-  font-size: var(--step--1); letter-spacing: 0.02em; color: var(--text-secondary);
-  border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 0.95rem;
-  display: inline-flex; align-items: center; gap: 0.5rem;
+.hero__sub {
+  margin-top: clamp(1.5rem, 2.6vw, 2rem);
+  font-size: var(--step-1);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 46ch;
 }
-.pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+/* The hero's capability pills (.hero__pills/.pill) are gone — the trust strip
+   with the client monogram stack takes that slot, per the layout reference. */
 .hero__actions { margin-top: clamp(1.8rem, 3vw, 2.4rem); display: flex; flex-wrap: wrap; gap: 0.8rem; }
-.hero__meta {
-  display: flex; flex-direction: column; gap: 0.35rem; margin-top: clamp(2rem, 4vw, 3rem);
-  padding-top: 1.4rem; border-top: 1px solid var(--line-faint); font-size: var(--step--1);
-  letter-spacing: 0.02em; color: var(--text-secondary);
-}
-.hero__meta-est { color: var(--accent); letter-spacing: 0.14em; }
-.hero__art-wrap { grid-column: 8 / -1; align-self: center; }
-.hero__foot { display: flex; align-items: center; gap: 1.5rem; margin-top: clamp(2rem, 4vw, 3rem); }
-.hero__rule { flex: 1; }
-.hero__scroll { display: inline-flex; align-items: center; gap: 0.7rem; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); white-space: nowrap; }
-.hero__scroll-line { width: 2.4rem; height: 1px; background: var(--accent); position: relative; overflow: hidden; }
-.hero__scroll-line::after { content: ""; position: absolute; inset: 0; background: var(--bg); animation: scroll-tick 2.2s var(--ease) infinite; }
-@keyframes scroll-tick { 0% { transform: translateX(-100%); } 60%,100% { transform: translateX(100%); } }
-@media (prefers-reduced-motion: reduce) { .hero__scroll-line::after { display: none; } }
+/* Six columns — still enough for a 4-up KPI row (~150px per tile). */
+.hero__art-wrap { grid-column: 7 / -1; align-self: center; }
+/* The hero's ticked rule + SCROLL cue are gone: editorial residue with no
+   analogue in the layout reference, and they pushed the fold down. */
 @media (max-width: 960px) {
   .hero__lead { grid-column: 1 / -1; }
   .hero__art-wrap { grid-column: 1 / -1; margin-top: clamp(2.5rem, 7vw, 4rem); }
 }
 
-/* ---- Client marquee ---------------------------------------- */
-.clients { padding-block: clamp(2.5rem, 5vw, 4rem); border-block: 1px solid var(--line-faint); overflow: hidden; }
-.clients__label { margin-bottom: clamp(1.5rem, 3vw, 2.2rem); }
-.clients__marquee { position: relative; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.clients__track { display: inline-flex; align-items: center; gap: 2.5rem; white-space: nowrap; animation: marquee 42s linear infinite; }
+/* ---- Client bar --------------------------------------------
+   A static centred row, not a marquee. The names ARE the readable list, so
+   there is no aria-hidden duplicate track and no visually-hidden shadow copy
+   to keep in sync — and no infinite off-screen animation. */
+.clients { padding-block: clamp(2.5rem, 5vw, 4rem); border-block: 1px solid var(--line-faint); }
+.clients__title {
+  font-size: var(--step-1);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: clamp(1.5rem, 3vw, 2.4rem);
+}
+/* Marquee. The track holds two identical groups and translates by exactly
+   -50%, so the loop is seamless at any name count. Edges fade with a mask so
+   names enter and leave rather than being clipped mid-letter. */
+.clients__marquee {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.clients__track {
+  display: flex;
+  width: max-content;
+  animation: clients-scroll 38s linear infinite;
+}
 .clients__marquee:hover .clients__track { animation-play-state: paused; }
-.clients__item { display: inline-flex; align-items: center; gap: 2.5rem; font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2.2rem); letter-spacing: -0.01em; color: var(--text-secondary); }
-.clients__sep { color: var(--accent); font-size: 0.7em; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .clients__track { animation: none; flex-wrap: wrap; white-space: normal; gap: 1.4rem 2.5rem; } }
+.clients__group {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding-right: clamp(1.6rem, 4vw, 3.4rem);
+}
+.clients__name {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1.6rem, 4vw, 3.4rem);
+  padding-right: clamp(1.6rem, 4vw, 3.4rem);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 0.8rem + 0.9vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  color: var(--text-muted);
+}
+.clients__sep { color: var(--accent); font-size: 0.55em; }
+@keyframes clients-scroll {
+  to { transform: translateX(-50%); }
+}
+/* Reduced motion: stop the loop and let the single visible group sit still. */
+@media (prefers-reduced-motion: reduce) {
+  .clients__track { animation: none; }
+}
 
 /* ---- Proof ------------------------------------------------- */
 .proof__inner { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
@@ -694,12 +784,9 @@
 .brand-moment__tagline { width: min(30rem, 90%); }
 
 /* ---- Growth Framework --------------------------------------
-   The sticky-intro + GSAP-scrubbed vertical spine layout was replaced by a
-   5-across card row; its rules lived here. They are deleted rather than left
-   dormant because `.fstep` is still the step class, and the old
-   `.fstep:first-child { padding-top: 0 }` silently un-padded the first card,
-   floating its icon 34px above the other four. See the .fstep rule further
-   down, next to the other grid styles. */
+   Went from a GSAP-scrubbed vertical spine, to a 5-across card row, to the
+   current horizontal badge rail. All three sets of rules are deleted rather
+   than left dormant; the live styles are in the .rail block below. */
 
 /* ---- Engagement -------------------------------------------- */
 .engagement__head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
@@ -728,16 +815,9 @@
 /* ---- Testimonials ------------------------------------------ */
 .testimonials { padding-block: clamp(4rem, 8vw, 7rem); }
 .testimonials__inner { display: flex; flex-direction: column; gap: clamp(2rem, 4vw, 3rem); }
-.testimonials__stage { min-height: 12rem; }
-.testimonials__quote { margin: 0; }
-.testimonials__text { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.28; letter-spacing: -0.02em; color: var(--text-on-ink); max-width: 22ch; }
-.testimonials__cite { display: flex; flex-direction: column; gap: 0.2rem; margin-top: clamp(1.5rem, 3vw, 2.2rem); }
-.testimonials__name { font-size: var(--step-0); color: var(--accent); letter-spacing: 0.02em; }
-.testimonials__role { font-size: var(--step--1); }
-.testimonials__controls { display: flex; align-items: center; gap: 1.4rem; }
-.testimonials__nav { width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; background: none; color: var(--text-on-ink); cursor: pointer; transition: border-color 0.3s var(--ease), color 0.3s var(--ease); }
-.testimonials__nav:hover { border-color: var(--accent); color: var(--accent); }
-.testimonials__count { font-size: var(--step--1); letter-spacing: 0.14em; color: var(--text-on-ink-2); }
+/* The single-quote crossfade stage (__stage/__quote/__text/__cite/__controls/
+   __nav/__count) is gone — the section is a three-up card grid with dot
+   pagination now. Card styles live in the .testi-card block below. */
 
 /* ---- Contact ----------------------------------------------- */
 .contact__inner { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); row-gap: clamp(2.5rem, 5vw, 3.5rem); padding-top: clamp(3rem, 7vw, 5rem); align-items: start; }
@@ -809,17 +889,19 @@
 
 /* ---- Footer ------------------------------------------------ */
 .site-footer { padding-block: clamp(3rem, 6vw, 5rem) 2.5rem; }
-.site-footer__top { display: grid; grid-template-columns: 1.6fr 1fr 1.3fr 1fr; gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 3rem); padding-top: clamp(2.5rem, 5vw, 4rem); }
+.site-footer__top { display: grid; grid-template-columns: 1.6fr 1fr 1.15fr 1.2fr 1.25fr; gap: clamp(2.2rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 3rem); padding-top: clamp(2.5rem, 5vw, 4rem); }
 .site-footer__brand { display: flex; flex-direction: column; gap: 1.2rem; align-items: flex-start; }
 .site-footer__tagline { align-self: stretch; max-width: 22rem; }
 .site-footer__studio { font-size: var(--step-0); line-height: 1.5; }
 .site-footer__col { display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-start; }
 .site-footer__col a, .site-footer__col span { font-size: var(--step-0); }
-.site-footer__heading { font-size: var(--step--1); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.5rem; }
+.site-footer__heading { font-size: var(--step--2); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
 .site-footer__base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.8rem; border-top: 1px solid var(--line-faint); }
 .site-footer__copy, .site-footer__top-link { font-size: var(--step--1); color: var(--text-secondary); letter-spacing: 0.01em; background: none; border: 0; cursor: pointer; }
-@media (max-width: 860px) { .site-footer__top { grid-template-columns: 1fr 1fr; } .site-footer__brand { grid-column: 1 / -1; } }
-@media (max-width: 520px) { .site-footer__top { grid-template-columns: 1fr; } }
+/* 5 → brand-full + 4 → brand-full + 2 → 1 */
+@media (max-width: 1180px) { .site-footer__top { grid-template-columns: repeat(4, minmax(0, 1fr)); } .site-footer__brand { grid-column: 1 / -1; } }
+@media (max-width: 860px) { .site-footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .site-footer__brand { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .site-footer__top { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---- Interior pages: work index / project / article -------- */
 .work-index__list { display: flex; flex-direction: column; gap: clamp(3.5rem, 7vw, 6rem); }
@@ -879,22 +961,40 @@
    [data-theme="light"] and re-scope inside .on-ink for free.
    ============================================================ */
 
+/* A card is four layers, not one fill: base surface, a top-lit gradient
+   wash, a hairline border, and two-stage elevation. Dropping any of them is
+   what makes panels read as flat coloured boxes. */
 .card {
-  background: var(--bg-raise);
+  position: relative;
+  background-color: var(--surface-2);
+  background-image: var(--grad-surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: clamp(1.4rem, 2.4vw, 2.1rem);
+  box-shadow: var(--elev-2);
+  padding: clamp(1.4rem, 2.4vw, 2rem);
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  transition: border-color 0.4s var(--ease), transform 0.4s var(--ease);
+  gap: 0.65rem;
+  transition: border-color 0.35s var(--ease), transform 0.35s var(--ease),
+              box-shadow 0.35s var(--ease), background-color 0.35s var(--ease);
 }
-.card--gold { border-color: var(--line-gold); }
-.card--flush { background: transparent; }
-.card--pad-lg { padding: clamp(1.8rem, 3vw, 2.8rem); }
+.card--gold {
+  border-color: var(--line-gold);
+  background-image: var(--grad-surface), linear-gradient(180deg, var(--tint-accent-2), transparent 55%);
+}
+.card--flush { background: transparent; background-image: none; box-shadow: none; }
+.card--pad-lg { padding: clamp(1.7rem, 2.8vw, 2.5rem); }
+/* Permanently-dark card. MUST stay after the .card block: .on-ink sets the
+   same property at equal specificity, so whichever is declared last wins. */
+.card--ink { background-color: var(--ink); }
 
 /* Only lift cards that are actually interactive. */
-a.card:hover, .card--hover:hover { border-color: var(--line-gold); transform: translateY(-3px); }
+a.card:hover, .card--hover:hover {
+  border-color: var(--line-gold);
+  background-color: var(--surface-3);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
 @media (prefers-reduced-motion: reduce) {
   a.card:hover, .card--hover:hover { transform: none; }
 }
@@ -908,11 +1008,12 @@ a.card:hover, .card--hover:hover { border-color: var(--line-gold); transform: tr
 }
 .card__title {
   font-size: var(--step-1);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  line-height: 1.22;
+  letter-spacing: -0.018em;
+  font-weight: 500;
   color: var(--text);
 }
-.card__body { font-size: var(--step-0); line-height: 1.55; color: var(--text-secondary); }
+.card__body { font-size: var(--step-0); line-height: 1.6; color: var(--text-secondary); }
 .card__rule { height: 1px; background: var(--line); margin-block: 0.3rem; }
 
 /* Numbered badge — the portfolio's gold square numeral. */
@@ -923,7 +1024,7 @@ a.card:hover, .card--hover:hover { border-color: var(--line-gold); transform: tr
   width: 2.1rem;
   height: 2.1rem;
   flex: none;
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: var(--accent);
   color: var(--btn-text, #0E0E0E);
   font-family: var(--font-display);
@@ -968,88 +1069,135 @@ a.card:hover, .card--hover:hover { border-color: var(--line-gold); transform: tr
   .card-grid--5 { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Bordered row of divided figures. */
+/* Six across, the reference's service row. Ladder is 6 → 3 → 2 → 1: six
+   divides evenly by all four, so no breakpoint leaves an orphan row. Written
+   mobile-first so it never has to out-specify the max-width block above.
+   6-up stops at 1280px — below that the columns fall under ~175px of text. */
+.card-grid--6 { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 641px)  { .card-grid--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 901px)  { .card-grid--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1280px) {
+  .card-grid--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .card-grid--6 .card { padding: clamp(1rem, 1.5vw, 1.3rem); }
+  .card-grid--6 .card__body { font-size: var(--step--1); line-height: 1.5; }
+}
+
+/* Bordered row of divided figures.
+   The dividers ARE the 1px grid gap letting the container show through, so
+   the rule logic is column-count-agnostic — no nth-child edge suppression to
+   re-derive at every breakpoint. Mobile-first ladder: 1 → 2 → 3 → 6. */
 .stat-bar {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  /* 3x2, matching the portfolio's own "Results Snapshot" page. Six across at
-     1440px leaves ~200px per figure, which crushes the two-line labels. */
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--line);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--bg-raise);
+  box-shadow: var(--elev-2);
   overflow: hidden;
 }
+@media (min-width: 641px)  { .stat-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 901px)  { .stat-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .stat-bar { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
 .stat-bar__item {
+  background-color: var(--surface-2);
+  background-image: var(--grad-surface);
   display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding: clamp(1.3rem, 2.4vw, 1.9rem);
-  border-inline-start: 1px solid var(--line);
-  border-block-start: 1px solid var(--line);
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: clamp(1.2rem, 2.2vw, 1.8rem);
+  min-width: 0;
+  transition: background-color 0.35s var(--ease);
 }
-/* Suppress the outer edges: first column has no left rule, first row no top. */
-.stat-bar__item:nth-child(3n + 1) { border-inline-start: 0; }
-.stat-bar__item:nth-child(-n + 3) { border-block-start: 0; }
-@media (max-width: 900px) {
-  .stat-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stat-bar__item:nth-child(3n + 1) { border-inline-start: 1px solid var(--line); }
-  .stat-bar__item:nth-child(-n + 3) { border-block-start: 1px solid var(--line); }
-  .stat-bar__item:nth-child(odd) { border-inline-start: 0; }
-  .stat-bar__item:nth-child(-n + 2) { border-block-start: 0; }
-}
+.stat-bar__item:hover { background-color: var(--surface-3); }
+.stat-bar__text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+/* Gradient-clipped numerals: the figures are the section's whole payload, so
+   they carry the ramp rather than a flat mid-gold. */
 .stat-bar__value {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.9rem);
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 2.7rem);
   line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--accent);
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  background: linear-gradient(160deg, var(--gold-300) 0%, var(--gold-600) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.stat-bar__label { font-size: var(--step-0); color: var(--text); margin-top: 0.2rem; }
-.stat-bar__sub { font-size: var(--step--1); color: var(--text-secondary); }
-/* Single column: every rule becomes a horizontal divider. */
-@media (max-width: 640px) {
-  .stat-bar { grid-template-columns: minmax(0, 1fr); }
-  .stat-bar__item,
-  .stat-bar__item:nth-child(3n + 1),
-  .stat-bar__item:nth-child(odd) { border-inline-start: 0; }
-  .stat-bar__item,
-  .stat-bar__item:nth-child(-n + 3) { border-block-start: 1px solid var(--line); }
-  .stat-bar__item:first-child { border-block-start: 0; }
+:root[data-theme="light"] .stat-bar__value {
+  background: linear-gradient(160deg, var(--gold-600) 0%, var(--gold-800) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.stat-bar__label { font-size: var(--step-0); color: var(--text); margin-top: 0.35rem; line-height: 1.35; font-weight: 500; }
+.stat-bar__sub { font-size: var(--step--1); color: var(--text-muted); line-height: 1.45; margin-top: 0.1rem; }
+/* At 6-up each cell holds ~155px of text. The two-line sub is the casualty,
+   and the value has to step down or a six-character figure like "0→20K+"
+   overflows its cell and gets clipped. */
+@media (min-width: 1280px) {
+  .stat-bar__sub { display: none; }
+  .stat-bar__value { font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); }
 }
 
-/* Section heading block, shared by every new grid band. */
-.band__head { margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem); }
+/* Section heading block, shared by every band. */
+.band__head { margin-bottom: clamp(2.2rem, 4vw, 3.4rem); }
+/* Centred variant — the reference's service and testimonial headings. */
+.band__head--center { text-align: center; }
+.band__head--center .band__title { max-width: 24ch; margin-inline: auto; }
+.band__head--center .band__lead { margin-inline: auto; }
 .band__title {
   font-size: var(--step-2);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  margin-top: 0.8rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  margin-top: var(--sp-3);
   max-width: 22ch;
 }
-.band__title-em { color: var(--accent); display: block; }
+/* The accented title line. A gradient clip rather than a flat colour — this
+   is the single most visible place the gold ramp does work. */
+.band__title-em {
+  display: block;
+  background: linear-gradient(100deg, var(--gold-400) 0%, var(--gold-600) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root[data-theme="light"] .band__title-em {
+  background: linear-gradient(100deg, var(--gold-600) 0%, var(--gold-800) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
 .band__lead {
-  margin-top: 1rem;
+  margin-top: var(--sp-3);
   font-size: var(--step-1);
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--text-secondary);
-  max-width: 62ch;
+  max-width: 58ch;
 }
 
 /* Small pill — capability tags, service chips, metric chips. */
 .chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.4rem 0.9rem;
+  padding: 0.35rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-size: var(--step--1);
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--text-secondary);
   white-space: nowrap;
 }
-.chip--gold { border-color: var(--line-gold); color: var(--accent); }
+.chip--gold {
+  border-color: var(--line-gold);
+  background: var(--tint-accent);
+  color: var(--accent);
+}
 .chip-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
 /* Tick / cross list — the portfolio's comparison panels. */
@@ -1116,16 +1264,29 @@ a.card:hover, .card--hover:hover { border-color: var(--line-gold); transform: tr
 .whynow__head { display: flex; gap: 0.9rem; align-items: center; }
 
 /* ---- FAQ ---------------------------------------------------- */
-.faq { display: flex; flex-direction: column; }
-.faq__item { border-top: 1px solid var(--line); }
-.faq__item:last-child { border-bottom: 1px solid var(--line); }
+/* Each question is its own surface, not a bare rule-separated row — the
+   rows read as unstyled text otherwise, and an open item needs a container
+   to sit in. */
+.faq { display: flex; flex-direction: column; gap: 0.6rem; }
+.faq__item {
+  background-color: var(--surface-2);
+  background-image: var(--grad-surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding-inline: clamp(0.9rem, 1.6vw, 1.3rem);
+  box-shadow: var(--elev-1);
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+.faq__item:hover { border-color: var(--line-gold); }
+.faq__item[open] { border-color: var(--line-gold); background-color: var(--surface-3); }
 .faq__q {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
   padding-block: clamp(1rem, 2vw, 1.4rem);
-  font-size: var(--step-1);
+  font-size: var(--step-0);
+  font-weight: 500;
   line-height: 1.3;
   cursor: pointer;
   list-style: none;
@@ -1133,17 +1294,50 @@ a.card:hover, .card--hover:hover { border-color: var(--line-gold); transform: tr
 }
 .faq__q::-webkit-details-marker { display: none; }
 .faq__q:hover { color: var(--accent); }
+.faq__item[open] .faq__q { color: var(--accent); }
 .faq__q:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 /* Plus that becomes a minus — drawn, so it needs no icon font. */
-.faq__icon { position: relative; flex: none; width: 0.9rem; height: 0.9rem; }
+.faq__icon {
+  position: relative;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-gold);
+  background: var(--tint-accent);
+  transition: background-color 0.3s var(--ease), transform 0.35s var(--ease);
+}
 .faq__icon::before, .faq__icon::after {
-  content: ""; position: absolute; inset-inline: 0; top: 50%;
-  height: 1px; background: var(--accent);
-  transition: transform 0.35s var(--ease);
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 0.6rem; height: 1.5px; margin-left: -0.3rem; margin-top: -0.75px;
+  background: var(--accent);
+  border-radius: 1px;
+  transition: transform 0.35s var(--ease), background-color 0.3s var(--ease);
 }
 .faq__icon::after { transform: rotate(90deg); }
+.faq__item[open] .faq__icon { background: var(--accent); transform: rotate(180deg); }
+.faq__item[open] .faq__icon::before,
+.faq__item[open] .faq__icon::after { background: var(--btn-text); }
 .faq__item[open] .faq__icon::after { transform: rotate(0deg); }
-.faq__a { padding-bottom: clamp(1rem, 2vw, 1.5rem); font-size: var(--step-0); line-height: 1.6; max-width: 62ch; }
+@media (prefers-reduced-motion: reduce) {
+  .faq__icon, .faq__icon::before, .faq__icon::after { transition: none; }
+}
+.faq__a {
+  padding-bottom: clamp(0.9rem, 1.8vw, 1.3rem);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  max-width: 62ch;
+}
+/* <details> can't transition its own height, so the answer fades and slides
+   on open. Gated on motion-ready: without JS the answer is simply there. */
+.motion-ready .faq__item[open] .faq__a { animation: faq-open 0.35s var(--ease); }
+@keyframes faq-open {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .faq__item[open] .faq__a { animation: none; }
+}
 
 /* ---- Collaborative brands ----------------------------------- */
 .collab__note { margin-top: clamp(1.2rem, 2.4vw, 1.8rem); font-size: var(--step--1); line-height: 1.55; color: var(--text-secondary); max-width: 72ch; font-style: italic; }
@@ -1152,17 +1346,15 @@ a.card:hover, .card--hover:hover { border-color: var(--line-gold); transform: tr
 
 /* ---- Case-study cards --------------------------------------- */
 .case-card__top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.case-card__name { font-family: var(--font-display); font-size: var(--step-2); letter-spacing: -0.025em; line-height: 1.1; }
+.case-card__name { font-family: var(--font-display); font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); letter-spacing: -0.03em; line-height: 1.12; font-weight: 500; }
 .case-card__metric { font-family: var(--font-display); font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.9rem); line-height: 1; letter-spacing: -0.03em; color: var(--accent); }
 .case-card__metric-label { font-size: var(--step--1); color: var(--text-secondary); }
-.case-card__foot { margin-top: auto; padding-top: 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .case-card__arrow { color: var(--accent); font-size: var(--step-1); transition: transform 0.35s var(--ease); }
 a.card:hover .case-card__arrow { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) { a.card:hover .case-card__arrow { transform: none; } }
 
-/* ---- Framework steps (5-across) ----------------------------- */
-.framework__steps { list-style: none; margin: 0; padding: 0; }
-.fstep { gap: 0.5rem; }
+/* The 5-across framework card row (.framework__steps/.fstep) is gone — the
+   framework is a horizontal badge rail now, styled in the .rail block. */
 
 /* ---- Service cards ------------------------------------------ */
 .service-card .card__n { opacity: 0.55; transition: opacity 0.4s var(--ease); }
@@ -1197,21 +1389,38 @@ a.card:hover .case-card__arrow { transform: translateX(4px); }
 
 /* ---- Icons -------------------------------------------------- */
 .icon { width: 1.5rem; height: 1.5rem; display: block; }
+/* Icon tile — tinted gold fill with a hairline gold edge and an inset top
+   highlight, so it reads as a lit chip rather than a grey square. */
 .card__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.9rem;
+  height: 2.9rem;
   flex: none;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 1px solid var(--line-gold);
+  border-radius: 12px;
   color: var(--accent);
-  background: var(--bg);
-  margin-bottom: 0.5rem;
-  transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+  background-color: var(--tint-accent);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.09), transparent 65%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  margin-bottom: var(--sp-2);
+  transition: border-color 0.35s var(--ease), background-color 0.35s var(--ease),
+              transform 0.35s var(--ease);
 }
+.card__icon .icon { width: 1.35rem; height: 1.35rem; }
 .card__icon--badge { margin-bottom: 0; }
+/* Kept as an alias: the tint is now the default tile treatment. */
+.card__icon--tint { background-color: var(--tint-accent); }
+a.card:hover .card__icon, .card--hover:hover .card__icon {
+  background-color: var(--accent);
+  color: var(--btn-text);
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  a.card:hover .card__icon, .card--hover:hover .card__icon { transform: none; }
+}
 a.card:hover .card__icon, .card--hover:hover .card__icon { border-color: var(--line-gold); }
 /* With an icon carrying the card, the step numeral steps back to a label. */
 .card__n--sm {
@@ -1222,16 +1431,376 @@ a.card:hover .card__icon, .card--hover:hover .card__icon { border-color: var(--l
 }
 
 /* ---- Elevation ----------------------------------------------
-   The identity is border-led, not shadow-led, so cards stay flat at rest.
-   Depth is reserved for the hover state on interactive cards — it signals
-   "this is clickable" rather than decorating every panel. */
+   Panels carry a soft ambient shadow at rest (--shadow-card), which is what
+   makes them read as the reference's raised tiles. Interactive cards swap to
+   the gold-cast lift on hover, so "clickable" is still a distinct signal. */
 a.card, .card--hover { will-change: transform; }
 a.card:hover, .card--hover:hover { box-shadow: var(--shadow-lift); }
 @media (prefers-reduced-motion: reduce) {
-  a.card:hover, .card--hover:hover { box-shadow: none; }
+  a.card:hover, .card--hover:hover { box-shadow: var(--shadow-card); }
 }
 
-/* ---- Plot beside the comparison ----------------------------- */
-.why__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: clamp(1.4rem, 3vw, 3rem); align-items: center; }
-.why__plot { max-width: 20rem; width: 100%; }
-@media (max-width: 1000px) { .why__inner { grid-template-columns: 1fr; } .why__plot { display: none; } }
+/* The why panel carries no decorative graphic: the column already runs
+   taller than the framework panel beside it. */
+
+/* ============================================================
+   REFERENCE-LAYOUT BLOCKS
+   Added for the homepage rebuild. Same discipline as everything
+   above: existing tokens only, so each flips with [data-theme]
+   and re-scopes inside .on-ink for free.
+   ============================================================ */
+
+/* ---- Avatar stack (trust strips) ---------------------------
+   Monogram circles, not photography — no client portraits exist, and the
+   trailing chip states the real client count rather than a rounded claim. */
+.avatar-stack { display: flex; align-items: center; }
+.avatar {
+  width: 2.2rem;
+  height: 2.2rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--bg);
+  background: var(--bg-raise);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+.avatar + .avatar, .avatar-stack .avatar--more { margin-inline-start: -0.6rem; }
+.avatar--more { background: var(--accent); color: var(--btn-text); font-size: 0.68rem; }
+.on-ink .avatar { border-color: var(--ink); }
+
+.trust-strip { display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-start; }
+.trust-strip__label {
+  font-size: var(--step--1);
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+.trust-strip__row { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+.trust-strip__note { font-size: var(--step--1); color: var(--text-secondary); }
+.hero__trust { margin-top: clamp(1.6rem, 3vw, 2.4rem); }
+
+/* ---- Growth split (why | framework) ------------------------- */
+/* `stretch`, so the framework card's bottom edge lands with the left column
+   instead of floating short and leaving a visible hole beside it. The two
+   sides are close in height now that the left column carries no graphic, so
+   the card's extra height reads as padding rather than emptiness. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(1.4rem, 3vw, 2.6rem);
+  align-items: stretch;
+}
+.split > * { min-width: 0; }
+@media (max-width: 1080px) { .split { grid-template-columns: minmax(0, 1fr); } }
+
+.ticklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.85rem; }
+/* Two columns so seven items fill the panel beside the framework card rather
+   than running as one tall thin list with dead space to the right. */
+.ticklist--2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem clamp(1rem, 2vw, 1.8rem);
+  align-content: start;
+}
+@media (max-width: 1240px) { .ticklist--2col { grid-template-columns: minmax(0, 1fr); } }
+.ticklist__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: var(--step-0);
+  line-height: 1.45;
+  color: var(--text);
+}
+/* Filled gold disc with a white tick — the reference's check affordance. */
+.ticklist__mark {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-image: var(--grad-accent);
+  color: var(--btn-text);
+  box-shadow: var(--elev-1);
+}
+.ticklist__mark svg { width: 0.72rem; height: 0.72rem; }
+
+/* ---- Framework rail (5 steps, horizontal) ------------------- */
+.rail { position: relative; }
+.rail__track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* Three named rows — badge, title, body — so a title that wraps to two
+     lines pushes every body down together instead of only its own. */
+  grid-template-rows: auto auto auto;
+  gap: clamp(0.5rem, 1vw, 0.8rem) clamp(0.8rem, 1.6vw, 1.4rem);
+  position: relative;
+}
+/* Connector drawn with the same repeating-gradient tick technique as
+   .rule-ticked. Default --rail-progress is 100%, so with no JS (or under
+   reduced motion) the connector is simply drawn — never blank. */
+/* Connector. Drawn with clip-path rather than a scroll-scrubbed custom
+   property: a scrub left the line permanently half-drawn whenever the reader
+   landed mid-section or scrolled past quickly, which read as broken. This
+   plays once when the rail reveals and always finishes.
+   Default state is fully drawn, so with no JS the connector is simply there. */
+.rail__track::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 1.5rem;            /* centre of the 3rem badge */
+  height: 2px;
+  background-image: repeating-linear-gradient(to right, var(--gold) 0 4px, transparent 4px 11px);
+  opacity: 0.6;
+}
+.motion-ready .rail__track::before {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.4s var(--ease) 0.25s;
+}
+.motion-ready .rail.is-visible .rail__track::before { clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .rail__track::before { clip-path: none; transition: none; }
+}
+.rail__step {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  row-gap: 0.5rem;
+  min-width: 0;
+  position: relative;
+}
+/* Browsers without subgrid fall back to per-step flow; the rail still reads,
+   the bodies just align per column as before. */
+@supports not (grid-template-rows: subgrid) {
+  .rail__step { display: flex; flex-direction: column; gap: 0.5rem; }
+}
+.rail__badge {
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-gold);
+  background-color: var(--surface-3);
+  background-image: linear-gradient(180deg, var(--tint-accent), transparent 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--elev-1);
+  color: var(--accent);
+  position: relative;
+  z-index: 1;
+  transition: background-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.rail__step:hover .rail__badge {
+  background-color: var(--accent);
+  background-image: none;
+  color: var(--btn-text);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) { .rail__step:hover .rail__badge { transform: none; } }
+.rail__badge .icon { width: 1.25rem; height: 1.25rem; }
+.rail__title { font-size: var(--step-0); line-height: 1.3; color: var(--text); letter-spacing: -0.012em; font-weight: 500; }
+.rail__n { color: var(--accent); }
+.rail__body { font-size: var(--step--1); line-height: 1.55; color: var(--text-muted); }
+@media (max-width: 900px) {
+  .rail__track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+  .rail__track::before { display: none; }
+}
+@media (max-width: 520px) { .rail__track { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Case-study band ---------------------------------------- */
+/* Band sits at surface-1 so the cards inside it (surface-2) read as a level
+   above, rather than dissolving into their own container. */
+.case-band {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+}
+.case-band__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.2rem 3rem;
+  margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+}
+.case-band__head .band__head { margin-bottom: 0; }
+
+/* The reference's card anatomy: copy and figures on the left, a bordered
+   chart panel on the right, inside one card. */
+.case-card--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: clamp(1rem, 2vw, 1.6rem);
+  align-items: stretch;
+  padding: clamp(1.2rem, 2vw, 1.6rem);
+}
+.case-card__info { display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; min-width: 0; }
+.case-card__panel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-1);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+.case-card__panel-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+/* Below ~560px of card width the two halves stack rather than crush. */
+@media (max-width: 1100px) {
+  .case-card--split { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Counts vary 1–3 per project, so this wraps rather than assuming a 3-col grid. */
+.metric-tiles { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.4rem; width: 100%; }
+.metric-tile {
+  flex: 1 1 6rem;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-1);
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.metric-tile__v {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 0.9rem + 0.85vw, 1.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  font-weight: 500;
+  color: var(--accent);
+}
+.metric-tile__k { font-size: var(--step--2); line-height: 1.4; color: var(--text-muted); margin-top: 0.1rem; }
+
+/* ---- Testimonial cards -------------------------------------- */
+.testi-card {
+  gap: 1rem;
+  transition: border-color 0.35s var(--ease), transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.testi-card:hover {
+  border-color: var(--line-gold);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+@media (prefers-reduced-motion: reduce) { .testi-card:hover { transform: none; } }
+/* Gold disc with the quote glyph — the reference's mark, and enough weight
+   to anchor the top of an otherwise text-only card. */
+.testi-card__mark {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--tint-accent);
+  border: 1px solid var(--line-gold);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+  padding-top: 0.55rem;
+  color: var(--accent);
+}
+.testi-card__body { font-size: var(--step-0); line-height: 1.65; color: var(--text); }
+/* margin-top:auto used to shove the attribution to the bottom of an
+   equal-height card, so a short quote left a large hole above it. A rule
+   directly under the quote keeps every card's block tight and consistent. */
+.testi-card__cite {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-style: normal;
+}
+.testi-card__name { font-size: var(--step-0); color: var(--text); }
+.testi-card__role { font-size: var(--step--1); color: var(--text-secondary); }
+
+.dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: clamp(1.4rem, 3vw, 2rem); }
+.dots__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--line-strong);
+  cursor: pointer;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.dots__dot[aria-current='true'] { background: var(--accent); transform: scale(1.15); }
+
+/* ---- FAQ + CTA closing row ---------------------------------- */
+.faq-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(1.4rem, 3vw, 2.6rem);
+  align-items: stretch;
+}
+.faq-cta--solo { grid-template-columns: minmax(0, 1fr); }
+.faq-cta > * { min-width: 0; }
+@media (max-width: 1000px) { .faq-cta { grid-template-columns: minmax(0, 1fr); } }
+.faq-panel__title { font-size: var(--step-2); letter-spacing: -0.025em; margin-bottom: clamp(1rem, 2vw, 1.5rem); }
+
+.cta-card {
+  justify-content: center;
+  gap: 1.1rem;
+  padding: clamp(1.8rem, 3.5vw, 3rem);
+  border-color: var(--line-gold);
+}
+.cta-card__title { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.1; letter-spacing: -0.025em; color: var(--text-on-ink); max-width: 18ch; }
+.cta-card__body { font-size: var(--step-0); line-height: 1.55; color: var(--text-on-ink-2); max-width: 46ch; }
+.cta-card__btn { align-self: flex-start; margin-top: 0.3rem; }
+.cta-card__foot { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; margin-top: 0.6rem; }
+.cta-card__foot-note { font-size: var(--step--1); color: var(--text-on-ink-2); }
+
+/* ---- Footer additions --------------------------------------- */
+.site-footer__desc { font-size: var(--step-0); line-height: 1.5; color: var(--text-secondary); max-width: 30ch; }
+.site-footer__socials { display: flex; gap: 0.6rem; margin-top: 0.2rem; }
+.site-footer__social {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease),
+              background-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.site-footer__social:hover {
+  color: var(--btn-text);
+  background: var(--accent);
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) { .site-footer__social:hover { transform: none; } }
+.site-footer__social .icon { width: 1.15rem; height: 1.15rem; }
+.site-footer__contact-item { display: flex; align-items: center; gap: 0.6rem; }
+.site-footer__contact-item .icon { width: 1rem; height: 1rem; color: var(--accent); flex: none; }
+.site-footer__start { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+.site-footer__start-copy { font-size: var(--step-0); line-height: 1.5; color: var(--text-secondary); max-width: 26ch; }
+.site-footer__plain { font-size: var(--step-0); color: var(--text-secondary); }

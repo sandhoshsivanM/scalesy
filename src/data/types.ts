@@ -6,6 +6,12 @@ export interface WorkSection {
   body: string;
 }
 
+/** A single headline figure on a case-study card. */
+export interface CaseMetric {
+  value: string;
+  label: string;
+}
+
 export interface WorkProject {
   slug: string;
   outcome: string;
@@ -21,6 +27,10 @@ export interface WorkProject {
   excerpt: string;
   intro: string;
   sections: WorkSection[];
+  /** Card metric tiles. Every value must already appear in `sections`. */
+  metrics?: CaseMetric[];
+  /** Shape of the illustrative card chart. Not data — see CaseSpark. */
+  spark?: 'rise' | 'step' | 'plateau';
 }
 
 export interface Insight {
@@ -70,6 +80,8 @@ export interface Studio {
 }
 
 export interface ProofFigure {
+  /** Stable key, so a subset can be selected by name rather than by index. */
+  id: string;
   value?: string;
   count?: number;
   pad?: number;
@@ -77,6 +89,9 @@ export interface ProofFigure {
   suffix?: string;
   label: string;
   sub: string;
+  /** Compact label for tight tiles (hero dashboard). Falls back to `label`. */
+  short?: string;
+  icon?: IconName;
 }
 
 export interface BookingFormConfig {

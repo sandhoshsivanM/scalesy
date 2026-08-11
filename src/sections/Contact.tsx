@@ -7,7 +7,9 @@ import { contact } from '@/data/contact';
 
 // Closing conversion section — large statement + real coordinates + the
 // on-brand booking form. All contact details come from src/data/contact.ts.
-export function Contact({ index = '11' }: { index?: string }) {
+// `index` is optional and undefined on the homepage, which now runs without
+// section numerals. /contact still passes its own label.
+export function Contact({ index }: { index?: string }) {
   return (
     <section className="section contact" id="contact" aria-labelledby="contact-label">
       <div className="wrap">

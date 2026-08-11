@@ -1,76 +1,47 @@
-import { studio, comparison } from '@/data/studio';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
-import { GrowthPlot } from '@/components/graphics/GrowthPlot';
+import { partnerHeadline, partnerHeadlineEmphasis, partnerPoints } from '@/data/partner';
 
 /**
- * "Every Street Has Two Agencies" — the portfolio's positioning contrast,
- * rendered as two panels: the plain card against the gold-bordered card.
+ * "More Than An Agency. We're Your Growth Partner." — the left half of the
+ * split band, matching the layout reference: eyebrow, two-line headline with
+ * the second line accented, a tick-list of differentiators, and a graphic
+ * beside it.
+ *
+ * This replaced a two-card "what most agencies do / what Scalesy does"
+ * comparison. The reference has one checklist, not a contrast pair, and the
+ * comparison's own points are carried in the list (see src/data/partner.ts).
  */
-export function WhyScalesy({ index = '03' }: { index?: string }) {
+export function WhyIntro() {
   return (
-    <section className="section" id="why" aria-labelledby="why-label">
-      <div className="wrap">
-        <div className="band__head">
-          <Reveal>
-            <Eyebrow index={index} id="why-label">
-              Why Scalesy Exists
-            </Eyebrow>
-          </Reveal>
-          <Reveal as="h2" className="band__title" delay={80}>
-            {comparison.headline}
-            <span className="band__title-em">{comparison.headlineEmphasis}</span>
-          </Reveal>
-          {studio.statement.map((p, i) => (
-            <Reveal as="p" className="band__lead" delay={140 + i * 60} key={p.slice(0, 24)}>
-              {p}
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="why__inner">
-          <div className="card-grid card-grid--2">
-          <Reveal className="card card--pad-lg" delay={200}>
-            <p className="eyebrow">{comparison.theirs.title}</p>
-            <ul className="marklist marklist--no">
-              {comparison.theirs.points.map((p) => (
-                <li className="marklist__item" key={p}>
-                  <span className="marklist__mark" aria-hidden="true">
-                    ✗
-                  </span>
-                  <span>{p}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal className="card card--gold card--pad-lg" delay={280}>
-            <p className="eyebrow" style={{ color: 'var(--accent)' }}>
-              {comparison.ours.title}
-            </p>
-            <ul className="marklist marklist--yes">
-              {comparison.ours.points.map((p) => (
-                <li className="marklist__item" key={p}>
-                  <span className="marklist__mark" aria-hidden="true">
-                    ✓
-                  </span>
-                  <span>{p}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          </div>
-
-          {/* The studio's own measurement graphic — an abstract ascending plot
-              with no data labels. The layout reference puts a revenue dashboard
-              here (2,543 leads, ₹32.6L revenue, 4.6X ROAS), but those figures
-              are from a different deck and inventing client performance data
-              was not an option. Hidden below 1000px. */}
-          <Reveal className="why__plot" delay={340}>
-            <GrowthPlot />
-          </Reveal>
-        </div>
+    <div id="why" aria-labelledby="why-label">
+      <div className="band__head">
+        <Reveal>
+          <Eyebrow id="why-label">Why Scalesy?</Eyebrow>
+        </Reveal>
+        <Reveal as="h2" className="band__title" delay={80}>
+          {partnerHeadline}
+          <span className="band__title-em">{partnerHeadlineEmphasis}</span>
+        </Reveal>
       </div>
-    </section>
+
+      {/* The reference sets a 3D rendered illustration beside this list. There
+          is no equivalent asset, and the small chart that stood in for it read
+          as an orphan floating mid-column — so the list takes the full panel
+          in two columns instead, which is also what fills the height beside
+          the framework card. */}
+      <ul className="ticklist ticklist--2col">
+        {partnerPoints.map((p, i) => (
+          <Reveal as="li" className="ticklist__item" delay={140 + i * 45} key={p}>
+            <span className="ticklist__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2">
+                <path d="m5 13 5 5L20 7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <span>{p}</span>
+          </Reveal>
+        ))}
+      </ul>
+    </div>
   );
 }

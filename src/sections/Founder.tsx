@@ -9,13 +9,13 @@ import { Reveal } from '@/components/ui/Reveal';
  * `founder.image` is empty until a real portrait is supplied; the card falls
  * back to the monogram rather than rendering a broken <img>.
  */
-export function Founder({ index = '06' }: { index?: string }) {
+export function Founder() {
   return (
     <section className="section founder" id="founder" aria-labelledby="founder-label">
       <div className="wrap">
         <div className="band__head">
           <Reveal>
-            <Eyebrow index={index} id="founder-label">
+            <Eyebrow id="founder-label" tone="accent">
               The Founder
             </Eyebrow>
           </Reveal>

@@ -19,6 +19,9 @@ export type IconName =
   | 'content'
   | 'organic'
   | 'paid'
+  | 'automation'
+  | 'page'
+  | 'analytics'
   // framework
   | 'audit'
   | 'strategy'
@@ -29,7 +32,12 @@ export type IconName =
   | 'founder'
   | 'team'
   | 'focus'
-  | 'early';
+  | 'early'
+  // contact / social
+  | 'instagram'
+  | 'mail'
+  | 'phone'
+  | 'pin';
 
 interface IconProps {
   name: IconName;
@@ -84,6 +92,35 @@ const paths: Record<IconName, JSX.Element> = {
       <circle cx="7" cy="7" r="4" />
       <path d="M4 21 21 4" />
       <path d="M14 4h7v7" />
+    </>
+  ),
+  // Processing node with branch lines running out of it — a workflow that
+  // continues without a hand on it.
+  automation: (
+    <>
+      <rect x="8" y="8" width="8" height="8" />
+      <path d="M12 2v6M12 16v6" />
+      <path d="M2 12h6M16 12h6" />
+      <rect x="2" y="2" width="3" height="3" />
+      <rect x="19" y="19" width="3" height="3" />
+    </>
+  ),
+  // Browser frame with a headline block and a call-to-action bar.
+  page: (
+    <>
+      <rect x="3" y="3" width="18" height="18" />
+      <path d="M3 8h18" />
+      <path d="M7 12h10" />
+      <rect x="7" y="15.5" width="7" height="3" />
+    </>
+  ),
+  // Bar series inside axes — measurement, reported.
+  analytics: (
+    <>
+      <path d="M3 3v18h18" />
+      <rect x="7" y="12" width="3" height="6" />
+      <rect x="12" y="8" width="3" height="10" />
+      <rect x="17" y="4" width="3" height="14" />
     </>
   ),
   // Clipboard with a checked line — the opening study.
@@ -160,6 +197,36 @@ const paths: Record<IconName, JSX.Element> = {
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7v5l4 2" />
       <path d="M12 1v2" />
+    </>
+  ),
+  // Framed lens with a corner mark. Drawn from scratch in the house geometry
+  // rather than imported — nominative use, linked to the real account.
+  instagram: (
+    <>
+      <rect x="3" y="3" width="18" height="18" />
+      <circle cx="12" cy="12" r="4.5" />
+      <rect x="16.2" y="5.8" width="1.6" height="1.6" />
+    </>
+  ),
+  // Envelope with its fold — direct mail.
+  mail: (
+    <>
+      <rect x="2.5" y="5" width="19" height="14" />
+      <path d="m2.5 6.5 9.5 7 9.5-7" />
+    </>
+  ),
+  // Handset body with speaker and key rules.
+  phone: (
+    <>
+      <rect x="6" y="2" width="12" height="20" />
+      <path d="M10 5h4M10 19h4" />
+    </>
+  ),
+  // Locator narrowing to a point, with a square centre mark.
+  pin: (
+    <>
+      <path d="M12 22 5 11a7 7 0 1 1 14 0Z" />
+      <rect x="9.5" y="7.5" width="5" height="5" />
     </>
   ),
 };
