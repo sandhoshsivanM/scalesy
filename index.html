@@ -7,11 +7,16 @@
       // Theme + motion gate — runs BEFORE first paint, no framework dependency.
       (function () {
         var d = document.documentElement;
-        // 1) Theme: honor a saved choice, else OS preference. Default dark.
+        // 1) Theme: honor a saved choice, else DARK.
+        //    Dark is the brand — gold on black — and it is no longer tied to
+        //    the OS setting. On a light-defaulted machine the page loaded
+        //    light-themed while the hero, header and testimonial bands stayed
+        //    dark, which left a bright scrollbar gutter and light page edges
+        //    framing a black hero. The toggle still switches to light and the
+        //    choice is remembered.
         try {
           var saved = localStorage.getItem('scalesy-theme');
-          var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-          d.setAttribute('data-theme', theme);
+          d.setAttribute('data-theme', saved || 'dark');
         } catch (e) {
           d.setAttribute('data-theme', 'dark');
         }

@@ -4,7 +4,8 @@ import { Logo } from './ui/Logo';
 import { ThemeToggle } from './ThemeToggle';
 import { MobileNav } from './MobileNav';
 import { useScrolled } from '@/hooks/useScrolled';
-import { primaryNav } from '@/data/nav';
+import { useSectionSpy } from '@/hooks/useSectionSpy';
+import { primaryNav, spyIds } from '@/data/nav';
 
 /**
  * Logo left, nav centred, actions right — the layout reference's arrangement.
@@ -17,16 +18,29 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
 
-  const isActive = (href: string) => {
-    if (href === '/') return pathname === '/';
-    if (href === '/work') return pathname.startsWith('/work');
-    if (href === '/contact') return pathname.startsWith('/contact');
-    return false;
+  const isHome = pathname === '/';
+  // Only spy on the homepage — elsewhere the route decides.
+  const section = useSectionSpy(isHome ? spyIds : []);
+
+  const isActive = (item: (typeof primaryNav)[number]) => {
+    // On an interior route, the route wins: /work highlights Case Studies even
+    // though that item also spies on the homepage's #work band.
+    if (!isHome) {
+      if (item.href === '/work') return pathname.startsWith('/work');
+      if (item.href === '/contact') return pathname.startsWith('/contact');
+      return false;
+    }
+    // On the homepage, highlight whichever section is actually being read
+    // rather than leaving "Home" lit the whole way down the page.
+    return item.spy !== undefined && item.spy === (section ?? 'top');
   };
 
   return (
     <>
-      <header className="site-header" data-scrolled={scrolled ? '' : undefined}>
+      {/* .on-ink makes this a permanently dark band in both themes, re-scoping
+          text, lines and surfaces inside it so the logo, links, toggle and CTA
+          all read against black instead of four separate colour treatments. */}
+      <header className="site-header on-ink" data-scrolled={scrolled ? '' : undefined}>
         <div className="wrap site-header__inner">
           <Logo variant="header" />
 
@@ -36,7 +50,7 @@ export function Header() {
                 key={item.href}
                 to={item.href}
                 className="site-nav__link"
-                aria-current={isActive(item.href) ? 'page' : undefined}
+                aria-current={isActive(item) ? 'page' : undefined}
               >
                 {item.label}
               </Link>

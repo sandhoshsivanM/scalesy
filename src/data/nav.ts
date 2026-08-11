@@ -13,18 +13,30 @@
 export interface NavItem {
   label: string;
   href: string;
+  /**
+   * Homepage section id this item represents, for the header's scroll spy.
+   * Note "Case Studies" navigates to the /work route but still spies on the
+   * homepage's #work band, so scrolling into it highlights the right item.
+   * `'top'` means "above every section".
+   */
+  spy?: string;
 }
 
 // "About" targets #why — the "More Than An Agency / We're Your Growth Partner"
 // panel. It used to point at #founder, but the Founder band is no longer on the
 // homepage (the reference has no slot for it), so that anchor resolved nowhere.
 export const primaryNav: NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/#why' },
-  { label: 'Services', href: '/#services' },
-  { label: 'Case Studies', href: '/work' },
+  { label: 'Home', href: '/', spy: 'top' },
+  { label: 'About', href: '/#why', spy: 'why' },
+  { label: 'Services', href: '/#services', spy: 'services' },
+  { label: 'Case Studies', href: '/work', spy: 'work' },
   { label: 'Contact', href: '/contact' },
 ];
+
+/** Section ids the header spies on, in document order. */
+export const spyIds: string[] = primaryNav
+  .map((i) => i.spy)
+  .filter((s): s is string => Boolean(s) && s !== 'top');
 
 export const footerQuickLinks: NavItem[] = [
   ...primaryNav,

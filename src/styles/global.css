@@ -104,14 +104,14 @@
 
 /* ---- LIGHT -------------------------------------------------- */
 :root[data-theme="light"] {
-  /* Warm off-whites. A pure #FFF page under a gold brand reads clinical;
-     these carry a trace of the gold's warmth through every surface.
-     The steps are spaced wider than a first pass had them — at ~2% apart the
-     panels were technically layered but read as one flat cream field. */
-  --bg:            #FFFCF6;
-  --surface-1:     #FAF6EC;
-  --surface-2:     #F4EEDF;
-  --surface-3:     #EBE2CD;
+  /* Warm off-whites — warm, not beige. An earlier pass pushed these to
+     #F4EEDF / #EBE2CD, which read as yellowed cream and fought the gold rather
+     than supporting it. These keep the same ~3% separation between steps but
+     hold far less saturation, so gold stays the only real colour on the page. */
+  --bg:            #FFFDFB;
+  --surface-1:     #F8F6F1;
+  --surface-2:     #F1EEE7;
+  --surface-3:     #E6E2D9;
   --bg-raise:      var(--surface-1);
   --ink:           #14120F;
 
@@ -248,6 +248,28 @@ a {
 img { display: block; max-width: 100%; height: auto; }
 
 ::selection { background: var(--gold); color: #0E0E0E; }
+
+/* ---- Scrollbar ---------------------------------------------
+   The page scrollbar is how you scroll, so it stays — but the browser default
+   follows `color-scheme`, which meant a bright light-grey strip running down
+   the right edge against the dark hero. These give it the page's own colours
+   in both themes so it reads as part of the design instead of a stray bar.
+   Firefox honours scrollbar-color; WebKit/Blink use the ::-webkit- rules. */
+:root {
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+  /* Transparent border + background-clip insets the thumb inside the track,
+     so it reads as a slim pill rather than a full-width block. */
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); background-clip: content-box; }
 
 /* contrast bands: dark section on either theme; flip text + hairlines inside */
 .on-ink {
