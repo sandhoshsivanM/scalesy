@@ -34,12 +34,32 @@ Two things worth knowing:
 
 ### 1. Create the sheet
 
-Make a new Google Sheet with **three tabs, named exactly**:
+**Don't type it out — import it.** `docs/sheet-template/` holds three CSV files
+already filled with everything currently on the live site, using the exact
+column names the sync expects.
 
-`clients` · `metrics` · `case_studies`
+1. Create a new Google Sheet
+2. **File → Import → Upload**, choose `clients.csv`,
+   Import location: **Insert new sheet**
+3. Repeat for `metrics.csv` and `case_studies.csv`
+4. Rename each new tab to exactly `clients`, `metrics`, `case_studies`
+   (Google names them after the file, so `case_studies.csv` → `case_studies`
+   is usually already right)
+5. Delete the empty `Sheet1` Google created
 
-Column headers must match the tables below (lower case). Extra columns are
-ignored, so you can keep your own notes alongside.
+That gives you a sheet holding your real content, so the first publish changes
+nothing — a safe way to prove the pipeline works before editing anything.
+
+To regenerate the templates later (after content has drifted):
+
+```bash
+node scripts/export-sheet-template.mjs
+```
+
+If you'd rather start from scratch: three tabs named exactly
+`clients` · `metrics` · `case_studies`, with the column headers in the tables
+below (lower case). Extra columns are ignored, so you can keep your own notes
+alongside.
 
 ### 2. Share it
 

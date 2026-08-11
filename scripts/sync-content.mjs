@@ -138,7 +138,13 @@ function buildClients(rows) {
 function splitFigure(value) {
   const m = /^(\d+(?:\.\d+)?)(.*)$/.exec(value);
   if (!m) return { value };
-  return { count: Number(m[1]), suffix: m[2] || undefined };
+  // The remainder has to be a plain unit — letters, %, +, ×. Anything else
+  // means the number isn't the whole story and the string must stay literal:
+  // "0→20K+" matched the leading "0" and left "→20K+" as a suffix, which
+  // turned a range into a count-up to zero.
+  const suffix = m[2];
+  if (suffix && !/^[A-Za-z%+×]*$/.test(suffix)) return { value };
+  return { count: Number(m[1]), suffix: suffix || undefined };
 }
 
 function buildMetrics(rows) {

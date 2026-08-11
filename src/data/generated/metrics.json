@@ -20,7 +20,7 @@
     "hero": true
   },
   {
-    "id": "walkins",
+    "id": "walk-ins",
     "count": 10,
     "suffix": "X",
     "label": "Best-case walk-in growth",
