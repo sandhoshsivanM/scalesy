@@ -1,0 +1,38 @@
+{
+  "services": {
+    "eyebrow": "What We Do",
+    "title": "AI-Powered Services For Real Growth",
+    "titleAccent": "",
+    "lead": "Six disciplines, run as one system — awareness through to sales."
+  },
+  "why": {
+    "eyebrow": "Why Scalesy?",
+    "title": "More Than An Agency.",
+    "titleAccent": "We’re Your Growth Partner.",
+    "lead": ""
+  },
+  "framework": {
+    "eyebrow": "Our Growth Framework",
+    "title": "A Proven 5-Step Growth System",
+    "titleAccent": "",
+    "lead": "Five stages. None skipped, none reordered."
+  },
+  "case_studies": {
+    "eyebrow": "Case Studies",
+    "title": "Real Results. Real Impact.",
+    "titleAccent": "",
+    "lead": ""
+  },
+  "testimonials": {
+    "eyebrow": "What Clients Say",
+    "title": "Words From Our Happy Clients",
+    "titleAccent": "",
+    "lead": ""
+  },
+  "faq": {
+    "eyebrow": "",
+    "title": "FAQs",
+    "titleAccent": "",
+    "lead": ""
+  }
+}

@@ -4,6 +4,7 @@ import { MagneticButton } from '@/components/ui/MagneticButton';
 import { AvatarStack } from '@/components/ui/AvatarStack';
 import { HeroDashboard } from '@/components/graphics/HeroDashboard';
 import { clients } from '@/data/clients';
+import { hero } from '@/data/hero';
 
 export function Hero() {
   return (
@@ -17,24 +18,23 @@ export function Hero() {
           <SplitTextReveal
             as="h1"
             className="hero__headline"
-            lines={['AI-Powered', 'Growth Systems That', 'Scale Your Business.']}
-            accentFrom={2}
+            lines={hero.headline}
+            accentFrom={hero.accentFrom}
           />
 
           <Reveal as="p" className="hero__sub measure" delay={200}>
-            We build data-driven marketing systems that generate qualified leads, automate
-            follow-ups and increase conversions — so you can scale with confidence.
+            {hero.subcopy}
           </Reveal>
 
           <Reveal className="hero__actions" delay={280}>
             <MagneticButton to="/contact" className="btn">
-              Book Free Strategy Call{' '}
+              {hero.ctaPrimary}{' '}
               <span className="btn__arrow" aria-hidden="true">
                 →
               </span>
             </MagneticButton>
             <MagneticButton to="/work" className="btn btn--ghost">
-              View Case Studies
+              {hero.ctaSecondary}
             </MagneticButton>
           </Reveal>
 
@@ -42,11 +42,11 @@ export function Hero() {
               The reference's "+50" has no basis — clients.ts holds seven. */}
           <Reveal className="hero__trust" delay={340}>
             <div className="trust-strip">
-              <span className="trust-strip__label">Trusted by ambitious brands</span>
+              <span className="trust-strip__label">{hero.trustLabel}</span>
               <div className="trust-strip__row">
                 <AvatarStack names={clients} />
                 <span className="trust-strip__note">
-                  {clients.length} brands across fashion, food &amp; education
+                  {clients.length} {hero.trustNote}
                 </span>
               </div>
             </div>

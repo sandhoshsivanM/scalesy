@@ -2,6 +2,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
 import { Icon } from '@/components/ui/Icon';
 import { framework } from '@/data/framework';
+import { sections } from '@/data/sections';
 import { useReveal } from '@/hooks/useReveal';
 
 /**
@@ -23,14 +24,14 @@ export function FrameworkPanel() {
       <div className="band__head">
         <Reveal>
           <Eyebrow id="framework-label" tone="accent">
-            Our Growth Framework
+            {sections.framework.eyebrow}
           </Eyebrow>
         </Reveal>
         <Reveal as="h2" className="band__title" delay={80}>
-          A Proven 5-Step Growth System
+          {sections.framework.title}
         </Reveal>
         <Reveal as="p" className="band__lead" delay={140}>
-          Five stages. None skipped, none reordered.
+          {sections.framework.lead}
         </Reveal>
       </div>
 

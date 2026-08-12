@@ -1,4 +1,5 @@
 import { faq } from '@/data/faq';
+import { sections } from '@/data/sections';
 import { Reveal } from '@/components/ui/Reveal';
 
 /**
@@ -16,7 +17,7 @@ export function FaqPanel() {
   return (
     <div id="faq" aria-labelledby="faq-label">
       <Reveal as="h2" className="faq-panel__title" id="faq-label">
-        FAQs
+        {sections.faq.title}
       </Reveal>
 
       <div className="faq">

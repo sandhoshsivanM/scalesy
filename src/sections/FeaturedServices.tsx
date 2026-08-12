@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { services } from '@/data/services';
+import { sections } from '@/data/sections';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
 import { Icon } from '@/components/ui/Icon';
@@ -22,14 +23,14 @@ export function FeaturedServices() {
         <div className="band__head band__head--center">
           <Reveal>
             <Eyebrow id="services-label" align="center" tone="accent">
-              What We Do
+              {sections.services.eyebrow}
             </Eyebrow>
           </Reveal>
           <Reveal as="h2" className="band__title" delay={80}>
-            AI-Powered Services For Real Growth
+            {sections.services.title}
           </Reveal>
           <Reveal as="p" className="band__lead" delay={140}>
-            Six disciplines, run as one system — awareness through to sales.
+            {sections.services.lead}
           </Reveal>
         </div>
 

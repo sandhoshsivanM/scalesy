@@ -4,6 +4,7 @@ import type { WorkProject } from '@/data/types';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
 import { CaseSpark } from '@/components/graphics/CaseSpark';
+import { sections } from '@/data/sections';
 
 /**
  * "Real Results. Real Impact." — the reference's case-study band: an inset
@@ -28,10 +29,10 @@ export function SelectedWorkGallery() {
           <div className="case-band__head">
             <div className="band__head">
               <Reveal>
-                <Eyebrow id="work-label">Case Studies</Eyebrow>
+                <Eyebrow id="work-label">{sections.case_studies.eyebrow}</Eyebrow>
               </Reveal>
               <Reveal as="h2" className="band__title" delay={80}>
-                Real Results. Real Impact.
+                {sections.case_studies.title}
               </Reveal>
             </div>
 

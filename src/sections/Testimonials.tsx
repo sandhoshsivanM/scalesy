@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { testimonials } from '@/data/testimonials';
+import { sections } from '@/data/sections';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
 import { AvatarStack } from '@/components/ui/AvatarStack';
@@ -31,11 +32,11 @@ export function Testimonials() {
         <div className="band__head band__head--center">
           <Reveal>
             <Eyebrow id="testimonials-label" align="center" tone="accent">
-              What Clients Say
+              {sections.testimonials.eyebrow}
             </Eyebrow>
           </Reveal>
           <Reveal as="h2" className="band__title" delay={80}>
-            Words From Our Happy Clients
+            {sections.testimonials.title}
           </Reveal>
         </div>
 

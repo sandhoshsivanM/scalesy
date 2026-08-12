@@ -1,4 +1,4 @@
-// SCALESY — pull editable content from a Google Sheet into committed JSON.
+// SCALESY — pull the content spreadsheet into committed JSON.
 //
 // WHY IT WORKS THIS WAY
 // The site build NEVER touches the network. It reads the committed JSON in
@@ -9,19 +9,22 @@
 // That separation is deliberate: a Google outage, a revoked share link or a
 // typo in the sheet can never break a build or take the live site down. The
 // worst case is the site keeps serving the last known-good content and the
-// sync job goes red.
+// sync job goes red with a row-numbered error.
+//
+// Nothing is written until EVERY tab validates, so a failure on the last tab
+// cannot leave the earlier ones half-applied.
 //
 // SHEET ACCESS
-// No API key, no service account. The sheet just needs "Anyone with the link
-// can view", and the gviz endpoint below returns any tab as CSV by NAME —
-// so nobody has to hunt for numeric gids.
+// No API key, no service account. The sheet needs "Anyone with the link can
+// view", and the gviz endpoint returns any tab as CSV by NAME.
 //
 // Usage:  SCALESY_SHEET_ID=<id> node scripts/sync-content.mjs
-//         add --check to validate without writing (used by CI)
+//         add --check to validate without writing
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TABS, ICONS, SPARKS, SECTION_KEYS } from './content-schema.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = join(ROOT, 'src/data/generated');
@@ -36,22 +39,14 @@ if (!SHEET_ID) {
 const csvUrl = (tab) =>
   `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
 
-/** Icon names the site actually ships. A typo here would render nothing. */
-const ICONS = new Set([
-  'target', 'search', 'social', 'content', 'organic', 'paid',
-  'automation', 'page', 'analytics',
-  'audit', 'strategy', 'creative', 'launch', 'scale',
-  'founder', 'team', 'focus', 'early',
-  'instagram', 'mail', 'phone', 'pin',
-]);
-const SPARKS = new Set(['rise', 'step', 'plateau']);
+const ICON_SET = new Set(ICONS);
+const SPARK_SET = new Set(SPARKS);
 
 // ---------------------------------------------------------------- CSV parse
 
 /**
  * Minimal RFC-4180 parser. Written out rather than pulled in as a dependency:
- * it is ~30 lines, and this script runs in CI where every extra install is
- * another thing that can fail.
+ * it is ~30 lines, and this runs in CI where every extra install can fail.
  */
 function parseCsv(text) {
   const rows = [];
@@ -63,7 +58,7 @@ function parseCsv(text) {
     const c = text[i];
     if (quoted) {
       if (c === '"') {
-        if (text[i + 1] === '"') { field += '"'; i++; }  // escaped quote
+        if (text[i + 1] === '"') { field += '"'; i++; }
         else quoted = false;
       } else field += c;
       continue;
@@ -78,7 +73,7 @@ function parseCsv(text) {
   return rows;
 }
 
-/** CSV → array of objects keyed by the header row, trimmed, blanks dropped. */
+/** CSV → array of objects keyed by the header row. Blank lines dropped. */
 function toRecords(csv) {
   const rows = parseCsv(csv).filter((r) => r.some((c) => c.trim() !== ''));
   if (rows.length < 2) return [];
@@ -96,176 +91,295 @@ const slugify = (s) =>
 
 async function fetchTab(tab) {
   const res = await fetch(csvUrl(tab), { redirect: 'follow' });
-  if (!res.ok) throw new Error(`Tab "${tab}": HTTP ${res.status}. Is the sheet shared as "Anyone with the link can view", and is the tab named exactly "${tab}"?`);
+  if (!res.ok) {
+    throw new Error(`Tab "${tab}": HTTP ${res.status}. Is the sheet shared as "Anyone with the link can view", and is there a tab named exactly "${tab}"?`);
+  }
   const text = await res.text();
   if (text.trimStart().startsWith('<')) {
-    throw new Error(`Tab "${tab}" returned HTML, not CSV — the sheet is not link-viewable.`);
+    throw new Error(`Tab "${tab}" returned a web page instead of data — the sheet is not link-viewable.`);
   }
   return toRecords(text);
 }
 
-// ------------------------------------------------------------- transformers
+// ------------------------------------------------------------- problem log
 
 const problems = [];
-// `row` is the zero-based data index; +2 converts to the sheet's own row
-// number (1 header row, 1-based numbering). Pass null for whole-tab problems.
+// `row` is the zero-based data index; +2 gives the sheet's own row number
+// (1 header row, 1-based). Pass null for a whole-tab problem.
 const fail = (tab, row, msg) =>
   problems.push(row === null ? `${tab}: ${msg}` : `${tab} row ${row + 2}: ${msg}`);
 
-function buildClients(rows) {
-  const names = [];
-  rows.forEach((r, i) => {
-    const name = r.name || '';
-    if (!name) return fail('clients', i, 'missing "name"');
-    if (names.includes(name)) return fail('clients', i, `duplicate name "${name}"`);
-    names.push(name);
-  });
-  const note = rows.find((r) => r.note)?.note || 'Brands scaled across fashion, food & education';
-  return { note, names };
+const checkIcon = (tab, i, icon) => {
+  if (icon && !ICON_SET.has(icon)) {
+    fail(tab, i, `icon "${icon}" is not one of: ${ICONS.join(', ')}`);
+    return false;
+  }
+  return true;
+};
+
+/** key/value tab → object. Unknown keys ignored, missing ones simply absent. */
+function pairs(rows) {
+  const out = {};
+  rows.forEach((r) => { if (r.key) out[r.key] = r.value ?? ''; });
+  return out;
 }
 
 /**
  * "40K+" → { count: 40, suffix: 'K+' } so the count-up animation still runs.
- * Anything that isn't leading-digits (e.g. "0→20K+", "Paused") is kept as a
- * literal `value` and rendered without animation.
- *
- * The decimal group is load-bearing: "3.4X" against `^(\d+)` captured just "3"
- * and left ".4X" as the suffix, so the counter ran 0.4X → 1.4X → 2.4X. ROAS
- * figures are written exactly like that, so it would have shown up fast.
- * useCountUp reads the decimal places off the number itself and animates
- * 0.0 → 3.4 correctly.
+ * The suffix has to be a plain unit; anything else keeps the string literal.
+ * "0→20K+" matched the leading "0" and kept "→20K+" as a unit, which turned a
+ * range into a count-up to zero.
  */
 function splitFigure(value) {
   const m = /^(\d+(?:\.\d+)?)(.*)$/.exec(value);
   if (!m) return { value };
-  // The remainder has to be a plain unit — letters, %, +, ×. Anything else
-  // means the number isn't the whole story and the string must stay literal:
-  // "0→20K+" matched the leading "0" and left "→20K+" as a suffix, which
-  // turned a range into a count-up to zero.
   const suffix = m[2];
   if (suffix && !/^[A-Za-z%+×]*$/.test(suffix)) return { value };
   return { count: Number(m[1]), suffix: suffix || undefined };
 }
 
-function buildMetrics(rows) {
-  const out = [];
-  const ids = new Set();
-  rows.forEach((r, i) => {
-    if (!r.value) return fail('metrics', i, 'missing "value"');
-    if (!r.label) return fail('metrics', i, 'missing "label"');
-    if (r.icon && !ICONS.has(r.icon)) {
-      return fail('metrics', i, `icon "${r.icon}" is not a known icon. Valid: ${[...ICONS].join(', ')}`);
-    }
-    let id = slugify(r.short || r.label);
-    while (ids.has(id)) id += '-2';
-    ids.add(id);
-    out.push({
-      id,
-      ...splitFigure(r.value),
-      label: r.label,
-      short: r.short || undefined,
-      sub: r.sub || '',
-      icon: r.icon || undefined,
-      hero: truthy(r.hero),
+// ------------------------------------------------------------ transformers
+
+const build = {
+  hero(rows) {
+    const p = pairs(rows);
+    const headline = [p.headline_1, p.headline_2, p.headline_3].filter(Boolean);
+    if (headline.length === 0) fail('hero', null, 'headline_1 is empty — the page would open with no heading');
+    return {
+      headline,
+      // Which line turns gold: always the last authored one, so deleting
+      // headline_3 moves the accent up rather than pointing at a line that no
+      // longer exists.
+      accentFrom: Math.max(headline.length - 1, 0),
+      subcopy: p.subcopy ?? '',
+      ctaPrimary: p.cta_primary || 'Book Free Strategy Call',
+      ctaSecondary: p.cta_secondary || 'View Case Studies',
+      trustLabel: p.trust_label ?? '',
+      trustNote: p.trust_note ?? '',
+    };
+  },
+
+  sections(rows) {
+    const out = {};
+    rows.forEach((r, i) => {
+      if (!r.section) return fail('sections', i, 'missing "section"');
+      if (!SECTION_KEYS.includes(r.section)) {
+        return fail('sections', i, `"${r.section}" is not a band on the page. Use one of: ${SECTION_KEYS.join(', ')}`);
+      }
+      out[r.section] = {
+        eyebrow: r.eyebrow ?? '',
+        title: r.title ?? '',
+        titleAccent: r.title_accent ?? '',
+        lead: r.lead ?? '',
+      };
     });
-  });
-  if (out.length === 0) fail('metrics', null, 'no usable rows — the stat bar would be empty');
-  return out;
-}
-
-function buildCaseStudies(rows) {
-  const out = [];
-  const slugs = new Set();
-  rows.forEach((r, i) => {
-    if (!r.name) return fail('case_studies', i, 'missing "name"');
-    const slug = r.slug ? slugify(r.slug) : slugify(r.name);
-    if (!slug) return fail('case_studies', i, `cannot derive a URL slug from "${r.name}"`);
-    if (slugs.has(slug)) return fail('case_studies', i, `duplicate slug "${slug}" — each case study needs its own URL`);
-    slugs.add(slug);
-    if (r.spark && !SPARKS.has(r.spark)) {
-      return fail('case_studies', i, `spark "${r.spark}" must be one of: ${[...SPARKS].join(', ')}`);
+    for (const k of SECTION_KEYS) {
+      if (!out[k]) fail('sections', null, `no row for "${k}" — that band would lose its heading`);
     }
+    return out;
+  },
 
-    const metrics = [1, 2, 3]
-      .map((n) => ({ value: r[`metric${n}_value`], label: r[`metric${n}_label`] }))
-      .filter((m) => m.value && m.label);
-
-    const sections = [
-      ['What we did', r.what_we_did],
-      ['The numbers', r.the_numbers],
-      ['The result', r.the_result],
-    ]
-      .filter(([, body]) => body)
-      .map(([heading, body]) => ({ heading, body }));
-
-    out.push({
-      slug,
-      name: r.name,
-      industry: r.industry || '',
-      location: r.location || '',
-      year: r.year || '',
-      services: (r.services || '').split(',').map((s) => s.trim()).filter(Boolean),
-      excerpt: r.excerpt || '',
-      outcome: r.outcome || r.excerpt || '',
-      metric: metrics[0]?.value || '',
-      metricLabel: metrics[0]?.label || '',
-      metrics,
-      spark: r.spark || 'rise',
-      intro: r.intro || '',
-      sections,
-      image: '',
-      featured: r.featured ? truthy(r.featured) : true,
+  clients(rows) {
+    const names = [];
+    rows.forEach((r, i) => {
+      if (!r.name) return fail('clients', i, 'missing "name"');
+      if (names.includes(r.name)) return fail('clients', i, `duplicate name "${r.name}"`);
+      names.push(r.name);
     });
-  });
-  if (out.length === 0) fail('case_studies', null, 'no usable rows — /work would be empty');
-  return out;
-}
+    if (!names.length) fail('clients', null, 'no usable rows');
+    return { note: rows.find((r) => r.note)?.note || '', names };
+  },
+
+  metrics(rows) {
+    const out = [];
+    const ids = new Set();
+    rows.forEach((r, i) => {
+      if (!r.value) return fail('metrics', i, 'missing "value"');
+      if (!r.label) return fail('metrics', i, 'missing "label"');
+      if (!checkIcon('metrics', i, r.icon)) return;
+      let id = slugify(r.short || r.label);
+      while (ids.has(id)) id += '-2';
+      ids.add(id);
+      out.push({
+        id, ...splitFigure(r.value),
+        label: r.label,
+        short: r.short || undefined,
+        sub: r.sub || '',
+        icon: r.icon || undefined,
+        hero: truthy(r.hero),
+      });
+    });
+    if (!out.length) fail('metrics', null, 'no usable rows — the bar of figures would be empty');
+    return out;
+  },
+
+  services(rows) {
+    const out = [];
+    rows.forEach((r, i) => {
+      if (!r.title) return fail('services', i, 'missing "title"');
+      if (!r.summary) return fail('services', i, 'missing "summary"');
+      if (!checkIcon('services', i, r.icon)) return;
+      out.push({ title: r.title, summary: r.summary, icon: r.icon || 'target' });
+    });
+    if (!out.length) fail('services', null, 'no usable rows — the services grid would be empty');
+    return out;
+  },
+
+  why_points(rows) {
+    const points = [];
+    rows.forEach((r, i) => {
+      if (!r.point) return fail('why_points', i, 'missing "point"');
+      points.push(r.point);
+    });
+    if (!points.length) fail('why_points', null, 'no usable rows — the checklist would be empty');
+    return {
+      headline: rows.find((r) => r.headline)?.headline || '',
+      headlineAccent: rows.find((r) => r.headline_accent)?.headline_accent || '',
+      points,
+    };
+  },
+
+  framework(rows) {
+    const out = [];
+    rows.forEach((r, i) => {
+      if (!r.title) return fail('framework', i, 'missing "title"');
+      if (!r.body) return fail('framework', i, 'missing "body"');
+      if (!checkIcon('framework', i, r.icon)) return;
+      // Step numbers come from row order, so inserting a step renumbers the
+      // rest automatically instead of leaving a duplicate "03".
+      out.push({
+        n: String(out.length + 1).padStart(2, '0'),
+        title: r.title, body: r.body, icon: r.icon || 'strategy',
+      });
+    });
+    if (!out.length) fail('framework', null, 'no usable rows — the growth system would be empty');
+    return out;
+  },
+
+  case_studies(rows) {
+    const out = [];
+    const slugs = new Set();
+    rows.forEach((r, i) => {
+      if (!r.name) return fail('case_studies', i, 'missing "name"');
+      const slug = r.slug ? slugify(r.slug) : slugify(r.name);
+      if (!slug) return fail('case_studies', i, `cannot make a web address from "${r.name}"`);
+      if (slugs.has(slug)) return fail('case_studies', i, `duplicate web address "${slug}" — each story needs its own`);
+      slugs.add(slug);
+      if (r.spark && !SPARK_SET.has(r.spark)) {
+        return fail('case_studies', i, `spark "${r.spark}" must be one of: ${SPARKS.join(', ')}`);
+      }
+      // A value with no label (or the reverse) is dropped rather than
+      // rendering a tile with a dangling half.
+      const metrics = [1, 2, 3]
+        .map((n) => ({ value: r[`metric${n}_value`], label: r[`metric${n}_label`] }))
+        .filter((m) => m.value && m.label);
+
+      const sections = [
+        ['What we did', r.what_we_did],
+        ['The numbers', r.the_numbers],
+        ['The result', r.the_result],
+      ].filter(([, b]) => b).map(([heading, body]) => ({ heading, body }));
+
+      out.push({
+        slug, name: r.name,
+        industry: r.industry || '', location: r.location || '', year: r.year || '',
+        services: (r.services || '').split(',').map((s) => s.trim()).filter(Boolean),
+        excerpt: r.excerpt || '',
+        outcome: r.outcome || r.excerpt || '',
+        metric: metrics[0]?.value || '', metricLabel: metrics[0]?.label || '',
+        metrics, spark: r.spark || 'rise',
+        intro: r.intro || '', sections, image: '',
+        featured: r.featured ? truthy(r.featured) : true,
+      });
+    });
+    if (!out.length) fail('case_studies', null, 'no usable rows — the case studies page would be empty');
+    return out;
+  },
+
+  // Deliberately allowed to be empty: the section hides itself, which is the
+  // correct state until real, permitted quotes exist.
+  testimonials(rows) {
+    const out = [];
+    rows.forEach((r, i) => {
+      if (!r.quote) return fail('testimonials', i, 'missing "quote"');
+      if (!r.name) return fail('testimonials', i, 'missing "name" — an unattributed quote cannot be published');
+      out.push({ quote: r.quote, name: r.name, role: r.role || '', company: r.company || '' });
+    });
+    return out;
+  },
+
+  // Also allowed to be empty — the FAQ column collapses and the CTA goes full width.
+  faq(rows) {
+    const out = [];
+    rows.forEach((r, i) => {
+      if (!r.question) return fail('faq', i, 'missing "question"');
+      if (!r.answer) return fail('faq', i, `"${r.question}" has no answer`);
+      out.push({ q: r.question, a: r.answer });
+    });
+    return out;
+  },
+
+  cta(rows) {
+    const p = pairs(rows);
+    return {
+      title: p.title || 'Ready To Scale Your Business?',
+      body: p.body ?? '',
+      button: p.button || 'Book a Free Strategy Call',
+      note: p.note ?? '',
+    };
+  },
+
+  contact(rows) {
+    const p = pairs(rows);
+    if (!p.email) fail('contact', null, 'email is empty — the site would have no contact address');
+    return {
+      email: p.email ?? '',
+      phone: p.phone ?? '',
+      // Derived, not typed: a tel: link needs digits only, and asking an editor
+      // to keep two versions of one number in step invites drift.
+      phoneHref: (p.phone ?? '').replace(/[^\d+]/g, ''),
+      instagram: p.instagram ?? '',
+      instagramHandle: p.instagram_handle ?? '',
+      location: p.location ?? '',
+      tagline: p.tagline ?? '',
+      descriptor: p.descriptor ?? '',
+      scarcity: p.scarcity ?? '',
+    };
+  },
+};
 
 // -------------------------------------------------------------------- main
 
-const TABS = [
-  { tab: 'clients',      file: 'clients.json',       build: buildClients },
-  { tab: 'metrics',      file: 'metrics.json',       build: buildMetrics },
-  { tab: 'case_studies', file: 'case-studies.json',  build: buildCaseStudies },
-];
-
-let changed = 0;
 mkdirSync(OUT_DIR, { recursive: true });
-
-// Everything is fetched and validated BEFORE anything is written, so a failure
-// on the third tab cannot leave the first two half-updated.
 const staged = [];
-for (const { tab, file, build } of TABS) {
+
+for (const { tab, file } of TABS) {
   let rows;
   try {
     rows = await fetchTab(tab);
   } catch (err) {
-    // A raw stack trace here is useless to whoever gets the failure email.
+    // A raw stack trace is useless to whoever gets the failure email.
     console.error('\nCould not read the sheet, so nothing was written.');
     console.error('The site keeps serving the last good content.\n');
     console.error('  • ' + err.message);
     process.exit(1);
   }
-  const data = build(rows);
-  if (problems.length) continue; // collect every problem, report once below
-  staged.push({ file, json: JSON.stringify(data, null, 2) + '\n' });
+  const data = build[tab](rows);
+  if (!problems.length) staged.push({ file, json: JSON.stringify(data, null, 2) + '\n' });
 }
 
 if (problems.length) {
-  console.error('\nThe sheet has problems, so nothing was written.');
-  console.error('The site keeps serving the last good content until these are fixed:\n');
+  console.error('\nThe sheet has problems, so nothing was published.');
+  console.error('The site keeps showing what it showed before. Fix these and publish again:\n');
   problems.forEach((p) => console.error('  • ' + p));
   process.exit(1);
 }
 
-// Validation passed for every tab — now it is safe to write.
+let changed = 0;
 for (const { file, json } of staged) {
   const path = join(OUT_DIR, file);
   const prev = existsSync(path) ? readFileSync(path, 'utf8') : '';
-  if (json === prev) {
-    console.log(`  = ${file} unchanged`);
-    continue;
-  }
+  if (json === prev) { console.log(`  = ${file} unchanged`); continue; }
   changed++;
   if (CHECK_ONLY) console.log(`  ~ ${file} WOULD change`);
   else { writeFileSync(path, json); console.log(`  + ${file} updated`); }

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { faq } from '@/data/faq';
 import { clients } from '@/data/clients';
-import { contact } from '@/data/contact';
+import { cta } from '@/data/cta';
 import { Reveal } from '@/components/ui/Reveal';
 import { AvatarStack } from '@/components/ui/AvatarStack';
 import { FaqPanel } from './Faq';
@@ -27,19 +27,17 @@ export function FaqCta() {
         {hasFaq && <FaqPanel />}
 
         <Reveal className="card card--ink on-ink cta-card" delay={hasFaq ? 120 : 0}>
-          <h2 className="cta-card__title">Ready To Scale Your Business?</h2>
-          <p className="cta-card__body">{contact.scarcity}</p>
+          <h2 className="cta-card__title">{cta.title}</h2>
+          <p className="cta-card__body">{cta.body}</p>
           <Link to="/contact" className="btn cta-card__btn">
-            Let&rsquo;s Build Your Growth Engine{' '}
+            {cta.button}{' '}
             <span className="btn__arrow" aria-hidden="true">
               →
             </span>
           </Link>
           <div className="cta-card__foot">
             <AvatarStack names={clients} />
-            <span className="cta-card__foot-note">
-              Join the brands already growing with Scalesy
-            </span>
+            <span className="cta-card__foot-note">{cta.note}</span>
           </div>
         </Reveal>
       </div>
