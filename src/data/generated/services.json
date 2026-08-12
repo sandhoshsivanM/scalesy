@@ -1,32 +1,32 @@
 [
   {
     "title": "Performance Marketing",
-    "icon": "target",
-    "summary": "Paid campaigns built around the funnel stage they serve — not boosted posts. Launched, measured, and scaled against real revenue."
+    "summary": "Paid campaigns built around the funnel stage they serve — not boosted posts. Launched, measured, and scaled against real revenue.",
+    "icon": "target"
   },
   {
     "title": "SEO That Compounds",
-    "icon": "search",
-    "summary": "Rank higher and turn organic traffic into sustainable revenue. On-site and local optimisation, including Google My Business."
+    "summary": "Rank higher and turn organic traffic into sustainable revenue. On-site and local optimisation, including Google My Business.",
+    "icon": "search"
   },
   {
     "title": "AI Automation",
-    "icon": "automation",
-    "summary": "Automate follow-ups, lead nurturing and CRM workflows, so no enquiry goes cold and your team stops doing it by hand."
+    "summary": "Automate follow-ups, lead nurturing and CRM workflows, so no enquiry goes cold and your team stops doing it by hand.",
+    "icon": "automation"
   },
   {
     "title": "Content Systems",
-    "icon": "content",
-    "summary": "High-converting content mapped to the funnel: what to say at awareness, what to say at conversion, and why each piece exists."
+    "summary": "High-converting content mapped to the funnel: what to say at awareness, what to say at conversion, and why each piece exists.",
+    "icon": "content"
   },
   {
     "title": "Landing Pages",
-    "icon": "page",
-    "summary": "Conversion-focused landing pages that turn clicks into customers — built around the message and the audience they serve."
+    "summary": "Conversion-focused landing pages that turn clicks into customers — built around the message and the audience they serve.",
+    "icon": "page"
   },
   {
     "title": "Analytics & Reporting",
-    "icon": "analytics",
-    "summary": "Data-driven insights with regular reporting, so you always know what is working, what is not, and where the next rupee should go."
+    "summary": "Data-driven insights with regular reporting, so you always know what is working, what is not, and where the next rupee should go.",
+    "icon": "analytics"
   }
 ]

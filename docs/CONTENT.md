@@ -1,10 +1,11 @@
 # Editing the site content
 
-Clients, metrics and case studies live in **one Google Sheet**. Add a row, click
-**Publish**, and the site updates in about two minutes. No code, no GitHub.
+**One Google Sheet runs the website.** Twelve tabs — one per part of the page.
+Edit a value, click **Publish**, and the site updates in about two minutes.
+No code, no GitHub.
 
-Everything else on the site (headings, service descriptions, FAQ answers) is
-still in the codebase — see [What is *not* in the sheet](#what-is-not-in-the-sheet).
+Set-up is a single import: `docs/sheet-template/scalesy-content.xlsx` contains
+every tab, already named and filled with what is on the site today.
 
 ---
 
@@ -32,34 +33,28 @@ Two things worth knowing:
 
 ## One-time setup
 
-### 1. Create the sheet
+### 1. Create the sheet — one import
 
-**Don't type it out — import it.** `docs/sheet-template/` holds three CSV files
-already filled with everything currently on the live site, using the exact
-column names the sync expects.
+`docs/sheet-template/scalesy-content.xlsx` is the whole spreadsheet: **12 tabs,
+already named, already filled with everything currently on the live site.**
 
-1. Create a new Google Sheet
-2. **File → Import → Upload**, choose `clients.csv`,
-   Import location: **Insert new sheet**
-3. Repeat for `metrics.csv` and `case_studies.csv`
-4. Rename each new tab to exactly `clients`, `metrics`, `case_studies`
-   (Google names them after the file, so `case_studies.csv` → `case_studies`
-   is usually already right)
-5. Delete the empty `Sheet1` Google created
+1. Go to [sheets.new](https://sheets.new)
+2. **File → Import → Upload**, choose `scalesy-content.xlsx`
+3. Import location: **Replace spreadsheet**
+4. Rename the file to something like *Scalesy — Website Content*
 
-That gives you a sheet holding your real content, so the first publish changes
-nothing — a safe way to prove the pipeline works before editing anything.
+That's it. Every tab arrives named correctly, so nothing has to be typed or
+renamed. Because it holds the current content, your first publish changes
+nothing — a safe way to prove the pipeline before editing anything real.
 
-To regenerate the templates later (after content has drifted):
+> The individual `.csv` files in the same folder are the same data, one file per
+> tab, for anyone who would rather import them separately.
+
+To regenerate the workbook after the site's content has moved on:
 
 ```bash
 node scripts/export-sheet-template.mjs
 ```
-
-If you'd rather start from scratch: three tabs named exactly
-`clients` · `metrics` · `case_studies`, with the column headers in the tables
-below (lower case). Extra columns are ignored, so you can keep your own notes
-alongside.
 
 ### 2. Share it
 
@@ -98,79 +93,54 @@ Same result, two more clicks.
 
 ## The tabs
 
-### `clients`
+Twelve tabs, one per part of the site. Two shapes:
 
-The scrolling row of brand names under the hero.
+- **List tabs** — one row per item. Add a row to add a thing.
+- **Settings tabs** (`hero`, `cta`, `contact`) — a fixed list of `key` / `value`
+  rows. Edit the **value** column; leave `key` alone. The third column just
+  explains what each one is.
 
-| name | note |
+| Tab | What it controls |
 |---|---|
-| Young Men Tailors | Brands scaled across fashion, food & education |
-| The Dressing Trunk | |
-| Soil Sweets & Snacks | |
+| `hero` | The first screen: headline lines, sub-copy, both button labels, the trust line |
+| `sections` | The eyebrow, heading and lead sentence above each band of the homepage |
+| `clients` | The row of brand names under the hero |
+| `metrics` | The bar of figures, and the four tiles in the hero dashboard |
+| `services` | The six service cards |
+| `why_points` | "More Than An Agency" — the heading and its tick-list |
+| `framework` | The 5-step growth system |
+| `case_studies` | The client stories: homepage cards **and** each story's own page |
+| `testimonials` | Client quotes. Empty = the section hides itself |
+| `faq` | Questions and answers |
+| `cta` | The closing "Ready To Scale Your Business?" card |
+| `contact` | Phone, email, Instagram, location, and the standard brand lines |
 
-- **name** — required. The brand as it should appear.
-- **note** — the heading above the row. Only the first non-empty cell is used;
-  leave the rest blank.
+Column-by-column detail for each tab is in the visual guide — it shows a
+spreadsheet row beside the part of the page it becomes.
 
-To add a client: type the name in the next empty row. To remove one: delete the
-row. To reorder: drag the row.
+### Things worth knowing
 
-### `metrics`
+**`sections` — don't rename the `section` column.** Those values (`services`,
+`why`, `framework`, `case_studies`, `testimonials`, `faq`) are how each row
+finds its place on the page. Change the heading, not the key.
 
-The stat bar, and the four KPI tiles in the hero dashboard.
+**`framework` has no step-number column.** Steps are numbered by row order, so
+inserting a step renumbers the rest automatically.
 
-| value | label | sub | icon | hero |
-|---|---|---|---|---|
-| 40K+ | Personal audience built organically | Founder's own Instagram, from scratch | founder | yes |
-| 5+ | Brands scaled | Across fashion, food & education | team | yes |
-| 0→20K+ | Followers grown for a client | From a standing start | organic | |
+**`contact` has no separate "phone link" column.** The tappable link is built
+from `phone` by stripping everything that isn't a digit — one number to keep
+correct instead of two.
 
-- **value** — required. What the reader sees: `40K+`, `10X`, `0→20K+`, `2X`.
-  If it starts with digits it counts up on scroll automatically.
-- **label** — required. The line under the number.
-- **sub** — the small grey line under that. Optional.
-- **icon** — optional. One of:
-  `target` `search` `social` `content` `organic` `paid` `automation` `page`
-  `analytics` `audit` `strategy` `creative` `launch` `scale` `founder` `team`
-  `focus` `early`
-- **hero** — put `yes` on the four you want in the hero dashboard. The stat bar
-  shows all of them regardless.
+**`hero` — the last filled headline line is the gold one.** Clear `headline_3`
+and the accent moves up to line 2 rather than pointing at nothing.
 
-> **These are public claims about the business.** Only put a number here that
-> Scalesy can evidence if a prospect asks.
+**`metrics` — `value` decides whether it animates.** A plain number with a unit
+(`40K+`, `10X`, `3.4X`) counts up on scroll. Anything else (`0→20K+`, `Paused`)
+is shown as typed.
 
-### `case_studies`
-
-The "Real Results. Real Impact." cards, and each `/work/<slug>` page.
-
-Required: **name**. Everything else is optional but the cards look thin without
-`industry`, `excerpt` and at least one metric.
-
-| column | what it is |
-|---|---|
-| `name` | Client name — the card heading |
-| `slug` | URL, e.g. `young-men-tailors`. Leave blank and it's made from the name |
-| `industry` | The gold chip, e.g. `Fashion & Apparel` |
-| `location` | Shown top-right, e.g. `Chennai` |
-| `year` | Shown on the detail page |
-| `services` | Comma-separated, e.g. `SEO, Performance Marketing` |
-| `excerpt` | One or two sentences on the card |
-| `outcome` | One line for the `/work` index. Falls back to `excerpt` |
-| `metric1_value` / `metric1_label` | First tile, e.g. `10X` / `Walk-in customers` |
-| `metric2_value` / `metric2_label` | Second tile (optional) |
-| `metric3_value` / `metric3_label` | Third tile (optional) |
-| `spark` | Chart shape: `rise`, `step` or `plateau` |
-| `intro` | Opening paragraph on the detail page |
-| `what_we_did` | Detail page section |
-| `the_numbers` | Detail page section |
-| `the_result` | Detail page section |
-| `featured` | `yes` to show on the homepage. Blank counts as yes |
-
-The chart on each card is an **illustration of shape only** — `rise`, `step` or
-`plateau`. It is not plotted from your numbers, and it carries no axis figures,
-which is why it can't misrepresent anything. The real numbers are the tiles.
-
----
+**Empty tabs are allowed for `testimonials` and `faq` only.** Both sections
+handle it — testimonials hides entirely, FAQ collapses and the closing CTA goes
+full width. Every other tab needs at least one row.
 
 ## Publishing
 
@@ -186,29 +156,18 @@ number.
 
 ## What is *not* in the sheet
 
-These are still edited in code. Ask a developer, or edit on github.com:
+Almost everything is now editable. These few are still in code:
 
 | Content | File |
 |---|---|
-| Services (the six cards) | `src/data/services.ts` |
-| FAQ questions and answers | `src/data/faq.ts` |
-| Testimonials | `src/data/testimonials.ts` |
-| "Why Scalesy" checklist | `src/data/partner.ts` |
-| 5-step growth system | `src/data/framework.ts` |
-| Phone, email, Instagram, location | `src/data/contact.ts` |
-| Collaborative brands block | `src/data/work.ts` |
+| Navigation menu items | `src/data/nav.ts` |
+| Collaborative brands block (on `/work`) | `src/data/work.ts` |
+| The founder story and "Why work with us now" | `src/sections/Founder.tsx`, `WhyNow.tsx` — kept for reference, not on the homepage |
 
-They're left out on purpose: they change rarely, and several are longer prose
-that reads badly in a spreadsheet cell. Any of them can be moved to the sheet
-later using the same machinery — one more tab and one more transformer in
-`scripts/sync-content.mjs`.
-
-**Testimonials are empty on purpose.** The section hides itself until real
-quotes exist. Publishing invented endorsements attributed to named people is
-actionable under India's misleading-advertising rules and the ASCI code — get
-written permission before adding anyone.
-
----
+**Testimonials need permission before they go up.** The tab is empty and the
+section stays hidden. Publishing a quote someone did not give — or attaching a
+real name to words they did not say — is actionable under India's
+misleading-advertising rules and the ASCI code. Get it in writing first.
 
 ## Running it locally
 
