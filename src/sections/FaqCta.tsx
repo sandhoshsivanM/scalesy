@@ -5,6 +5,7 @@ import { cta } from '@/data/cta';
 import { Reveal } from '@/components/ui/Reveal';
 import { AvatarStack } from '@/components/ui/AvatarStack';
 import { FaqPanel } from './Faq';
+import { track } from '@/lib/analytics';
 
 /**
  * The reference's closing row: FAQ accordion on the left, dark CTA card on
@@ -29,7 +30,11 @@ export function FaqCta() {
         <Reveal className="card card--ink on-ink cta-card" delay={hasFaq ? 120 : 0}>
           <h2 className="cta-card__title">{cta.title}</h2>
           <p className="cta-card__body">{cta.body}</p>
-          <Link to="/contact" className="btn cta-card__btn">
+          <Link
+            to="/contact"
+            className="btn cta-card__btn"
+            onClick={() => track('cta_click', { location: 'faq_cta_card' })}
+          >
             {cta.button}{' '}
             <span className="btn__arrow" aria-hidden="true">
               →

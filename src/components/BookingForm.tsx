@@ -1,9 +1,15 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { bookingForm, isConfigured, formAction } from '@/data/bookingForm';
+import { useNavigate } from 'react-router-dom';
+import { bookingForm, isConfigured, formAction, hiddenFields } from '@/data/bookingForm';
+import { track } from '@/lib/analytics';
 
 type Field = 'name' | 'email' | 'phone' | 'message';
 const REQUIRED: Field[] = ['name', 'email', 'phone', 'message'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Honeypot: a real person never sees or fills this. Bots that parse the DOM and
+// complete every input do. Named plausibly so it reads as a genuine field.
+const TRAP = 'company-website';
 
 interface BookingFormProps {
   variant?: 'panel' | 'full';
@@ -17,9 +23,12 @@ export function BookingForm({ variant = 'full' }: BookingFormProps) {
   const action = formAction();
   const e = bookingForm.entries;
   const formRef = useRef<HTMLFormElement>(null);
+  const navigate = useNavigate();
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
+  // A second submit while the first is in flight would double-count the lead.
+  const submitted = useRef(false);
 
   const validate = (data: FormData): boolean => {
     const next: Partial<Record<Field, string>> = {};
@@ -34,23 +43,47 @@ export function BookingForm({ variant = 'full' }: BookingFormProps) {
 
   const onSubmit = async (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
+    if (submitted.current) return;
     const form = ev.currentTarget;
     const data = new FormData(form);
-    if (!validate(data)) return;
 
+    // Trap filled → a bot. Show the success state and send nothing, so the
+    // sender learns nothing from the difference.
+    if (String(data.get(TRAP) ?? '').trim()) {
+      setDone(true);
+      return;
+    }
+
+    if (!validate(data)) return;
+    data.delete(TRAP);
+
+    submitted.current = true;
     setSending(true);
     try {
       if (configured && action) {
         const params = new URLSearchParams(data as unknown as Record<string, string>);
+        for (const [key, value] of hiddenFields()) params.append(key, value);
         await fetch(action, { method: 'POST', mode: 'no-cors', body: params });
       } else {
         await new Promise((r) => setTimeout(r, 500));
+      }
+      // Fired here rather than in the catch-all finally: a demo-mode or failed
+      // submit must not be counted as a lead.
+      if (configured) {
+        track('generate_lead', {
+          service: String(data.get(nameFor('service')) ?? ''),
+          form_variant: variant,
+        });
       }
     } catch {
       /* no-cors responses are opaque; fail soft */
     } finally {
       setSending(false);
+      // Show the inline success state first — it is what the visitor sees if
+      // navigation is blocked or slow — then move to /thank-you, which is the
+      // URL Ads and Meta can actually count a conversion on.
       setDone(true);
+      navigate('/thank-you');
     }
   };
 
@@ -104,6 +137,21 @@ export function BookingForm({ variant = 'full' }: BookingFormProps) {
         {variant === 'panel' && (
           <input type="hidden" name={nameFor('message')} value="(from hero panel)" readOnly />
         )}
+
+        {/* Honeypot. Hidden from sight and from assistive tech, and skipped by
+            tabbing, so no real visitor can reach it. Not type="hidden" — bots
+            skip those. */}
+        <div className="lead__trap" aria-hidden="true">
+          <label htmlFor={TRAP}>Company website — leave this empty</label>
+          <input
+            id={TRAP}
+            name={TRAP}
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            defaultValue=""
+          />
+        </div>
       </div>
 
       <button type="submit" className="btn lead__submit" disabled={sending}>

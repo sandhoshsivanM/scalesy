@@ -11,6 +11,8 @@ interface MagneticProps {
   href?: string;
   strength?: number;
   ariaLabel?: string;
+  /** Fires before navigation — used for CTA analytics. */
+  onClick?: () => void;
 }
 
 /**
@@ -25,13 +27,14 @@ export function MagneticButton({
   href,
   strength = 0.35,
   ariaLabel,
+  onClick,
 }: MagneticProps) {
   const ref = useRef<HTMLAnchorElement>(null);
   useMagnetic(ref, { strength });
 
   if (to) {
     return (
-      <Link ref={ref} to={to} className={className} aria-label={ariaLabel}>
+      <Link ref={ref} to={to} className={className} aria-label={ariaLabel} onClick={onClick}>
         {children}
       </Link>
     );
@@ -42,6 +45,7 @@ export function MagneticButton({
       href={href}
       className={className}
       aria-label={ariaLabel}
+      onClick={onClick}
       {...(href?.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
     >
       {children}

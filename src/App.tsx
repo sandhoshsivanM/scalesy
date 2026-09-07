@@ -10,10 +10,19 @@ import { Footer } from './components/Footer';
 import { StickyCTA } from './components/StickyCTA';
 import { ChatWidget } from './components/ChatWidget';
 import { Preloader } from './sections/Preloader';
+import { trackPageView } from './lib/analytics';
 
 function RouteEffects() {
   const { pathname, hash } = useLocation();
   const { scrollTo } = useSmoothScroll();
+
+  // One GA4 page_view per route, including the landing page (index.html sets
+  // send_page_view: false). Deferred a tick so <Seo> has swapped document.title
+  // — otherwise every view is reported under the previous page's title.
+  useEffect(() => {
+    const id = window.setTimeout(() => trackPageView(pathname), 0);
+    return () => window.clearTimeout(id);
+  }, [pathname]);
 
   useEffect(() => {
     if (!hash) {

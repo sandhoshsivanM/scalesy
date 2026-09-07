@@ -6,6 +6,7 @@ import { MobileNav } from './MobileNav';
 import { useScrolled } from '@/hooks/useScrolled';
 import { useSectionSpy } from '@/hooks/useSectionSpy';
 import { primaryNav, spyIds } from '@/data/nav';
+import { track } from '@/lib/analytics';
 
 /**
  * Logo left, nav centred, actions right — the layout reference's arrangement.
@@ -62,7 +63,11 @@ export function Header() {
               width, so the toggle sitting here does not unbalance it. */}
           <div className="site-header__actions">
             <ThemeToggle />
-            <Link to="/contact" className="btn site-header__cta">
+            <Link
+              to="/contact"
+              className="btn site-header__cta"
+              onClick={() => track('cta_click', { location: 'header' })}
+            >
               Book a <span className="site-header__cta-long">Free Strategy </span>Call
               <span className="btn__arrow" aria-hidden="true">
                 →

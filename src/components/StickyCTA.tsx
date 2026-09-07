@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSmoothScroll } from '@/providers/SmoothScrollProvider';
+import { track } from '@/lib/analytics';
 
 // Dismissible book-a-call bar. Appears after the hero, hides near the footer,
 // stays dismissed for the session. Port of initStickyCta().
@@ -51,7 +52,11 @@ export function StickyCTA() {
       <div className="wrap sticky-cta__inner">
         <p className="sticky-cta__text">Ready to scale your brand?</p>
         <div className="sticky-cta__actions">
-          <Link to="/contact" className="btn sticky-cta__btn">
+          <Link
+            to="/contact"
+            className="btn sticky-cta__btn"
+            onClick={() => track('cta_click', { location: 'sticky_bar' })}
+          >
             Book a Free Strategy Call{' '}
             <span className="btn__arrow" aria-hidden="true">
               →

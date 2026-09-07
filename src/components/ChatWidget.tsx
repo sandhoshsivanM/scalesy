@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { asset } from '@/lib/paths';
 import { contact } from '@/data/contact';
+import { track } from '@/lib/analytics';
 
 // Floating concierge widget — routes to real channels (no fake bot).
 export function ChatWidget() {
@@ -56,13 +57,21 @@ export function ChatWidget() {
         </div>
 
         <div className="chat__actions">
-          <Link to="/contact" className="btn chat__cta">
+          <Link
+            to="/contact"
+            className="btn chat__cta"
+            onClick={() => track('cta_click', { location: 'chat_widget' })}
+          >
             Book a free strategy call{' '}
             <span className="btn__arrow" aria-hidden="true">
               →
             </span>
           </Link>
-          <a href={`mailto:${contact.email}`} className="chat__link">
+          <a
+            href={`mailto:${contact.email}`}
+            className="chat__link"
+            onClick={() => track('email_click', { location: 'chat_widget' })}
+          >
             Email {contact.email}
           </a>
           {/* wa.me wants the number without a leading "+". */}
@@ -71,6 +80,7 @@ export function ChatWidget() {
             className="chat__link"
             target="_blank"
             rel="noopener"
+            onClick={() => track('whatsapp_click', { location: 'chat_widget' })}
           >
             Message us on WhatsApp
           </a>

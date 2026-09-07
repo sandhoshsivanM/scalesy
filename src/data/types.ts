@@ -97,5 +97,11 @@ export interface ProofFigure {
 export interface BookingFormConfig {
   formId: string;
   entries: Record<'name' | 'email' | 'phone' | 'company' | 'service' | 'message', string>;
+  /**
+   * Optional hidden attribution fields. Without them every enquiry arrives with
+   * no idea which channel or page produced it. Each is sent only once the
+   * matching Google Form question exists and its id is pasted in.
+   */
+  hiddenEntries?: Partial<Record<'source' | 'page', string>>;
   serviceOptions: string[];
 }

@@ -32,6 +32,30 @@
         } catch (e) {}
       })();
     </script>
+    <script>
+      // GA4. Loads only when VITE_GA_ID is set to a real measurement id, so an
+      // unconfigured checkout, dev, and CI all stay analytics-free rather than
+      // requesting a broken tag. Vite substitutes the value at build time; an
+      // unset var leaves the %…% literal, which the guard below rejects.
+      (function () {
+        var id = '%VITE_GA_ID%';
+        if (!id || id.charAt(0) === '%' || id.indexOf('G-') !== 0) return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        // send_page_view is off because navigation is client-side: every view,
+        // including the first, is sent by trackPageView() in src/lib/analytics.ts.
+        // Leaving it on would double-count the landing page.
+        window.gtag('config', id, { send_page_view: false });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        document.head.appendChild(s);
+      })();
+    </script>
+
     <!-- Title and description are injected per route by the Seo component
          (react-helmet); no static ones here, to avoid duplicates. -->
     <meta name="theme-color" content="#0E0E0E" />

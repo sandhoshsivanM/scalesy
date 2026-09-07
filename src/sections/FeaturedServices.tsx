@@ -4,6 +4,7 @@ import { sections } from '@/data/sections';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
 import { Icon } from '@/components/ui/Icon';
+import { track } from '@/lib/analytics';
 
 /**
  * Six service cards in a 3x2 grid with a centred heading. Six-across in one
@@ -37,7 +38,13 @@ export function FeaturedServices() {
         <div className="card-grid card-grid--3">
           {services.map((s, i) => (
             <Reveal delay={160 + i * 60} key={s.title}>
-              <Link to="/contact" className="card card--pad-lg service-card">
+              {/* `service` tells you which card sells — the single most useful
+                  breakdown once these become their own pages (Phase 2a). */}
+              <Link
+                to="/contact"
+                className="card card--pad-lg service-card"
+                onClick={() => track('cta_click', { location: 'service_card', service: s.title })}
+              >
                 <span className="card__icon card__icon--tint">
                   <Icon name={s.icon} />
                 </span>

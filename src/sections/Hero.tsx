@@ -5,6 +5,7 @@ import { AvatarStack } from '@/components/ui/AvatarStack';
 import { HeroDashboard } from '@/components/graphics/HeroDashboard';
 import { clients } from '@/data/clients';
 import { hero } from '@/data/hero';
+import { track } from '@/lib/analytics';
 
 export function Hero() {
   return (
@@ -27,13 +28,21 @@ export function Hero() {
           </Reveal>
 
           <Reveal className="hero__actions" delay={280}>
-            <MagneticButton to="/contact" className="btn">
+            <MagneticButton
+              to="/contact"
+              className="btn"
+              onClick={() => track('cta_click', { location: 'hero_primary' })}
+            >
               {hero.ctaPrimary}{' '}
               <span className="btn__arrow" aria-hidden="true">
                 →
               </span>
             </MagneticButton>
-            <MagneticButton to="/work" className="btn btn--ghost">
+            <MagneticButton
+              to="/work"
+              className="btn btn--ghost"
+              onClick={() => track('cta_click', { location: 'hero_secondary' })}
+            >
               {hero.ctaSecondary}
             </MagneticButton>
           </Reveal>
