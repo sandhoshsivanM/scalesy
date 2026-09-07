@@ -6,6 +6,9 @@ import WorkDetail from './pages/WorkDetail';
 import Insights from './pages/Insights';
 import InsightDetail from './pages/InsightDetail';
 import ContactPage from './pages/ContactPage';
+import ThankYou from './pages/ThankYou';
+import Privacy from './pages/Privacy';
+import Terms from './pages/Terms';
 import NotFound from './pages/NotFound';
 
 // Direct component routes (no React Router `lazy`) — vite-react-ssg still
@@ -22,6 +25,9 @@ export const routes: RouteRecord[] = [
       { path: 'insights', Component: Insights },
       { path: 'insights/:slug', Component: InsightDetail },
       { path: 'contact', Component: ContactPage },
+      { path: 'thank-you', Component: ThankYou },
+      { path: 'privacy', Component: Privacy },
+      { path: 'terms', Component: Terms },
       { path: '*', Component: NotFound },
     ],
   },

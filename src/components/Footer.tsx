@@ -8,6 +8,7 @@ import { contact } from '@/data/contact';
 import { footerQuickLinks } from '@/data/nav';
 import { services } from '@/data/services';
 import { asset } from '@/lib/paths';
+import { track } from '@/lib/analytics';
 
 /**
  * Five-column mega footer, matching the layout reference — with three of its
@@ -24,10 +25,10 @@ import { asset } from '@/lib/paths';
  *    user and drops the address would be a dark pattern. Column five keeps
  *    its weight as a "Start here" CTA. When a list exists, a one-question
  *    Google Form plus formAction() from bookingForm.ts is ~15 lines away.
- *  - Privacy Policy / Terms: neither route exists, so both links would 404
- *    from every page. Omitted. NOTE: once the booking form starts collecting
- *    name/email/phone, a privacy notice becomes a real obligation and the ad
- *    platforms will ask for one — reserve /privacy and restore the link then.
+ *  - Privacy Policy / Terms: both routes now exist and are linked from the
+ *    base row. The note this replaces called it correctly — the booking form
+ *    collects name/email/phone, so a privacy notice is an obligation (DPDP Act
+ *    2023) and both ad platforms require one on the landing domain.
  *
  * The band is `.on-ink`, so it renders dark in both themes.
  */
@@ -98,11 +99,19 @@ export function Footer() {
 
           <div className="site-footer__col">
             <p className="site-footer__heading">Contact Us</p>
-            <a href={`tel:${contact.phoneHref}`} className="site-footer__contact-item link-underline">
+            <a
+              href={`tel:${contact.phoneHref}`}
+              className="site-footer__contact-item link-underline"
+              onClick={() => track('phone_click', { location: 'footer' })}
+            >
               <Icon name="phone" />
               {contact.phone}
             </a>
-            <a href={`mailto:${contact.email}`} className="site-footer__contact-item link-underline">
+            <a
+              href={`mailto:${contact.email}`}
+              className="site-footer__contact-item link-underline"
+              onClick={() => track('email_click', { location: 'footer' })}
+            >
               <Icon name="mail" />
               {contact.email}
             </a>
@@ -115,7 +124,11 @@ export function Footer() {
           <div className="site-footer__col site-footer__start">
             <p className="site-footer__heading">Start Here</p>
             <p className="site-footer__start-copy">{contact.scarcity}</p>
-            <Link to="/contact" className="btn">
+            <Link
+              to="/contact"
+              className="btn"
+              onClick={() => track('cta_click', { location: 'footer' })}
+            >
               Book a Free Strategy Call
               <span className="btn__arrow" aria-hidden="true">
                 →
@@ -129,6 +142,7 @@ export function Footer() {
               className="link-underline site-footer__plain"
               target="_blank"
               rel="noopener"
+              onClick={() => track('portfolio_download', { location: 'footer' })}
             >
               Download the portfolio (PDF)
             </a>
@@ -137,6 +151,14 @@ export function Footer() {
 
         <div className="site-footer__base">
           <p className="site-footer__copy">© {year} Scalesy. All rights reserved.</p>
+          <nav className="site-footer__legal" aria-label="Legal">
+            <Link to="/privacy" className="link-underline">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="link-underline">
+              Terms
+            </Link>
+          </nav>
           <button className="site-footer__top-link link-underline" onClick={() => scrollTo(0, 0)}>
             Back to top ↑
           </button>
