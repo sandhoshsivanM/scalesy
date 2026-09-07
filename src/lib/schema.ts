@@ -109,6 +109,23 @@ export function breadcrumbSchema(trail: Array<{ name: string; path: string }>) {
   };
 }
 
+/** One service, provided by the organisation and offered in its area. */
+export function serviceSchema(service: { title: string; slug: string; summary: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    url: url(`/services/${service.slug}`),
+    description: service.summary,
+    serviceType: service.title,
+    provider: { '@id': ORG_ID },
+    areaServed: [
+      { '@type': 'City', name: 'Chennai' },
+      { '@type': 'Country', name: 'India' },
+    ],
+  };
+}
+
 /** A case study, credited to the organisation that produced it. */
 export function caseStudySchema(project: {
   name: string;

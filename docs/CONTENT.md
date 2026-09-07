@@ -106,7 +106,7 @@ Twelve tabs, one per part of the site. Two shapes:
 | `sections` | The eyebrow, heading and lead sentence above each band of the homepage |
 | `clients` | The row of brand names under the hero |
 | `metrics` | The bar of figures, and the four tiles in the hero dashboard |
-| `services` | The six service cards |
+| `services` | The service cards **and** each service's own page |
 | `why_points` | "More Than An Agency" — the heading and its tick-list |
 | `framework` | The 5-step growth system |
 | `case_studies` | The client stories: homepage cards **and** each story's own page |
@@ -126,6 +126,17 @@ finds its place on the page. Change the heading, not the key.
 
 **`framework` has no step-number column.** Steps are numbered by row order, so
 inserting a step renumbers the rest automatically.
+
+**`services` and `case_studies` build web addresses.** Both have a `slug`
+column; leave it blank and the address is made from the title or name. Once a
+page is live and being linked to, **do not change its slug** — the old address
+stops working. Adding a row to `services` creates a new page at
+`/services/<slug>` automatically, and it appears in the footer, the homepage
+grid and the sitemap without any other change.
+
+**A service page works with the page columns blank.** It falls back to the card
+description, so a new service can ship as a card first and gain its page copy
+later.
 
 **`contact` has no separate "phone link" column.** The tappable link is built
 from `phone` by stripping everything that isn't a digit — one number to keep

@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 import { work } from './src/data/work';
 import { insights } from './src/data/insights';
+import { services } from './src/data/services';
 
 // SCALESY — Vite + React, prerendered per-route via vite-react-ssg.
 // `base` is injected at build time (PUBLIC_BASE) so the same source serves from
@@ -37,7 +38,8 @@ export default defineConfig({
       const staticPaths = paths.filter((p) => !p.includes(':') && !p.includes('*'));
       const workPaths = work.map((p) => `/work/${p.slug}`);
       const insightPaths = insights.map((p) => `/insights/${p.slug}`);
-      return [...new Set([...staticPaths, ...workPaths, ...insightPaths])];
+      const servicePaths = services.map((s) => `/services/${s.slug}`);
+      return [...new Set([...staticPaths, ...workPaths, ...insightPaths, ...servicePaths])];
     },
   },
 });

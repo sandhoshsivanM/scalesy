@@ -65,9 +65,17 @@ const tables = {
   },
 
   services() {
+    const section = (s, h) => s.sections?.find((x) => x.heading === h)?.body ?? '';
     return {
-      headers: ['title', 'summary', 'icon'],
-      rows: read('services.json').map((s) => [s.title, s.summary, s.icon ?? '']),
+      headers: [
+        'title', 'summary', 'icon', 'slug', 'seo_title', 'seo_description', 'intro',
+        'what_it_is', 'how_it_works', 'what_you_get',
+      ],
+      rows: read('services.json').map((s) => [
+        s.title, s.summary, s.icon ?? '', s.slug ?? '',
+        s.seoTitle ?? '', s.seoDescription ?? '', s.intro ?? '',
+        section(s, 'What it is'), section(s, 'How it works'), section(s, 'What you get'),
+      ]),
     };
   },
 

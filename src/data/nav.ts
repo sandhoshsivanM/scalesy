@@ -28,7 +28,10 @@ export interface NavItem {
 export const primaryNav: NavItem[] = [
   { label: 'Home', href: '/', spy: 'top' },
   { label: 'About', href: '/#why', spy: 'why' },
-  { label: 'Services', href: '/#services', spy: 'services' },
+  // Points at the /services route now that each service has a page of its own.
+  // It keeps spying on the homepage's #services band so scrolling into that
+  // band still highlights this item.
+  { label: 'Services', href: '/services', spy: 'services' },
   { label: 'Case Studies', href: '/work', spy: 'work' },
   { label: 'Contact', href: '/contact' },
 ];

@@ -1,32 +1,140 @@
 [
   {
+    "slug": "performance-marketing",
     "title": "Performance Marketing",
     "summary": "Paid campaigns built around the funnel stage they serve — not boosted posts. Launched, measured, and scaled against real revenue.",
-    "icon": "target"
+    "icon": "target",
+    "seoTitle": "Performance Marketing Agency in Chennai — Scalesy",
+    "seoDescription": "Meta and Google ad campaigns built around the funnel stage they serve, launched and scaled against real revenue. A performance marketing agency in Chennai.",
+    "intro": "Most ad spend fails quietly. Money goes into boosting whatever posted well organically, results are reported as reach, and nobody can say which rupee produced a sale. We run paid differently: every campaign is built for one stage of the funnel, and judged on what that stage is supposed to produce.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "body": "Paid campaign management across Meta and Google — strategy, creative direction, targeting, budget allocation and ongoing optimisation. Campaigns are built for the specific stage of the funnel they serve: awareness campaigns are measured on qualified reach, conversion campaigns on cost per acquisition. Mixing the two is how ad budgets get wasted."
+      },
+      {
+        "heading": "How it works",
+        "body": "We start with the audit and the funnel map, not the ad account — there is no point optimising campaigns toward the wrong outcome. From there we build creative for each stage, launch across the channels that fit the audience, and adjust against real numbers from the first week. Paid runs alongside organic rather than instead of it, because the two compound."
+      },
+      {
+        "heading": "What you get",
+        "body": "Campaigns live and measured, with reporting that shows cost per result rather than impressions. You see what each campaign costs, what it returns, and where the next increment of budget should go — including when the honest answer is that spend should come down."
+      }
+    ]
   },
   {
+    "slug": "seo",
     "title": "SEO That Compounds",
     "summary": "Rank higher and turn organic traffic into sustainable revenue. On-site and local optimisation, including Google My Business.",
-    "icon": "search"
+    "icon": "search",
+    "seoTitle": "SEO Services in Chennai — Scalesy",
+    "seoDescription": "On-site and local SEO for Chennai businesses, including Google My Business. Organic search that compounds into sustainable revenue rather than one-off traffic.",
+    "intro": "Paid traffic stops the day you stop paying. Search does the opposite: the work you do this quarter keeps returning next year. It is slower, and it is the only channel on this list that gets cheaper over time.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "body": "On-site optimisation — structure, page content, technical health — plus local SEO for businesses that serve a city rather than the internet. That includes Google My Business, which is what decides whether you appear when someone nearby searches for what you sell and is ready to buy."
+      },
+      {
+        "heading": "How it works",
+        "body": "We start with what people actually search for in your market, then fix the pages that should be answering those searches and build the ones that are missing. Local intent gets its own treatment: appearing in the map results near you is usually worth more than ranking nationally for a broader term."
+      },
+      {
+        "heading": "What you get",
+        "body": "Search visibility that builds rather than resets, and reporting that separates it from your paid results so you can see each channel honestly. Expect direction within the first months and compounding after that — this is the slowest thing we do and the one with the longest tail."
+      }
+    ]
   },
   {
+    "slug": "ai-automation",
     "title": "AI Automation",
     "summary": "Automate follow-ups, lead nurturing and CRM workflows, so no enquiry goes cold and your team stops doing it by hand.",
-    "icon": "automation"
+    "icon": "automation",
+    "seoTitle": "Marketing Automation & AI Workflows — Scalesy",
+    "seoDescription": "Automated follow-up, lead nurturing and CRM workflows so no enquiry goes cold. Marketing automation built for small teams in Chennai.",
+    "intro": "Most leads are not lost to competitors. They are lost to silence — an enquiry that arrived on a busy day and never got a reply. Automation fixes the cheapest problem in marketing: the follow-up that nobody had time to send.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "body": "Automated follow-up and nurturing around your existing enquiry channels. New leads are acknowledged immediately, sequenced properly, and tracked in one place, so the work of remembering who to chase stops living in somebody's head."
+      },
+      {
+        "heading": "How it works",
+        "body": "We map what happens to an enquiry today, find where they go cold, and automate that specific gap — not the whole business. The automation is built around the channels you already use rather than requiring you to move to new software."
+      },
+      {
+        "heading": "What you get",
+        "body": "Every enquiry answered, a record of where each one stands, and hours back for a team that was doing this manually. This is the least visible service on the list and often the one that changes the numbers fastest, because the leads were already there."
+      }
+    ]
   },
   {
+    "slug": "content-systems",
     "title": "Content Systems",
     "summary": "High-converting content mapped to the funnel: what to say at awareness, what to say at conversion, and why each piece exists.",
-    "icon": "content"
+    "icon": "content",
+    "seoTitle": "Content Strategy & Social Media Marketing — Scalesy",
+    "seoDescription": "Content mapped to the funnel — what to say at awareness, what to say at conversion, and why each piece exists. Content strategy for brands in Chennai.",
+    "intro": "Posting consistently is not a strategy. A content system answers a harder question: what does a stranger need to see, what does someone considering you need to see, and what does someone almost ready to buy need to see — and which piece does which job.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "body": "Content strategy and production mapped to the funnel rather than to a posting calendar. Every piece has a stage it serves and a reason it exists. That covers organic social content, brand storytelling, and creative that can be repurposed into paid without looking like an advertisement."
+      },
+      {
+        "heading": "How it works",
+        "body": "We build the map first — awareness, engagement, conversion, retention — then produce against it. Content that performs organically becomes ad creative, which is usually cheaper and converts better than anything made for the ad account directly."
+      },
+      {
+        "heading": "What you get",
+        "body": "A content operation with a rationale you can inspect, rather than a feed that has to be fed. Sustained content is what built the organic growth in our case studies; it is also the slowest to start and the hardest to fake."
+      }
+    ]
   },
   {
+    "slug": "landing-pages",
     "title": "Landing Pages",
     "summary": "Conversion-focused landing pages that turn clicks into customers — built around the message and the audience they serve.",
-    "icon": "page"
+    "icon": "page",
+    "seoTitle": "Landing Page Design & Conversion Optimisation — Scalesy",
+    "seoDescription": "Conversion-focused landing pages built around the message and audience they serve, so paid traffic has somewhere worth arriving.",
+    "intro": "A campaign can be perfect and still fail at the last step. If the page someone lands on asks a different question than the ad that sent them, the click is already paid for and already wasted.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "body": "Pages built for one campaign, one audience and one action — not general-purpose website pages pressed into service. The message on the page matches the message that earned the click, which is the single most common thing missing when paid traffic does not convert."
+      },
+      {
+        "heading": "How it works",
+        "body": "The page is written after the campaign strategy, so it answers the objection the audience actually has at that stage. Structure, copy and the single call to action are built together, then measured against the campaign feeding it."
+      },
+      {
+        "heading": "What you get",
+        "body": "Somewhere worth sending paid traffic, and a conversion rate you can see and improve. Usually the fastest way to make an existing campaign work harder without increasing spend."
+      }
+    ]
   },
   {
+    "slug": "analytics-reporting",
     "title": "Analytics & Reporting",
     "summary": "Data-driven insights with regular reporting, so you always know what is working, what is not, and where the next rupee should go.",
-    "icon": "analytics"
+    "icon": "analytics",
+    "seoTitle": "Marketing Analytics & Reporting — Scalesy",
+    "seoDescription": "Transparent marketing reporting with real numbers — what is working, what is not, and where the next rupee should go.",
+    "intro": "Opaque reporting is the thing most people have been burned by before they reach us. Screenshots of reach, a deck of impressions, and no answer to the only question that matters: did this make money.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "body": "Measurement set up properly at the start, and regular reporting against it throughout. Not a monthly deck of vanity metrics — the numbers that tell you whether to spend more, spend differently, or stop."
+      },
+      {
+        "heading": "How it works",
+        "body": "Tracking is built in when campaigns launch rather than retrofitted when someone asks for a report. Each channel is reported separately, so paid and organic are never blended into a single flattering number."
+      },
+      {
+        "heading": "What you get",
+        "body": "Reporting you can act on, in plain language, throughout the engagement rather than at the end of it. Transparent reporting with real numbers is one of the things Scalesy was built to fix, and it is part of every engagement rather than an add-on."
+      }
+    ]
   }
 ]

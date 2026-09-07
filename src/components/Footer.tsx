@@ -87,15 +87,16 @@ export function Footer() {
             ))}
           </nav>
 
-          {/* Plain text, not links: no per-service route exists. */}
-          <div className="site-footer__col">
+          {/* Each service now has a page, so these are real links — which also
+              gives every service page a site-wide inbound link. */}
+          <nav className="site-footer__col" aria-label="Services">
             <p className="site-footer__heading">Services</p>
             {services.map((s) => (
-              <span className="site-footer__plain" key={s.title}>
+              <Link key={s.slug} to={`/services/${s.slug}`} className="link-underline">
                 {s.title}
-              </span>
+              </Link>
             ))}
-          </div>
+          </nav>
 
           <div className="site-footer__col">
             <p className="site-footer__heading">Contact Us</p>

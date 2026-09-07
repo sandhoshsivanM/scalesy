@@ -215,11 +215,35 @@ const build = {
 
   services(rows) {
     const out = [];
+    const slugs = new Set();
     rows.forEach((r, i) => {
       if (!r.title) return fail('services', i, 'missing "title"');
       if (!r.summary) return fail('services', i, 'missing "summary"');
       if (!checkIcon('services', i, r.icon)) return;
-      out.push({ title: r.title, summary: r.summary, icon: r.icon || 'target' });
+      // Same slug contract as case_studies: derived from the title unless the
+      // sheet overrides it, and unique — a collision would silently make one
+      // service page unreachable.
+      const slug = r.slug ? slugify(r.slug) : slugify(r.title);
+      if (!slug) return fail('services', i, `cannot make a web address from "${r.title}"`);
+      if (slugs.has(slug)) return fail('services', i, `duplicate web address "${slug}" — each service needs its own`);
+      slugs.add(slug);
+
+      const sections = [
+        ['What it is', r.what_it_is],
+        ['How it works', r.how_it_works],
+        ['What you get', r.what_you_get],
+      ].filter(([, b]) => b).map(([heading, body]) => ({ heading, body }));
+
+      out.push({
+        slug,
+        title: r.title,
+        summary: r.summary,
+        icon: r.icon || 'target',
+        seoTitle: r.seo_title || '',
+        seoDescription: r.seo_description || '',
+        intro: r.intro || '',
+        sections,
+      });
     });
     if (!out.length) fail('services', null, 'no usable rows — the services grid would be empty');
     return out;

@@ -38,10 +38,11 @@ export function FeaturedServices() {
         <div className="card-grid card-grid--3">
           {services.map((s, i) => (
             <Reveal delay={160 + i * 60} key={s.title}>
-              {/* `service` tells you which card sells — the single most useful
-                  breakdown once these become their own pages (Phase 2a). */}
+              {/* Each card now goes to its own page rather than dumping every
+                  click on /contact. `service` in the event tells you which
+                  discipline people are actually shopping for. */}
               <Link
-                to="/contact"
+                to={`/services/${s.slug}`}
                 className="card card--pad-lg service-card"
                 onClick={() => track('cta_click', { location: 'service_card', service: s.title })}
               >

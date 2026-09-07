@@ -57,6 +57,16 @@ export interface Service {
   title: string;
   summary: string;
   icon: IconName;
+  /** Web address segment: /services/<slug>. Derived from the title by the sync. */
+  slug: string;
+  /** Google result title. Empty falls back to "<title> — Scalesy". */
+  seoTitle: string;
+  /** Meta description. Empty falls back to `summary`. */
+  seoDescription: string;
+  /** Opening paragraph on the service page. May be empty. */
+  intro: string;
+  /** Body sections. May be empty — the page renders without them. */
+  sections: Array<{ heading: string; body: string }>;
 }
 
 export interface Testimonial {

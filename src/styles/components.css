@@ -1863,3 +1863,33 @@ a.card:hover, .card--hover:hover { box-shadow: var(--shadow-lift); }
   margin-bottom: 1.2rem;
 }
 .thanks__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+
+/* ============================================================
+   Service detail — /services/<slug>
+   ============================================================
+   Reuses the .project-* masthead and body rhythm from WorkDetail so the two
+   interior page types read as one family; only the pieces unique to a service
+   page are defined here. */
+.service-detail__mark {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 1.8rem);
+  margin-block: clamp(2rem, 5vw, 3rem);
+}
+.service-detail__mark .card__icon { flex: none; }
+.service-detail__mark .card__body { font-size: var(--step-1); line-height: 1.45; max-width: 48ch; }
+
+.service-related__grid { margin-top: clamp(2rem, 5vw, 3rem); }
+.service-related__card { display: flex; flex-direction: column; gap: 0.4rem; height: 100%; }
+.service-related__name { margin-top: 1.1rem; }
+
+.service-cta { display: flex; flex-direction: column; }
+.service-cta__title {
+  font-size: var(--step-3);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 450;
+  margin-bottom: 1rem;
+}
+.service-cta__body { margin-bottom: clamp(1.6rem, 4vw, 2.2rem); }
+.service-cta .btn { align-self: flex-start; }
