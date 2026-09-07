@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Seo } from '@/components/Seo';
+import { breadcrumbSchema } from '@/lib/schema';
 import { work, collaborative, collaborativeNote } from '@/data/work';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
@@ -14,6 +15,10 @@ export default function Work() {
         title="Case Studies — Scalesy"
         description="Real brands, real growth — growth marketing engagements across fashion, food, and education."
         path="/work"
+        jsonLd={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Case Studies', path: '/work' },
+        ])}
       />
       <header className="page-head wrap">
         <Reveal>

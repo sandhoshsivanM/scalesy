@@ -1,7 +1,6 @@
 import { Seo } from '@/components/Seo';
-import { SITE_ORIGIN, asset } from '@/lib/paths';
-import { contact } from '@/data/contact';
-import { founder } from '@/data/founder';
+import { organizationSchema, faqSchema } from '@/lib/schema';
+import { faq } from '@/data/faq';
 import { Hero } from '@/sections/Hero';
 import { ClientLogos } from '@/sections/ClientLogos';
 import { Proof } from '@/sections/Proof';
@@ -29,30 +28,10 @@ import { FaqCta } from '@/sections/FaqCta';
 // The section components themselves are kept in src/sections/ so nothing has
 // to be rewritten if any of them is wanted back.
 
-const orgJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Scalesy',
-  url: `${SITE_ORIGIN}${asset('/')}`,
-  logo: `${SITE_ORIGIN}${asset('/brand/scalesy-mark.png')}`,
-  slogan: contact.tagline,
-  description:
-    'An AI-powered growth marketing firm building strategy-first, full-funnel campaigns — awareness through to sales.',
-  founder: {
-    '@type': 'Person',
-    name: founder.name,
-    jobTitle: founder.role,
-  },
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Chennai',
-    addressRegion: 'Tamil Nadu',
-    addressCountry: 'IN',
-  },
-  email: contact.email,
-  telephone: contact.phoneHref,
-  sameAs: [contact.instagram],
-};
+// The organisation entity, plus the FAQ the page actually renders. faqSchema is
+// only emitted when the sheet has rows — an FAQPage with no questions is an
+// invalid rich-result candidate, and the <Faq> panel renders nothing either.
+const jsonLd = [organizationSchema(), ...(faq.length ? [faqSchema(faq)] : [])];
 
 export default function Home() {
   return (
@@ -61,7 +40,7 @@ export default function Home() {
         title="SCALESY — Growth Marketing, Built to Scale."
         description="An AI-powered growth marketing firm in Chennai. Strategy-first, full-funnel campaigns across paid ads, SEO, content and organic growth."
         path="/"
-        jsonLd={orgJsonLd}
+        jsonLd={jsonLd}
       />
       <Hero />
       <ClientLogos />

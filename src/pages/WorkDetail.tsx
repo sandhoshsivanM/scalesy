@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { Seo } from '@/components/Seo';
+import { caseStudySchema, breadcrumbSchema } from '@/lib/schema';
 import { work } from '@/data/work';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
@@ -21,14 +22,14 @@ export default function WorkDetail() {
         title={`${project.name} — Scalesy`}
         description={project.excerpt}
         path={`/work/${project.slug}`}
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'CreativeWork',
-          name: project.name,
-          about: project.industry,
-          dateCreated: project.year,
-          description: project.excerpt,
-        }}
+        jsonLd={[
+          caseStudySchema(project),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Case Studies', path: '/work' },
+            { name: project.name, path: `/work/${project.slug}` },
+          ]),
+        ]}
       />
       <article className="project">
         <header className="project-head wrap">
