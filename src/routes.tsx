@@ -3,6 +3,7 @@ import App from './App';
 import Home from './pages/Home';
 import Work from './pages/Work';
 import WorkDetail from './pages/WorkDetail';
+import About from './pages/About';
 import Services from './pages/Services';
 import ServiceDetail from './pages/ServiceDetail';
 import Insights from './pages/Insights';
@@ -22,6 +23,7 @@ export const routes: RouteRecord[] = [
     element: <App />,
     children: [
       { index: true, Component: Home },
+      { path: 'about', Component: About },
       { path: 'services', Component: Services },
       { path: 'services/:slug', Component: ServiceDetail },
       { path: 'work', Component: Work },

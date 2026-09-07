@@ -638,6 +638,9 @@
 
 /* ---- Studio ------------------------------------------------ */
 .studio__inner { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+/* No portrait yet: the text column would otherwise sit in its grid slot with a
+   dead half beside it. */
+.studio__inner--text-only { display: block; }
 .studio__media { grid-column: 1 / 6; aspect-ratio: 4 / 5; }
 .studio__media img { width: 100%; height: 100%; object-fit: cover; }
 .studio__text { grid-column: 7 / -1; display: flex; flex-direction: column; gap: 1.2rem; align-items: flex-start; }

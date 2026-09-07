@@ -22,12 +22,14 @@ export interface NavItem {
   spy?: string;
 }
 
-// "About" targets #why — the "More Than An Agency / We're Your Growth Partner"
-// panel. It used to point at #founder, but the Founder band is no longer on the
-// homepage (the reference has no slot for it), so that anchor resolved nowhere.
+// "About" is a real page now. It previously pointed at the homepage's #why
+// panel, which was itself a fallback after the Founder band left the homepage —
+// /about is where the founder, the studio statement and the "why now" reasons
+// actually live. It keeps spying on #why so scrolling that band still
+// highlights the item.
 export const primaryNav: NavItem[] = [
   { label: 'Home', href: '/', spy: 'top' },
-  { label: 'About', href: '/#why', spy: 'why' },
+  { label: 'About', href: '/about', spy: 'why' },
   // Points at the /services route now that each service has a page of its own.
   // It keeps spying on the homepage's #services band so scrolling into that
   // band still highlights this item.
