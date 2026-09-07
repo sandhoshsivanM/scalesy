@@ -9,5 +9,11 @@ export function asset(path = '/'): string {
   return root + (path.startsWith('/') ? path : '/' + path);
 }
 
-// Absolute origin for canonical / OG tags at build time.
-export const SITE_ORIGIN = 'https://sandhoshsivanm.github.io';
+// Absolute origin for canonical / OG tags at build time. Defined once in
+// site.config.json so this and scripts/postbuild.mjs (sitemap + robots) can
+// never disagree — they did before, which is how the checked-out dist/ ended
+// up with canonicals missing the deploy sub-path.
+import siteConfig from '../../site.config.json';
+
+export const SITE_ORIGIN = siteConfig.origin;
+export const SITE_NAME = siteConfig.name;

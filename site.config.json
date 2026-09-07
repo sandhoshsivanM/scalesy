@@ -1,0 +1,5 @@
+{
+  "$comment": "Single source of truth for the deployed origin. Read by src/lib/paths.ts (canonical + OG tags) and scripts/postbuild.mjs (sitemap.xml + robots.txt). Moving to a custom domain is a one-line change here plus public/CNAME and PUBLIC_BASE in .github/workflows/deploy.yml. The deploy sub-path is NOT stored here — it stays driven by the PUBLIC_BASE env var, which Vite needs before this file is read.",
+  "origin": "https://sandhoshsivanm.github.io",
+  "name": "Scalesy"
+}
