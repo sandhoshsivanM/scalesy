@@ -74,38 +74,6 @@
    landscape CaseSpark carries the chart motif there now, and HeroDashboard
    carries it in the hero. */
 
-/* ---- MeasureScale graphic ---------------------------------- */
-.scale {
-  height: 100%;
-  display: flex;
-  align-items: stretch;
-}
-.scale__svg {
-  height: 100%;
-  width: auto;
-  max-height: 560px;
-  display: block;
-}
-.scale__spine {
-  stroke: var(--line);
-  stroke-width: 1;
-}
-.scale__minor {
-  stroke: var(--accent);
-  stroke-width: 1;
-  opacity: 0.35;
-}
-.scale__major {
-  stroke: var(--accent);
-  stroke-width: 1.4;
-}
-.scale__num {
-  fill: var(--text-secondary);
-  font-family: var(--font-body);
-  font-size: 15px;
-  letter-spacing: 0.06em;
-}
-
 /* ---- Hero dashboard ----------------------------------------
    The hero's focal object: a panel of Scalesy's real track-record
    figures over an illustrative growth chart. Every value comes from
@@ -622,20 +590,6 @@
   .proof__figure { grid-column: 1 / -1; margin-top: clamp(2.5rem, 6vw, 3.5rem); max-width: 26rem; }
 }
 
-/* ---- Manifesto --------------------------------------------- */
-.manifesto__inner { display: grid; grid-template-columns: repeat(12, 1fr); row-gap: clamp(1.8rem, 3vw, 2.8rem); }
-.manifesto__label { grid-column: 1 / -1; }
-.manifesto__body { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
-.manifesto__lead { grid-column: 1 / 8; font-family: var(--font-display); font-size: var(--step-3); line-height: 1.02; letter-spacing: -0.03em; font-weight: 450; color: var(--text); }
-.manifesto__side { grid-column: 8 / -1; display: flex; flex-direction: column; gap: clamp(2rem, 4vw, 3rem); }
-.manifesto__coda { color: var(--text-secondary); font-size: var(--step-0); line-height: 1.65; }
-.manifesto__principles-label { font-size: var(--step--1); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-secondary); padding-bottom: 1rem; border-bottom: 1px solid var(--line); margin-bottom: 0.4rem; }
-.manifesto__principles ul { list-style: none; margin: 0; padding: 0; }
-.principle { display: flex; align-items: baseline; gap: 1rem; padding-block: 0.9rem; border-bottom: 1px solid var(--line-faint); }
-.principle__k { font-size: var(--step--1); color: var(--accent); letter-spacing: 0.1em; width: 1.2rem; }
-.principle__t { font-family: var(--font-display); font-size: var(--step-1); letter-spacing: -0.01em; color: var(--text); }
-@media (max-width: 900px) { .manifesto__lead, .manifesto__side { grid-column: 1 / -1; } }
-
 /* ---- Studio ------------------------------------------------ */
 .studio__inner { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
 /* No portrait yet: the text column would otherwise sit in its grid slot with a
@@ -764,13 +718,6 @@
   .work-panel, .work-panel--all { flex: 1 1 auto; }
   .work-panel--all { place-items: start; }
 }
-
-/* ---- Brand moment ------------------------------------------ */
-.brand-moment { padding-block: clamp(3rem, 6vw, 5rem); margin-block: clamp(2rem, 5vw, 4rem); }
-.brand-moment__inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(1.6rem, 3.5vw, 2.6rem); padding-block: clamp(3rem, 5vw, 5rem); }
-.brand-moment__mark { height: clamp(9rem, 18vw, 15rem); width: auto; }
-.brand-moment__statement { font-family: var(--font-display); font-size: var(--step-3); letter-spacing: -0.03em; line-height: 1; color: var(--text-on-ink); font-weight: 450; }
-.brand-moment__tagline { width: min(30rem, 90%); }
 
 /* ---- Growth Framework --------------------------------------
    Went from a GSAP-scrubbed vertical spine, to a 5-across card row, to the

@@ -69,10 +69,10 @@ inbox, create/own the form with that account, or set up a Sheet + notification r
 
 ## 4. Paste them into the site
 
-Open [`src/data/bookingForm.js`](src/data/bookingForm.js) and fill in:
+Open [`src/data/bookingForm.ts`](src/data/bookingForm.ts) and fill in:
 
-```js
-export const bookingForm = {
+```ts
+export const bookingForm: BookingFormConfig = {
   formId: '1FAIpQLSxxxxxxxxxxxxxxxxxxxx',   // from step 3.1
   entries: {
     name:    'entry.1234567890',
@@ -82,13 +82,31 @@ export const bookingForm = {
     service: 'entry.7778889990',
     message: 'entry.0001112223',
   },
-  // serviceOptions must stay identical to the Google Form's option text
-  serviceOptions: [ /* leave as-is unless you change the form */ ],
+  hiddenEntries: {
+    source: 'entry.1231231231',
+    page:   'entry.4564564564',
+  },
+  // serviceOptions is derived from the services in the content sheet — do not
+  // hand-edit it. Make the Google Form's dropdown match those titles.
 };
 ```
 
 Save, then rebuild / restart the dev server. The demo notice disappears and real
 submissions start flowing to your inbox and Sheet.
+
+### The two hidden fields
+
+Add two more **short answer** questions to the Google Form — name them
+`source` and `page` — and put their entry IDs in `hiddenEntries`. The visitor
+never sees them; the page fills them in on submit:
+
+- **source** — the UTM tags on the link they followed, or the site that referred
+  them, or `direct`.
+- **page** — which page they submitted from.
+
+Without these, every enquiry arrives with no idea which channel produced it,
+which is the whole point of running campaigns. They are optional: leave either
+as a `PASTE_` placeholder and it is simply not sent, and the form still works.
 
 ---
 

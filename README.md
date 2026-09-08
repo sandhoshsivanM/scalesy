@@ -34,13 +34,14 @@ npm run typecheck
 
 ## Structure
 
-- `src/pages` — route roots: `Home`, `Work` (+ `WorkDetail`), `Insights` (+ `InsightDetail`), `ContactPage`, `NotFound`. Each sets per-route SEO via `<Seo>`.
-- `src/sections` — page bands. Homepage order: `Hero`, `ClientLogos`, `Proof`, `WhyScalesy`, `FeaturedServices`, `GrowthFramework`, `Founder`, `SelectedWorkGallery`, `WhyNow`, `Faq`, `Testimonials`, `Contact`. `Manifesto`, `System`, `BrandMoment`, `Engagement` and `InsightsList` are kept but no longer on the homepage — their copy was placeholder.
+- `src/pages` — route roots: `Home`, `About`, `Services` (+ `ServiceDetail`), `Work` (+ `WorkDetail`), `Insights` (+ `InsightDetail`), `ContactPage`, `ThankYou`, `Privacy`, `Terms`, `NotFound`. Each sets per-route SEO via `<Seo>`, which also emits the JSON-LD built in `src/lib/schema.ts`.
+- `src/sections` — page bands. Homepage order: `Hero`, `ClientLogos`, `Proof`, `FeaturedServices`, `GrowthSplit` (= `WhyScalesy` + `GrowthFramework`), `SelectedWorkGallery`, `Testimonials`, `FaqCta`. `/about` composes `Studio`, `Founder` and `WhyNow`. `System` and `Engagement` are kept but rendered nowhere — their copy is placeholder, and `system.ts` lists capabilities Scalesy does not sell, so neither may ship without being rewritten from a real source.
 - `src/components` — shell + atoms (`Header`, `Footer`, `ChatWidget`, `ui/*`, `graphics/*`).
 - `src/providers` — `ThemeProvider`, `SmoothScrollProvider` (one rAF clock: GSAP ticker → Lenis → ScrollTrigger), `CursorProvider`.
 - `src/hooks` — `useReveal` (shared IntersectionObserver), `useScrollScene`, `useMagnetic`, `useCountUp`, …
 - `src/lib/motion` — `MotionConfig` (single source of truth for reduced-motion / touch / pointer), `registerGsap`, `lenis`, `easings`.
-- `src/data` — typed content: `work.ts` (case studies + collaborative brands), `founder.ts`, `whyNow.ts`, `proof.ts`, `services.ts`, `studio.ts` (incl. the agency comparison), `clients.ts`, `faq.ts`, `testimonials.ts`, `insights.ts`, `bookingForm.ts`, and **`contact.ts` — the single source of truth for email/phone/socials**. Change a contact detail there and it updates site-wide.
+- `src/data` — typed content. Most of it is **edited in the Google Sheet**, not here: `sync-content.mjs` writes `src/data/generated/*.json` and the files alongside it (`services.ts`, `work.ts`, `faq.ts`, `contact.ts`, `hero.ts`, …) are thin typed wrappers over that JSON. See [`docs/CONTENT.md`](docs/CONTENT.md). Still hand-maintained in code: `nav.ts`, `insights.ts`, `founder.ts`, `studio.ts`, `whyNow.ts`, `system.ts`, `bookingForm.ts`, and `legal.ts` (privacy + terms, deliberately kept out of the sheet — they are legal notices, not marketing copy).
+- `src/lib` — `paths.ts` (`asset()` + `SITE_ORIGIN`, read from `site.config.json`), `schema.ts` (all JSON-LD, and a record of what is deliberately *not* claimed), `analytics.ts` (GA4 wrapper that no-ops without `VITE_GA_ID`), `format.ts`.
 - `src/styles` — `global.css` (design tokens + editorial primitives), `components.css` (section styles + the `.card` / `.card-grid` / `.stat-bar` grid primitives), `motion.css`, `fonts.css` (self-hosted Neue Montreal).
 
 ## Design system
