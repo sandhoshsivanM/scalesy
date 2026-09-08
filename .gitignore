@@ -18,3 +18,6 @@ Neue Montreal.zip
 # raw brand-exploration source images (site uses the processed files in public/brand/)
 Scalsy/
 .dist/
+
+# Claude Code session settings (permission allowlist) — local, not shared
+.claude/
